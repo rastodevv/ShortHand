@@ -1,0 +1,119 @@
+# Shorthand build plan
+
+All requirements from `MY_INSTRUCTIONS.md`, put in build order. We do one phase at a time, and each phase ends with something that runs and is tested. The order puts the core engine first, so later phases build on code that already works. The design is in `SPEC.md` and the look is in `DESIGN.md`.
+
+Status: ☐ not started · ◐ in progress · ☑ done
+
+---
+
+## Phase 0: Decide and set up ☑
+
+_Done 2026-12-09: project in this repo (https://github.com/rastodevv/ShortHand); Django + FastAPI in one server, `run.bat`, ruff, pytest. Workers: none in V1, jobs run in the streaming request with a Supabase `jobs` table (see SPEC.md)._
+**Goal:** settle open choices and create an empty, runnable project.
+
+**Every finished phase is committed and pushed to GitHub.**
+
+**Budget rule for every phase:** $8 total for AI calls. Tests use mocked model responses; any real-call run gets a cost estimate and my approval first.
+- Answer the remaining "Points to decide" in `SPEC.md`. Already decided: Django + FastAPI, `gpt-6-luna`, failed requests don't count, and what the TTL fallback covers.
+- Create the new clean folder `shorthand/` with git (this folder stays as the research archive).
+- **Last:** decide where the background workers run (maybe spread across several APIs).
+- Create the project: `api/` packages, `web/`, `tests/`, `.env.example`, `requirements.txt`.
+- Tooling: PEP 8 via `ruff`, `pytest`, and the section-comment convention.
+- `run.bat`: start the local server on a free port and print the address.
+- **Done when:** double-clicking `run.bat` shows a "hello" page, and `pytest` and `ruff` pass.
+
+## Phase 1: Validator and packaging (no AI yet) ☐
+**Goal:** the rules that judge every skill, as plain Python.
+- `api/validate/`:
+  - header rules;
+  - skillflow rules 1–8;
+  - field-name matching, ported from `docs/research/workflow-creator-evals/check_contracts.py`;
+  - plan expectations.
+- `api/package.py`: single skill → `.md`, workflow → `.zip`.
+- Unit tests built on the outputs from our earlier test rounds: the passing packages and the 19-mismatch round-1 package.
+- Adversarial tests: broken YAML, huge files, path tricks in file names, duplicate keys.
+- **Done when:** every rule has a passing and a failing test.
+
+## Phase 2: The agent ☐
+**Goal:** a request goes in, and a validated skill or workflow comes out (from the command line, no UI).
+- LangChain tool-calling agent with `get_guide`, `write_file`, `validate`, `finish`.
+- The fixed decisions in code:
+  - the single or workflow choice;
+  - existing or new skills, with mixing per step;
+  - pasted SKILL.md files checked up front;
+  - at most 2 fix rounds.
+- Prompts from `skills/workflow-creator/` and its references.
+- Run the 3 test cases (Shopify, blog, GitHub) and compare with our earlier skill-creator results.
+- **Done when:** all 3 cases produce packages that pass validation.
+
+## Phase 3: Safety layers ☐
+**Goal:** nothing reaches the agent without being checked.
+- OpenAI Moderation API on every message and upload.
+- A guard agent on a separate API that flags prompt injection and policy violations.
+- Logging of flagged requests for the admin view.
+- Adversarial tests: injection inside a pasted SKILL.md, "ignore your rules" messages, requests for malicious skills.
+- **Done when:** the adversarial test set is blocked, and normal requests still pass.
+
+## Phase 4: RAG and RAGAS evaluation ☐
+**Goal:** the agent writes from retrieved, citable knowledge, and we can measure it.
+- Chunk and embed the knowledge (research report, rules, writing method, skillflow spec, approved example skills) into Supabase pgvector.
+- `search_knowledge` tool for the agent.
+- `api/eval/ragas_eval.py`:
+  - Context Precision, Context Recall, Answer Relevancy and Faithfulness, as percentages;
+  - 3 examples per metric, each showing query → chunks → output.
+- Similarity to Claude (percentage): structure match + RAGAS Semantic Similarity against Anthropic's published skills and skill-creator outputs for the same tasks.
+- Benchmark: one of our generated workflows against a hand-written one (made in a later chat) or a well-known open-source workflow.
+- **Done when:** the RAGAS report and the benchmark comparison exist as files.
+
+## Phase 5: Streaming API and live task list ☐
+**Goal:** the experience the user sees, served over the API.
+- An endpoint that streams tokens (delta events) and task-list updates.
+- Fixed task lists per scenario (the table in `SPEC.md`).
+- `run_job(job_id)` inside the streaming request, with sub-skills written as parallel async calls; the `jobs` table with TTL expiry, priority and `/resume`.
+- The button steps as API actions.
+- **Done when:** a test client shows tokens and ticked tasks arriving live.
+
+## Phase 6: Accounts, quotas and saved work ☐
+**Goal:** real users, with limits and history.
+- Supabase Auth: sign-up, verification email, password reset.
+- Quotas: 1 skill per day, 1 workflow every 3 days. Revisit with real cost numbers.
+- Saved copies: "My skills / My workflows" for the user, and an admin review page for me, together with flagged requests.
+- **Done when:** a test user hits the quota correctly, and I can see their saved skills.
+
+## Phase 7: Frontend ☐
+**Goal:** the site, designed on purpose and never built blind.
+- Follow `reference/design-method/`:
+  - brief (`DESIGN.md`) and references;
+  - plan in plan mode, then approve;
+  - build version 1;
+  - then one upgrade at a time: references pass, details, phone check.
+- Skills: `/frontend-design:frontend-design`, `/frontend-ui-dark-ts`, `/frontend-developer`, `/frontend-mobile-security-xss-scan`, `/unslop:unslop`.
+- Decide plain JS or a framework (React or Angular) in the plan step.
+- Pages: chat with buttons, task list and streaming; My skills; standards; admin review.
+- Frontend tests with npm, if a framework is used.
+- **Done when:** every page works on desktop and phone, in both themes, and passes the XSS scan.
+
+## Phase 8: Standards page and research paper ☐
+**Goal:** show why Shorthand skills are good.
+- Turn the research report into a readable paper.
+- Standards page: the rules with their sources, scores as percentages (validation pass rates, RAGAS, the benchmark), and why the skills work in other AI tools.
+- A small gallery of ready-made skills (for example, token-efficient prompting for Claude).
+- **Done when:** the page is live, and every number on it links to a file that produced it.
+
+## Phase 9: Operations and deployment ☐
+**Goal:** run safely in public.
+- TTL-based fallback: jobs and requests expire after their TTL (no infinite loops), and crash recovery resumes in priority order.
+- Deploy: Vercel, and wherever Phase 0 put the workers.
+- Spending caps on every API key, rate limits per IP, error monitoring.
+- **Done when:** the live site survives a simulated model outage by serving cached pages.
+
+## Phase 10: Share it ☐
+**Goal:** turn the project into CV and LinkedIn material.
+- Write the LinkedIn post from `LINKEDIN_NOTES.md`.
+- Update the CV and portfolio:
+  - RAG, and RAG evaluation with RAGAS;
+  - LLM evaluation;
+  - Agent Skills authoring;
+  - prompt-injection defence;
+  - LangChain agents.
+- **Done when:** the post is published and the CV is updated.

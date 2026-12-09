@@ -1,7 +1,7 @@
 # Shorthand
 
 A chatbot that writes Agent Skills (`SKILL.md`) and workflows that chain several skills.
-Planning documents (spec, phases, design, decisions) are in `../skillforge-temp/`.
+Built in phases from a researched spec. Start with [`docs/SPEC.md`](docs/SPEC.md) (design and decisions) and [`docs/PLAN.md`](docs/PLAN.md) (phases and status).
 
 ## Run locally
 
@@ -22,3 +22,7 @@ the server on a free port and prints the address.
 | `api/` | FastAPI app (`main.py`) and, in later phases, the main packages |
 | `web/` | Django settings, page routes and templates |
 | `tests/` | pytest tests |
+| `skills/workflow-creator/` | Our workflow-writing skill: the agent's instructions for workflows, with its YAML spec and test cases |
+| `docs/` | Spec, plan, design brief and requirements |
+| `docs/research/` | The deep-research report our rules come from, and the workflow-creator test results |
+| `docs/reference/` | Third-party skills we studied (with their licences) and our frontend design method |

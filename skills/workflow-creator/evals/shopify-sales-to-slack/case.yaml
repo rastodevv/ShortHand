@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: shopify-sales-to-slack
+expected_outcome: |
+  A workflow skill folder with a SKILL.md whose YAML plan chains CSV analysis, charting, summary writing and a Slack post in order, passes data between steps, and requires approval before the Slack post.

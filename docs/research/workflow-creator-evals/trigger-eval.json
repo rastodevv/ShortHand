@@ -1,0 +1,82 @@
+[
+  {
+    "query": "every monday i pull our stripe payouts csv, reconcile it against the quickbooks invoices, flag any mismatches and email the list to our finance lead (dana). can you set that up as a reusable chain of skills so claude just runs it each week",
+    "should_trigger": true
+  },
+  {
+    "query": "I've got 3 skills already: transcribe-meeting, summarize-notes and create-jira-tickets. Make a workflow that runs them in that order after every standup recording, passing the transcript into the summary and the action items into jira",
+    "should_trigger": true
+  },
+  {
+    "query": "ok that worked. turn what we just did (scrape competitor pricing pages -> compare to our pricing sheet -> post the differences in #pricing) into something reusable so i dont have to explain it every time",
+    "should_trigger": true
+  },
+  {
+    "query": "can you build a pipeline skill: take a PR link, run the code-review skill, then the security-review skill, and only if both come back clean post an approval comment on the PR",
+    "should_trigger": true
+  },
+  {
+    "query": "need a multi-step agent workflow for onboarding new hires at our 12 person agency: create their notion page from our template, add them to the right slack channels, send the welcome email. none of these skills exist yet so you'll have to make them",
+    "should_trigger": true
+  },
+  {
+    "query": "chain my resume-tailor and cover-letter-writer skills so that given a job posting url it produces both and saves them to ~/applications/<company-name>/",
+    "should_trigger": true
+  },
+  {
+    "query": "how do i get claude to run several skills one after another with the output of one feeding the next? want one for my podcast: raw transcript -> show notes -> tweet thread -> schedule in buffer",
+    "should_trigger": true
+  },
+  {
+    "query": "Write a skillflow YAML workflow for invoice processing: extract the fields from the PDF invoice, validate them against the matching purchase order, then push to Xero, but only after I approve",
+    "should_trigger": true
+  },
+  {
+    "query": "my weekly-digest workflow skill posts to slack twice whenever it gets rerun after a timeout. can you fix the plan so the post step is safe to rerun and add a preview mode",
+    "should_trigger": true
+  },
+  {
+    "query": "automate this as a sequence of skills: every friday gather the release notes from our 5 github repos, merge them into one changelog, and publish it to the docs site",
+    "should_trigger": true
+  },
+  {
+    "query": "write a skill that converts the markdown tables in my notes folder into csv files, one csv per table",
+    "should_trigger": false
+  },
+  {
+    "query": "create a github actions workflow (.github/workflows/ci.yml) that runs pytest on every push to main and deploys to vercel when tests pass",
+    "should_trigger": false
+  },
+  {
+    "query": "set up an n8n workflow that takes new typeform responses and appends them as rows in our 'Leads 2026' google sheet",
+    "should_trigger": false
+  },
+  {
+    "query": "can you improve the description of my pdf-summarizer skill? it almost never triggers when i ask for a summary of a pdf",
+    "should_trigger": false
+  },
+  {
+    "query": "run the weekly-report-email workflow now on these notes and send it to my manager: mon - shipped login fix, tue - customer call w/ acme, wed-thu - roadmap planning",
+    "should_trigger": false
+  },
+  {
+    "query": "design a temporal workflow in python for our payment service with retries, compensation and a saga for refunds",
+    "should_trigger": false
+  },
+  {
+    "query": "write a langgraph agent in python with three nodes: retrieve docs, grade relevance, generate answer, with a loop back if grading fails",
+    "should_trigger": false
+  },
+  {
+    "query": "which skills do i have installed that could help with seo? list them with a one line description each",
+    "should_trigger": false
+  },
+  {
+    "query": "make a zapier zap that posts every new shopify order over $200 to our #big-orders slack channel",
+    "should_trigger": false
+  },
+  {
+    "query": "break this project into a step-by-step implementation plan with milestones: a fastapi backend that generates SKILL.md files with langchain",
+    "should_trigger": false
+  }
+]

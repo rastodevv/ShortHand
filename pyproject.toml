@@ -1,5 +1,7 @@
 [tool.ruff]
 line-length = 100
+# docs/ holds archived research scripts, kept as they were run; Phase 1 ports them properly
+extend-exclude = ["docs"]
 
 [tool.ruff.lint]
 # E/W: PEP 8 style, F: real errors, I: sorted imports

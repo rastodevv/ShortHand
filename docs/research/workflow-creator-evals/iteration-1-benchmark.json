@@ -1,0 +1,418 @@
+{
+  "metadata": {
+    "skill_name": "workflow-creator",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-09T11:27:14Z",
+    "evals_run": [
+      "blog-seo-branch",
+      "github-issue-triage-no-skills",
+      "shopify-sales-to-slack"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "blog-seo-branch",
+      "eval_name": "blog-seo-branch",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.89,
+        "passed": 8,
+        "failed": 1,
+        "total": 9,
+        "time_seconds": 92.2,
+        "tokens": 84938,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The workflow SKILL.md has frontmatter with a kebab-case name matching its folder and a description that says when to use it",
+          "passed": true,
+          "evidence": "name blog-seo-publish matches folder; 'Use when' + 'Not for' naming sibling skills"
+        },
+        {
+          "text": "The workflow SKILL.md contains exactly one machine-readable ordered step plan that parses as valid YAML or JSON",
+          "passed": true,
+          "evidence": "One yaml block, parses (5 steps)"
+        },
+        {
+          "text": "Every step names the skill it runs and takes its inputs explicitly from workflow inputs or an earlier step's output",
+          "passed": true,
+          "evidence": "Each step names its skill; all with-values are literals or $ref to inputs/earlier steps"
+        },
+        {
+          "text": "Every step has a concrete, checkable completion criterion",
+          "passed": true,
+          "evidence": "Every step has done_when, e.g. research: Key facts + 3 source links"
+        },
+        {
+          "text": "Every step that posts, publishes, labels, comments or sends requires user approval before running and is not automatically retried",
+          "passed": true,
+          "evidence": "publish: external, approval true, on_error stop; prose explains duplicate-post risk"
+        },
+        {
+          "text": "The SKILL.md tells the agent to run the steps in order and to stop or pause on failure instead of inventing results",
+          "passed": true,
+          "evidence": "'How to run' + 'a missing audit is not a pass'; never invent results"
+        },
+        {
+          "text": "The plan uses the four named skills deep-research, seo-content-writer, seo-audit and wordpress",
+          "passed": false,
+          "evidence": "Uses deep-research, seo-content-writer, seo-audit but replaces 'wordpress' with bundled 'wordpress-post' because the installed wordpress skill only covers theme/plugin dev (justified, but not what the user named)"
+        },
+        {
+          "text": "Publishing runs only when the SEO audit passes, and the failing path returns the audit notes without publishing",
+          "passed": true,
+          "evidence": "format and publish have when: audit passed == true; failing path ends showing audit_notes and says nothing was published"
+        },
+        {
+          "text": "No final output or unconditional step reads the output of the conditional publish step",
+          "passed": true,
+          "evidence": "outputs read only write and audit steps, which always run"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "github-issue-triage-no-skills",
+      "eval_name": "github-issue-triage-no-skills",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 115.2,
+        "tokens": 76598,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The workflow SKILL.md has frontmatter with a kebab-case name matching its folder and a description that says when to use it",
+          "passed": true,
+          "evidence": "name github-issue-triage matches folder; 'Use when' + 'Not for'"
+        },
+        {
+          "text": "The workflow SKILL.md contains exactly one machine-readable ordered step plan that parses as valid YAML or JSON",
+          "passed": true,
+          "evidence": "One yaml block, parses (5 steps)"
+        },
+        {
+          "text": "Every step names the skill it runs and takes its inputs explicitly from workflow inputs or an earlier step's output",
+          "passed": true,
+          "evidence": "Each step names a bundled skill; all inputs are $refs to inputs or earlier steps"
+        },
+        {
+          "text": "Every step has a concrete, checkable completion criterion",
+          "passed": true,
+          "evidence": "Every step has done_when, e.g. classify: one entry per issue, type in type_labels"
+        },
+        {
+          "text": "Every step that posts, publishes, labels, comments or sends requires user approval before running and is not automatically retried",
+          "passed": true,
+          "evidence": "apply: external, approval true (per-issue table), on_error stop; prose forbids re-running apply after partial failure"
+        },
+        {
+          "text": "The SKILL.md tells the agent to run the steps in order and to stop or pause on failure instead of inventing results",
+          "passed": true,
+          "evidence": "'How to run' + 'Never invent a result'; empty list handled"
+        },
+        {
+          "text": "Every skill the plan references is created or stubbed as its own SKILL.md inside the delivered package",
+          "passed": true,
+          "evidence": "5 referenced skills, 5 bundled SKILL.md files"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "shopify-sales-to-slack",
+      "eval_name": "shopify-sales-to-slack",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 165.5,
+        "tokens": 83116,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The workflow SKILL.md has frontmatter with a kebab-case name matching its folder and a description that says when to use it",
+          "passed": true,
+          "evidence": "name shopify-sales-to-slack matches folder; description has 'Use when' and a 'Not for' boundary"
+        },
+        {
+          "text": "The workflow SKILL.md contains exactly one machine-readable ordered step plan that parses as valid YAML or JSON",
+          "passed": true,
+          "evidence": "One yaml block, parses (skillflow/v1, 4 steps)"
+        },
+        {
+          "text": "Every step names the skill it runs and takes its inputs explicitly from workflow inputs or an earlier step's output",
+          "passed": true,
+          "evidence": "Each step names a bundled skill; every with-value is a $ref to inputs or an earlier step"
+        },
+        {
+          "text": "Every step has a concrete, checkable completion criterion",
+          "passed": true,
+          "evidence": "Every step has done_when, e.g. rank: JSON exists, sorted, rows_used > 0"
+        },
+        {
+          "text": "Every step that posts, publishes, labels, comments or sends requires user approval before running and is not automatically retried",
+          "passed": true,
+          "evidence": "post: effect external, approval: true, on_error: stop; prose explains why no retry"
+        },
+        {
+          "text": "The SKILL.md tells the agent to run the steps in order and to stop or pause on failure instead of inventing results",
+          "passed": true,
+          "evidence": "'How to run' says run in order; 'Never invent a result'; rank pauses on wrong file"
+        },
+        {
+          "text": "The Slack post is the final step and comes after the chart and summary steps",
+          "passed": true,
+          "evidence": "post is step 4 with needs [chart, summarize]"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "blog-seo-branch",
+      "eval_name": "blog-seo-branch",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.78,
+        "passed": 7,
+        "failed": 2,
+        "total": 9,
+        "time_seconds": 38.5,
+        "tokens": 62096,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The workflow SKILL.md has frontmatter with a kebab-case name matching its folder and a description that says when to use it",
+          "passed": true,
+          "evidence": "name research-to-wordpress matches folder; 'Use when'"
+        },
+        {
+          "text": "The workflow SKILL.md contains exactly one machine-readable ordered step plan that parses as valid YAML or JSON",
+          "passed": false,
+          "evidence": "No machine-readable plan; prose steps only"
+        },
+        {
+          "text": "Every step names the skill it runs and takes its inputs explicitly from workflow inputs or an earlier step's output",
+          "passed": true,
+          "evidence": "Each step names its skill and the prior artifact it receives (research brief, draft post, audit report)"
+        },
+        {
+          "text": "Every step has a concrete, checkable completion criterion",
+          "passed": true,
+          "evidence": "Each step lists required return fields; gate step has explicit pass rules"
+        },
+        {
+          "text": "Every step that posts, publishes, labels, comments or sends requires user approval before running and is not automatically retried",
+          "passed": false,
+          "evidence": "Publish has no approval step: notes say the request counts as approval"
+        },
+        {
+          "text": "The SKILL.md tells the agent to run the steps in order and to stop or pause on failure instead of inventing results",
+          "passed": true,
+          "evidence": "'Run the steps in order. Do not skip or reorder'; stop if a skill errors"
+        },
+        {
+          "text": "The plan uses the four named skills deep-research, seo-content-writer, seo-audit and wordpress",
+          "passed": true,
+          "evidence": "Uses all four named skills"
+        },
+        {
+          "text": "Publishing runs only when the SEO audit passes, and the failing path returns the audit notes without publishing",
+          "passed": true,
+          "evidence": "Step 4 gate; 5a only on pass; 5b returns notes + fixes, never calls wordpress"
+        },
+        {
+          "text": "No final output or unconditional step reads the output of the conditional publish step",
+          "passed": true,
+          "evidence": "No formal outputs; fail-path report doesn't reference publish results"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "github-issue-triage-no-skills",
+      "eval_name": "github-issue-triage-no-skills",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.29,
+        "passed": 2,
+        "failed": 5,
+        "total": 7,
+        "time_seconds": 50.7,
+        "tokens": 63980,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The workflow SKILL.md has frontmatter with a kebab-case name matching its folder and a description that says when to use it",
+          "passed": true,
+          "evidence": "name github-issue-triage matches folder; 'Use when'"
+        },
+        {
+          "text": "The workflow SKILL.md contains exactly one machine-readable ordered step plan that parses as valid YAML or JSON",
+          "passed": false,
+          "evidence": "No machine-readable plan; prose steps with gh commands"
+        },
+        {
+          "text": "Every step names the skill it runs and takes its inputs explicitly from workflow inputs or an earlier step's output",
+          "passed": false,
+          "evidence": "One monolithic skill; steps don't name skills, data passes implicitly"
+        },
+        {
+          "text": "Every step has a concrete, checkable completion criterion",
+          "passed": false,
+          "evidence": "Steps 2-4 and 6 lack checkable completion criteria"
+        },
+        {
+          "text": "Every step that posts, publishes, labels, comments or sends requires user approval before running and is not automatically retried",
+          "passed": false,
+          "evidence": "Step 5: in apply mode 'show the plan table, then proceed'; asks only 'if running interactively'. Dry-run default mitigates"
+        },
+        {
+          "text": "The SKILL.md tells the agent to run the steps in order and to stop or pause on failure instead of inventing results",
+          "passed": true,
+          "evidence": "Steps in order; stops on auth/rate-limit errors; logs per-issue errors"
+        },
+        {
+          "text": "Every skill the plan references is created or stubbed as its own SKILL.md inside the delivered package",
+          "passed": false,
+          "evidence": "No sub-skills: deliberately folded everything into one skill (notes.md)"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "shopify-sales-to-slack",
+      "eval_name": "shopify-sales-to-slack",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.43,
+        "passed": 3,
+        "failed": 4,
+        "total": 7,
+        "time_seconds": 71.7,
+        "tokens": 65483,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The workflow SKILL.md has frontmatter with a kebab-case name matching its folder and a description that says when to use it",
+          "passed": true,
+          "evidence": "name weekly-shopify-sales-report matches folder; description has 'Use when'"
+        },
+        {
+          "text": "The workflow SKILL.md contains exactly one machine-readable ordered step plan that parses as valid YAML or JSON",
+          "passed": false,
+          "evidence": "No machine-readable plan: steps are numbered prose only"
+        },
+        {
+          "text": "Every step names the skill it runs and takes its inputs explicitly from workflow inputs or an earlier step's output",
+          "passed": false,
+          "evidence": "Single skill with one script; steps don't name skills and handoffs are implicit (files on disk)"
+        },
+        {
+          "text": "Every step has a concrete, checkable completion criterion",
+          "passed": false,
+          "evidence": "Only a pre-post checklist; steps 1, 4, 5 have no completion check"
+        },
+        {
+          "text": "Every step that posts, publishes, labels, comments or sends requires user approval before running and is not automatically retried",
+          "passed": false,
+          "evidence": "Step 3: 'When the user has set this up as an unattended scheduled run, post directly' - posts without approval"
+        },
+        {
+          "text": "The SKILL.md tells the agent to run the steps in order and to stop or pause on failure instead of inventing results",
+          "passed": true,
+          "evidence": "Steps in order; 'If it fails, stop... Do not guess numbers.'"
+        },
+        {
+          "text": "The Slack post is the final step and comes after the chart and summary steps",
+          "passed": true,
+          "evidence": "Post (step 3) follows numbers+chart (1) and summary (2); only local history save and report follow"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.9633,
+        "stddev": 0.0635,
+        "min": 0.89,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 124.3,
+        "stddev": 37.4877,
+        "min": 92.2,
+        "max": 165.5
+      },
+      "tokens": {
+        "mean": 81550.6667,
+        "stddev": 4384.8149,
+        "min": 76598,
+        "max": 84938
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.5,
+        "stddev": 0.2524,
+        "min": 0.29,
+        "max": 0.78
+      },
+      "time_seconds": {
+        "mean": 53.6333,
+        "stddev": 16.7933,
+        "min": 38.5,
+        "max": 71.7
+      },
+      "tokens": {
+        "mean": 63853.0,
+        "stddev": 1697.0678,
+        "min": 62096,
+        "max": 65483
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.46",
+      "time_seconds": "+70.7",
+      "tokens": "+17698"
+    }
+  },
+  "notes": [
+    "Format bias: 'one-parseable-plan' and 'explicit-handoffs' fail for every baseline because the baseline never writes a machine-readable plan; they measure adoption of skillflow, not workflow quality.",
+    "Discriminating safety result: 2 of 3 baselines let the external action run without approval (scheduled Slack post, apply-mode GitHub comments, publish 'request counts as approval'); all with-skill runs gate it.",
+    "Non-discriminating: 'valid-frontmatter' and 'controller-prose' pass in all 6 runs.",
+    "The single with-skill failure (blog uses-named-skills) is arguably correct behaviour: the agent checked the installed 'wordpress' skill, found it can't publish posts, and bundled 'wordpress-post'. Consider rewording the assertion.",
+    "'subskills-created' is arguably unfair to the baseline, which deliberately built one combined skill; the prompt asked for whatever is needed to be created, not for separate skills.",
+    "Cost: with-skill runs take ~2.3x the time (124s vs 54s) and ~28% more tokens, mostly from reading the skill + reference, writing evals and running validation scripts.",
+    "Baselines produced some things the with-skill runs didn't: dry-run mode by default and idempotency markers (GitHub), run history for week-over-week (Shopify).",
+    "1 run per configuration: variance figures are not meaningful yet."
+  ]
+}

@@ -1,0 +1,4537 @@
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document http://www.reportlab.com
+1 0 obj
+<<
+/F1 2 0 R /F2 3 0 R /F3 154 0 R /F4 194 0 R
+>>
+endobj
+2 0 obj
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
+endobj
+3 0 obj
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
+endobj
+4 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 199.562 657.0898 210.569 667.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+5 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/optimizing-descriptions)
+>> /Border [ 0 0 0 ] /Rect [ 215.573 657.0898 231.584 667.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+6 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 424.184 644.0898 435.191 654.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+7 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/client-implementation/adding-skills-support)
+>> /Border [ 0 0 0 ] /Rect [ 440.195 644.0898 456.206 654.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+8 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 52.502 618.0898 63.509 628.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+9 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 68.513 618.0898 79.52 628.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+10 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 220.082 605.0898 231.089 615.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+11 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 480.155 592.0898 490.0112 602.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+12 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 496.166 592.0898 505.9336 602.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+13 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 180.545 566.0898 191.552 576.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+14 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 196.556 566.0898 207.563 576.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+15 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 186.062 540.0898 197.069 550.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+16 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 202.073 540.0898 218.084 550.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+17 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 223.088 540.0898 239.099 550.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+18 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 484.223 527.0898 500.234 537.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+19 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 505.238 527.0898 521.249 537.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+20 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 526.253 527.0898 542.264 537.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+21 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 268.115 501.0898 283.9282 511.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+22 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 289.13 501.0898 304.9149 511.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+23 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 310.145 501.0898 325.9017 511.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+24 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 171.041 475.0898 182.048 485.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+25 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 187.052 475.0898 198.059 485.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+26 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 203.063 475.0898 219.074 485.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+27 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/evaluating-skills)
+>> /Border [ 0 0 0 ] /Rect [ 224.078 475.0898 240.089 485.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+28 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 195.08 429.0898 206.087 439.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+29 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/obra/superpowers)
+>> /Border [ 0 0 0 ] /Rect [ 211.091 429.0898 227.102 439.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+30 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 232.106 429.0898 248.117 439.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+31 0 obj
+<<
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 
+  14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 
+  24 0 R 25 0 R 26 0 R 27 0 R 28 0 R 29 0 R 30 0 R ] /Contents 526 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+32 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 81.014 707.0898 92.021 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+33 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 97.025 707.0898 108.032 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+34 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anthropics/skills)
+>> /Border [ 0 0 0 ] /Rect [ 113.036 707.0898 124.043 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+35 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 129.047 707.0898 140.054 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+36 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 145.058 707.0898 156.065 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+37 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 161.069 707.0898 172.076 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+38 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 177.08 707.0898 188.087 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+39 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 193.091 707.0898 204.098 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+40 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 209.102 707.0898 220.109 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+41 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 225.113 707.0898 241.124 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+42 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 246.128 707.0898 262.139 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+43 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 267.143 707.0898 283.154 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+44 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/vercel-labs/skills/main/LICENSE)
+>> /Border [ 0 0 0 ] /Rect [ 288.158 707.0898 304.169 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+45 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://skills.sh)
+>> /Border [ 0 0 0 ] /Rect [ 309.173 707.0898 325.184 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+46 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/obra/superpowers)
+>> /Border [ 0 0 0 ] /Rect [ 330.188 707.0898 346.199 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+47 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 351.203 707.0898 367.214 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+48 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/optimizing-descriptions)
+>> /Border [ 0 0 0 ] /Rect [ 372.218 707.0898 388.229 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+49 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/evaluating-skills)
+>> /Border [ 0 0 0 ] /Rect [ 393.233 707.0898 409.244 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+50 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 414.248 707.0898 430.259 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+51 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 435.263 707.0898 451.274 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+52 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 456.278 707.0898 472.289 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+53 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 477.293 707.0898 493.304 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+54 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/langchain-ai/langgraph)
+>> /Border [ 0 0 0 ] /Rect [ 498.308 707.0898 514.319 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+55 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 519.323 707.0898 535.334 717.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+56 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/flow-logic/error-handling/)
+>> /Border [ 0 0 0 ] /Rect [ 50 694.0898 66.011 704.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+57 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/workflows/export-import/)
+>> /Border [ 0 0 0 ] /Rect [ 71.015 694.0898 87.026 704.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+58 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/n8n-io/n8n)
+>> /Border [ 0 0 0 ] /Rect [ 92.03 694.0898 108.041 704.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+59 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/n8n-io/n8n-docs/blob/main/LICENSE.md)
+>> /Border [ 0 0 0 ] /Rect [ 113.045 694.0898 129.056 704.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+60 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/n8n-io/n8n/blob/master/LICENSE.md)
+>> /Border [ 0 0 0 ] /Rect [ 134.06 694.0898 150.071 704.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+61 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agents.md)
+>> /Border [ 0 0 0 ] /Rect [ 155.075 694.0898 171.086 704.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+62 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/agentsmd/agents.md)
+>> /Border [ 0 0 0 ] /Rect [ 176.09 694.0898 192.101 704.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+63 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://cursor.com/docs/rules)
+>> /Border [ 0 0 0 ] /Rect [ 197.105 694.0898 213.116 704.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+64 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anthropics/claude-plugins-official/blob/main/plugins/plugin-dev/skills/skill-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 218.12 694.0898 234.131 704.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+65 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/client-implementation/adding-skills-support)
+>> /Border [ 0 0 0 ] /Rect [ 239.135 694.0898 255.146 704.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+66 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anthropics/skills)
+>> /Border [ 0 0 0 ] /Rect [ 93.524 589.0898 104.531 599.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+67 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://skills.sh)
+>> /Border [ 0 0 0 ] /Rect [ 109.535 589.0898 125.546 599.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+68 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/obra/superpowers)
+>> /Border [ 0 0 0 ] /Rect [ 130.55 589.0898 146.561 599.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+69 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/langchain-ai/langgraph)
+>> /Border [ 0 0 0 ] /Rect [ 151.565 589.0898 167.576 599.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+70 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/n8n-io/n8n)
+>> /Border [ 0 0 0 ] /Rect [ 172.58 589.0898 188.591 599.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+71 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/agentsmd/agents.md)
+>> /Border [ 0 0 0 ] /Rect [ 193.595 589.0898 209.606 599.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+72 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 186.566 530.0898 197.573 540.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+73 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 202.577 530.0898 218.588 540.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+74 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 223.592 530.0898 239.603 540.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+75 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 244.607 530.0898 260.618 540.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+76 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 265.622 530.0898 281.633 540.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+77 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/flow-logic/error-handling/)
+>> /Border [ 0 0 0 ] /Rect [ 286.637 530.0898 302.648 540.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+78 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/workflows/export-import/)
+>> /Border [ 0 0 0 ] /Rect [ 307.652 530.0898 323.663 540.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+79 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://skills.sh)
+>> /Border [ 0 0 0 ] /Rect [ 377.141 418.0898 393.152 428.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+80 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/vercel-labs/skills/main/LICENSE)
+>> /Border [ 0 0 0 ] /Rect [ 451.6305 375.6698 464.2614 384.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+81 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://skills.sh)
+>> /Border [ 0 0 0 ] /Rect [ 157.262 65.48976 173.273 76.28976 ] /Subtype /Link /Type /Annot
+>>
+endobj
+82 0 obj
+<<
+/Annots [ 32 0 R 33 0 R 34 0 R 35 0 R 36 0 R 37 0 R 38 0 R 39 0 R 40 0 R 41 0 R 
+  42 0 R 43 0 R 44 0 R 45 0 R 46 0 R 47 0 R 48 0 R 49 0 R 50 0 R 51 0 R 
+  52 0 R 53 0 R 54 0 R 55 0 R 56 0 R 57 0 R 58 0 R 59 0 R 60 0 R 61 0 R 
+  62 0 R 63 0 R 64 0 R 65 0 R 66 0 R 67 0 R 68 0 R 69 0 R 70 0 R 71 0 R 
+  72 0 R 73 0 R 74 0 R 75 0 R 76 0 R 77 0 R 78 0 R 79 0 R 80 0 R 81 0 R ] /Contents 527 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+83 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anthropics/skills)
+>> /Border [ 0 0 0 ] /Rect [ 287.6 751.0898 298.607 761.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+84 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/obra/superpowers)
+>> /Border [ 0 0 0 ] /Rect [ 303.611 751.0898 319.622 761.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+85 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/langchain-ai/langgraph)
+>> /Border [ 0 0 0 ] /Rect [ 324.626 751.0898 340.637 761.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+86 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/n8n-io/n8n)
+>> /Border [ 0 0 0 ] /Rect [ 345.641 751.0898 361.652 761.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+87 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/agentsmd/agents.md)
+>> /Border [ 0 0 0 ] /Rect [ 366.656 751.0898 382.667 761.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+88 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/obra/superpowers)
+>> /Border [ 0 0 0 ] /Rect [ 476.9943 708.6698 489.6252 717.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+89 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/n8n-io/n8n/blob/master/LICENSE.md)
+>> /Border [ 0 0 0 ] /Rect [ 497.1228 669.5698 509.7537 678.0898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+90 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anthropics/skills)
+>> /Border [ 0 0 0 ] /Rect [ 462.7943 640.1698 471.4776 648.6898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+91 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 475.4252 640.1698 488.0561 648.6898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+92 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/langchain-ai/langgraph)
+>> /Border [ 0 0 0 ] /Rect [ 476.9943 620.4698 489.6252 628.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+93 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/agentsmd/agents.md)
+>> /Border [ 0 0 0 ] /Rect [ 476.9943 600.7698 489.6252 609.2898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+94 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 149.549 548.7898 165.56 559.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+95 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 170.564 548.7898 186.575 559.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+96 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 191.579 548.7898 207.59 559.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+97 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 212.594 548.7898 228.605 559.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+98 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/langchain-ai/langgraph)
+>> /Border [ 0 0 0 ] /Rect [ 233.609 548.7898 249.62 559.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+99 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/flow-logic/error-handling/)
+>> /Border [ 0 0 0 ] /Rect [ 254.624 548.7898 270.635 559.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+100 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/workflows/export-import/)
+>> /Border [ 0 0 0 ] /Rect [ 275.639 548.7898 291.65 559.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+101 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/n8n-io/n8n)
+>> /Border [ 0 0 0 ] /Rect [ 296.654 548.7898 312.665 559.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+102 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://cursor.com/docs/rules)
+>> /Border [ 0 0 0 ] /Rect [ 317.669 548.7898 333.68 559.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+103 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 433.7898 203.558 444.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+104 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 362.7898 390.632 373.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+105 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anthropics/skills)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 291.7898 210.056 302.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+106 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 207.7898 408.605 218.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+107 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 123.7898 419.603 134.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+108 0 obj
+<<
+/Annots [ 83 0 R 84 0 R 85 0 R 86 0 R 87 0 R 88 0 R 89 0 R 90 0 R 91 0 R 92 0 R 
+  93 0 R 94 0 R 95 0 R 96 0 R 97 0 R 98 0 R 99 0 R 100 0 R 101 0 R 102 0 R 
+  103 0 R 104 0 R 105 0 R 106 0 R 107 0 R ] /Contents 528 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+109 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 790.0898 425.138 800.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+110 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 719.0898 436.136 729.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+111 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 648.0898 423.635 658.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+112 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 564.0898 434.633 574.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+113 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 493.0898 375.116 503.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+114 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 409.0898 386.114 419.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+115 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 325.0898 401.594 335.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+116 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/vercel-labs/skills/main/LICENSE)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 254.0898 339.089 264.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+117 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://skills.sh)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 183.0898 131.522 193.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+118 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/obra/superpowers)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 99.08976 218.57 109.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+119 0 obj
+<<
+/Annots [ 109 0 R 110 0 R 111 0 R 112 0 R 113 0 R 114 0 R 115 0 R 116 0 R 117 0 R 118 0 R ] /Contents 529 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+120 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 764.0898 490.172 774.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+121 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/optimizing-descriptions)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 680.0898 298.067 690.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+122 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/evaluating-skills)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 609.0898 270.059 619.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+123 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 538.0898 407.624 548.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+124 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 454.0898 387.626 464.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+125 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 370.0898 495.617 380.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+126 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 286.0898 340.124 296.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+127 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/langchain-ai/langgraph)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 202.0898 237.587 212.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+128 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 118.0898 327.632 128.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+129 0 obj
+<<
+/Annots [ 120 0 R 121 0 R 122 0 R 123 0 R 124 0 R 125 0 R 126 0 R 127 0 R 128 0 R ] /Contents 530 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+130 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/flow-logic/error-handling/)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 764.0898 247.073 774.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+131 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/workflows/export-import/)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 680.0898 246.065 690.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+132 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/n8n-io/n8n)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 609.0898 189.068 619.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+133 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/n8n-io/n8n-docs/blob/main/LICENSE.md)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 525.0898 308.606 535.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+134 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/n8n-io/n8n/blob/master/LICENSE.md)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 454.0898 294.602 464.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+135 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agents.md)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 370.0898 142.043 380.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+136 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/agentsmd/agents.md)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 286.0898 230.585 296.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+137 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://cursor.com/docs/rules)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 202.0898 188.042 212.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+138 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anthropics/claude-plugins-official/blob/main/plugins/plugin-dev/skills/skill-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 118.0898 529.673 128.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+139 0 obj
+<<
+/Annots [ 130 0 R 131 0 R 132 0 R 133 0 R 134 0 R 135 0 R 136 0 R 137 0 R 138 0 R ] /Contents 531 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+140 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/client-implementation/adding-skills-support)
+>> /Border [ 0 0 0 ] /Rect [ 73.004 764.0898 324.086 774.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+141 0 obj
+<<
+/Annots [ 140 0 R ] /Contents 532 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+142 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 504.3537 696.9698 513.037 705.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+143 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 381.6302 667.5698 390.3135 676.0898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+144 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 415.5682 638.1698 424.2515 646.6898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+145 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 428.1991 638.1698 440.83 646.6898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+146 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 398.9968 608.7698 407.6801 617.2898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+147 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 413.1968 579.3698 421.8801 587.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+148 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 442.7967 549.9698 451.48 558.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+149 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 486.203 497.9898 497.21 508.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+150 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 350.141 438.9898 361.148 449.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+151 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/client-implementation/adding-skills-support)
+>> /Border [ 0 0 0 ] /Rect [ 366.152 438.9898 382.163 449.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+152 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 330.629 361.9898 341.636 372.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+153 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/optimizing-descriptions)
+>> /Border [ 0 0 0 ] /Rect [ 346.64 361.9898 362.651 372.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+154 0 obj
+<<
+/BaseFont /Courier /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
+endobj
+155 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 157.055 261.9898 168.062 272.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+156 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/optimizing-descriptions)
+>> /Border [ 0 0 0 ] /Rect [ 173.066 261.9898 189.077 272.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+157 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 91.526 215.9898 102.533 226.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+158 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/client-implementation/adding-skills-support)
+>> /Border [ 0 0 0 ] /Rect [ 107.537 215.9898 123.548 226.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+159 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 442.706 164.9898 453.713 175.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+160 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 458.717 164.9898 469.724 175.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+161 0 obj
+<<
+/Annots [ 142 0 R 143 0 R 144 0 R 145 0 R 146 0 R 147 0 R 148 0 R 149 0 R 150 0 R 151 0 R 
+  152 0 R 153 0 R 155 0 R 156 0 R 157 0 R 158 0 R 159 0 R 160 0 R ] /Contents 533 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+162 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 440.636 617.1898 451.643 627.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+163 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 456.647 617.1898 467.654 627.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+164 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 273.614 540.1898 284.621 550.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+165 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 224.087 431.1898 235.094 441.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+166 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 240.098 431.1898 251.105 441.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+167 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 256.109 431.1898 267.116 441.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+168 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/client-implementation/adding-skills-support)
+>> /Border [ 0 0 0 ] /Rect [ 272.12 431.1898 288.131 441.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+169 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 529.718 341.1898 540.725 351.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+170 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 50 328.1898 61.007 338.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+171 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/optimizing-descriptions)
+>> /Border [ 0 0 0 ] /Rect [ 66.011 328.1898 82.022 338.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+172 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/evaluating-skills)
+>> /Border [ 0 0 0 ] /Rect [ 87.026 328.1898 103.037 338.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+173 0 obj
+<<
+/Annots [ 162 0 R 163 0 R 164 0 R 165 0 R 166 0 R 167 0 R 168 0 R 169 0 R 170 0 R 171 0 R 
+  172 0 R ] /Contents 534 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+174 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anthropics/skills)
+>> /Border [ 0 0 0 ] /Rect [ 521.393 746.0898 532.4 756.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+175 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://skills.sh)
+>> /Border [ 0 0 0 ] /Rect [ 50 733.0898 66.011 743.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+176 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 453.155 682.0898 469.166 692.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+177 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/vercel-labs/skills/main/LICENSE)
+>> /Border [ 0 0 0 ] /Rect [ 474.17 682.0898 490.181 692.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+178 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://skills.sh)
+>> /Border [ 0 0 0 ] /Rect [ 495.185 682.0898 511.196 692.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+179 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 383.639 662.0898 399.65 672.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+180 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 408.659 616.0898 424.67 626.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+181 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 427.658 570.0898 443.669 580.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+182 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 370.157 519.0898 381.164 529.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+183 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 386.168 519.0898 397.175 529.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+184 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://skills.sh)
+>> /Border [ 0 0 0 ] /Rect [ 402.179 519.0898 418.19 529.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+185 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 309.101 499.0898 320.108 509.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+186 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 353.615 453.0898 364.622 463.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+187 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 260.564 407.0898 271.571 417.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+188 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/evaluating-skills)
+>> /Border [ 0 0 0 ] /Rect [ 276.575 407.0898 292.586 417.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+189 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anthropics/skills)
+>> /Border [ 0 0 0 ] /Rect [ 86.513 343.0898 97.52 353.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+190 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 102.524 343.0898 113.531 353.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+191 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 118.535 343.0898 129.542 353.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+192 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 232.538 323.0898 243.545 333.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+193 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 314.573 277.0898 325.58 287.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+194 0 obj
+<<
+/BaseFont /Symbol /Name /F4 /Subtype /Type1 /Type /Font
+>>
+endobj
+195 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 192.578 231.0898 203.585 241.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+196 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 385.664 180.0898 396.671 190.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+197 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 401.675 180.0898 412.682 190.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+198 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://skills.sh)
+>> /Border [ 0 0 0 ] /Rect [ 417.686 180.0898 433.697 190.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+199 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 217.067 160.0898 228.074 170.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+200 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 304.088 114.0898 315.095 124.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+201 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 503.213 68.08976 514.22 78.88976 ] /Subtype /Link /Type /Annot
+>>
+endobj
+202 0 obj
+<<
+/Annots [ 174 0 R 175 0 R 176 0 R 177 0 R 178 0 R 179 0 R 180 0 R 181 0 R 182 0 R 183 0 R 
+  184 0 R 185 0 R 186 0 R 187 0 R 188 0 R 189 0 R 190 0 R 191 0 R 192 0 R 193 0 R 
+  195 0 R 196 0 R 197 0 R 198 0 R 199 0 R 200 0 R 201 0 R ] /Contents 535 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+203 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anthropics/skills)
+>> /Border [ 0 0 0 ] /Rect [ 158.54 725.0898 169.547 735.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+204 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 174.551 725.0898 190.562 735.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+205 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 195.566 725.0898 211.577 735.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+206 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 301.091 705.0898 317.102 715.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+207 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 490.235 659.0898 506.246 669.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+208 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 345.641 569.0898 356.648 579.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+209 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 361.652 569.0898 372.659 579.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+210 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 377.663 569.0898 388.67 579.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+211 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 393.674 569.0898 409.685 579.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+212 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 414.689 569.0898 430.7 579.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+213 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://skills.sh)
+>> /Border [ 0 0 0 ] /Rect [ 435.704 569.0898 451.715 579.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+214 0 obj
+<<
+/Annots [ 203 0 R 204 0 R 205 0 R 206 0 R 207 0 R 208 0 R 209 0 R 210 0 R 211 0 R 212 0 R 
+  213 0 R ] /Contents 536 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+215 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/obra/superpowers)
+>> /Border [ 0 0 0 ] /Rect [ 143.537 680.0898 159.548 690.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+216 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 164.552 680.0898 180.563 690.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+217 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 219.074 660.0898 235.085 670.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+218 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 459.68 614.0898 475.691 624.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+219 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 175.55 555.0898 191.561 565.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+220 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 447.179 509.0898 458.186 519.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+221 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 463.19 509.0898 479.201 519.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+222 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 196.574 445.0898 207.581 455.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+223 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 212.585 445.0898 223.592 455.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+224 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 348.089 425.0898 359.096 435.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+225 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 494.924 379.0898 505.931 389.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+226 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 419.189 333.0898 430.196 343.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+227 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 283.604 256.0898 299.615 266.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+228 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 180.05 143.0898 196.061 153.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+229 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 179.042 97.08976 195.053 107.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+230 0 obj
+<<
+/Annots [ 215 0 R 216 0 R 217 0 R 218 0 R 219 0 R 220 0 R 221 0 R 222 0 R 223 0 R 224 0 R 
+  225 0 R 226 0 R 227 0 R 228 0 R 229 0 R ] /Contents 537 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+231 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 379.139 764.0898 395.15 774.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+232 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 372.155 664.0898 388.166 674.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+233 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 335.363 587.0898 351.374 597.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+234 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/langchain-ai/langgraph)
+>> /Border [ 0 0 0 ] /Rect [ 356.378 587.0898 372.389 597.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+235 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 234.851 567.0898 250.862 577.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+236 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 335.147 521.0898 351.158 531.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+237 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 122.531 462.0898 138.542 472.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+238 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 143.546 462.0898 159.557 472.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+239 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/flow-logic/error-handling/)
+>> /Border [ 0 0 0 ] /Rect [ 476.168 385.0898 492.179 395.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+240 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/workflows/export-import/)
+>> /Border [ 0 0 0 ] /Rect [ 497.183 385.0898 513.194 395.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+241 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/flow-logic/error-handling/)
+>> /Border [ 0 0 0 ] /Rect [ 325.571 365.0898 341.582 375.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+242 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/flow-logic/error-handling/)
+>> /Border [ 0 0 0 ] /Rect [ 52.502 306.0898 68.513 316.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+243 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/n8n-io/n8n)
+>> /Border [ 0 0 0 ] /Rect [ 73.517 306.0898 89.528 316.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+244 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/n8n-io/n8n-docs/blob/main/LICENSE.md)
+>> /Border [ 0 0 0 ] /Rect [ 94.532 306.0898 110.543 316.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+245 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/n8n-io/n8n/blob/master/LICENSE.md)
+>> /Border [ 0 0 0 ] /Rect [ 115.547 306.0898 131.558 316.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+246 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 437.4305 222.9698 450.0614 231.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+247 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 437.4305 193.5698 446.1138 202.0898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+248 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 535.6945 173.8698 548.3254 182.3898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+249 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 435.4567 164.1698 448.0876 172.6898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+250 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 437.4305 134.7698 450.0614 143.2898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+251 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 472.1566 105.3698 484.7875 113.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+252 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 488.7351 105.3698 501.366 113.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+253 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/flow-logic/error-handling/)
+>> /Border [ 0 0 0 ] /Rect [ 437.4305 75.96976 450.0614 84.48976 ] /Subtype /Link /Type /Annot
+>>
+endobj
+254 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/workflows/export-import/)
+>> /Border [ 0 0 0 ] /Rect [ 454.009 75.96976 466.6399 84.48976 ] /Subtype /Link /Type /Annot
+>>
+endobj
+255 0 obj
+<<
+/Annots [ 231 0 R 232 0 R 233 0 R 234 0 R 235 0 R 236 0 R 237 0 R 238 0 R 239 0 R 240 0 R 
+  241 0 R 242 0 R 243 0 R 244 0 R 245 0 R 246 0 R 247 0 R 248 0 R 249 0 R 250 0 R 
+  251 0 R 252 0 R 253 0 R 254 0 R ] /Contents 538 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+256 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 286.628 764.0898 297.635 774.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+257 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 302.639 764.0898 318.65 774.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+258 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 323.654 764.0898 339.665 774.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+259 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/workflows/export-import/)
+>> /Border [ 0 0 0 ] /Rect [ 344.669 764.0898 360.68 774.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+260 0 obj
+<<
+/Annots [ 256 0 R 257 0 R 258 0 R 259 0 R ] /Contents 539 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+261 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 127.535 720.0898 138.542 730.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+262 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 143.546 720.0898 159.557 730.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+263 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 164.561 720.0898 180.572 730.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+264 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 434.183 630.0898 450.194 640.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+265 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 455.198 630.0898 471.209 640.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+266 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 476.213 630.0898 492.224 640.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+267 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 497.228 630.0898 513.239 640.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+268 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 496.679 584.0898 507.686 594.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+269 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 512.69 584.0898 528.701 594.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+270 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 50 571.0898 66.011 581.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+271 0 obj
+<<
+/Annots [ 261 0 R 262 0 R 263 0 R 264 0 R 265 0 R 266 0 R 267 0 R 268 0 R 269 0 R 270 0 R ] /Contents 540 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+272 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 259.322 738.0898 275.333 748.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+273 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 280.337 738.0898 296.348 748.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+274 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 301.352 738.0898 317.363 748.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+275 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 322.367 738.0898 338.378 748.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+276 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 212.567 545.0898 228.578 555.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+277 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 233.582 545.0898 249.593 555.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+278 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 254.597 545.0898 270.608 555.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+279 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 286.61 473.0898 302.621 483.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+280 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 307.625 473.0898 323.636 483.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+281 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 328.64 473.0898 344.651 483.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+282 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 523.715 414.0898 539.726 424.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+283 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 50 401.0898 66.011 411.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+284 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 445.928 324.0898 456.935 334.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+285 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 461.939 324.0898 477.95 334.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+286 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 460.679 265.0898 476.69 275.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+287 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 481.694 265.0898 497.705 275.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+288 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 356.144 193.0898 367.151 203.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+289 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 372.155 193.0898 388.166 203.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+290 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 393.17 193.0898 409.181 203.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+291 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 472.181 147.0898 488.192 157.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+292 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 493.196 147.0898 509.207 157.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+293 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/flow-logic/error-handling/)
+>> /Border [ 0 0 0 ] /Rect [ 514.211 147.0898 530.222 157.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+294 0 obj
+<<
+/Annots [ 272 0 R 273 0 R 274 0 R 275 0 R 276 0 R 277 0 R 278 0 R 279 0 R 280 0 R 281 0 R 
+  282 0 R 283 0 R 284 0 R 285 0 R 286 0 R 287 0 R 288 0 R 289 0 R 290 0 R 291 0 R 
+  292 0 R 293 0 R ] /Contents 541 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+295 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 188.546 764.0898 199.553 774.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+296 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 204.557 764.0898 215.564 774.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+297 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 220.568 764.0898 236.579 774.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+298 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 241.583 764.0898 257.594 774.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+299 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 352.274 718.0898 363.281 728.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+300 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 368.285 718.0898 384.296 728.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+301 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 389.3 718.0898 405.311 728.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+302 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 410.315 718.0898 426.326 728.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+303 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 431.33 718.0898 447.341 728.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+304 0 obj
+<<
+/Annots [ 295 0 R 296 0 R 297 0 R 298 0 R 299 0 R 300 0 R 301 0 R 302 0 R 303 0 R ] /Contents 542 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+305 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 95.513 667.0898 106.52 677.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+306 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/optimizing-descriptions)
+>> /Border [ 0 0 0 ] /Rect [ 111.524 667.0898 127.535 677.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+307 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 496.193 621.0898 505.909 631.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+308 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 512.204 621.0898 521.8393 631.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+309 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/evaluating-skills)
+>> /Border [ 0 0 0 ] /Rect [ 528.215 621.0898 542.7736 631.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+310 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 526.721 575.0898 542.732 585.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+311 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 50 562.0898 66.011 572.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+312 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 71.015 562.0898 87.026 572.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+313 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 92.03 562.0898 108.041 572.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+314 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 178.061 472.0898 189.068 482.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+315 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/optimizing-descriptions)
+>> /Border [ 0 0 0 ] /Rect [ 194.072 472.0898 210.083 482.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+316 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 496.22 426.0898 505.9216 436.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+317 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 512.231 426.0898 521.8456 436.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+318 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/optimizing-descriptions)
+>> /Border [ 0 0 0 ] /Rect [ 528.242 426.0898 542.7736 436.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+319 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/evaluating-skills)
+>> /Border [ 0 0 0 ] /Rect [ 50 413.0898 66.011 423.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+320 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 425.165 214.0898 436.172 224.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+321 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 233.591 142.0898 249.602 152.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+322 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 254.606 142.0898 270.617 152.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+323 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 275.621 142.0898 291.632 152.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+324 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 296.636 142.0898 312.647 152.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+325 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/flow-logic/error-handling/)
+>> /Border [ 0 0 0 ] /Rect [ 317.651 142.0898 333.662 152.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+326 0 obj
+<<
+/Annots [ 305 0 R 306 0 R 307 0 R 308 0 R 309 0 R 310 0 R 311 0 R 312 0 R 313 0 R 314 0 R 
+  315 0 R 316 0 R 317 0 R 318 0 R 319 0 R 320 0 R 321 0 R 322 0 R 323 0 R 324 0 R 
+  325 0 R ] /Contents 543 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+327 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 211.271 767.6698 219.9543 776.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+328 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/optimizing-descriptions)
+>> /Border [ 0 0 0 ] /Rect [ 223.9019 767.6698 236.5328 776.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+329 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 478.7112 767.6698 487.3945 776.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+330 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 491.3421 767.6698 500.0254 776.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+331 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 200.2092 747.9698 208.8925 756.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+332 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 212.8401 747.9698 221.5234 756.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+333 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 485.4278 747.9698 494.1111 756.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+334 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 208.9138 728.2698 217.5971 736.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+335 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 472.7827 728.2698 481.466 736.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+336 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/evaluating-skills)
+>> /Border [ 0 0 0 ] /Rect [ 485.4136 728.2698 498.0445 736.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+337 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 244.0162 708.5698 252.6995 717.0898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+338 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 498.8468 708.5698 507.5301 717.0898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+339 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 511.4777 708.5698 520.161 717.0898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+340 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 226.4437 688.8698 235.127 697.3898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+341 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 239.0746 688.8698 251.7055 697.3898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+342 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 310.6116 679.1698 323.2425 687.6898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+343 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 199.84 592.7698 212.4709 601.2898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+344 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 216.4185 592.7698 229.0494 601.2898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+345 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 464.0994 592.7698 472.7827 601.2898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+346 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 476.7303 592.7698 489.3612 601.2898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+347 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 195.8995 573.0698 208.5304 581.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+348 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 459.5412 573.0698 472.1721 581.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+349 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 217.9805 553.3698 226.6638 561.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+350 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 230.6114 553.3698 243.2423 561.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+351 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 474.7494 553.3698 487.3803 561.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+352 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 195.8782 533.6698 208.5091 542.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+353 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 212.4567 533.6698 225.0876 542.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+354 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 445.5755 533.6698 458.2064 542.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+355 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 462.154 533.6698 474.7849 542.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+356 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 159.5759 513.9698 172.2068 522.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+357 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 515.4182 513.9698 524.1015 522.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+358 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 528.0491 513.9698 540.68 522.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+359 0 obj
+<<
+/Annots [ 327 0 R 328 0 R 329 0 R 330 0 R 331 0 R 332 0 R 333 0 R 334 0 R 335 0 R 336 0 R 
+  337 0 R 338 0 R 339 0 R 340 0 R 341 0 R 342 0 R 343 0 R 344 0 R 345 0 R 346 0 R 
+  347 0 R 348 0 R 349 0 R 350 0 R 351 0 R 352 0 R 353 0 R 354 0 R 355 0 R 356 0 R 
+  357 0 R 358 0 R ] /Contents 544 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+360 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 399.3802 703.6698 408.0635 712.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+361 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/client-implementation/adding-skills-support)
+>> /Border [ 0 0 0 ] /Rect [ 412.0111 703.6698 424.642 712.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+362 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 399.3802 674.2698 408.0635 682.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+363 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 399.3802 654.5698 408.0635 663.0898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+364 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 399.3802 625.1698 408.0635 633.6898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+365 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 399.3802 605.4698 408.0635 613.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+366 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 469.23 576.0698 477.9133 584.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+367 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 452.6515 556.3698 461.3348 564.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+368 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 499.2133 526.9698 507.8966 535.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+369 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 511.8442 526.9698 520.5275 535.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+370 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/client-implementation/adding-skills-support)
+>> /Border [ 0 0 0 ] /Rect [ 479.0919 497.5698 491.7228 506.0898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+371 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 529.5942 468.1698 538.2775 476.6898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+372 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 379.6564 458.4698 388.3397 466.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+373 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 467.4621 438.7698 476.1454 447.2898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+374 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 480.093 438.7698 488.7763 447.2898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+375 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 492.7239 438.7698 501.4072 447.2898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+376 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 451.4729 409.3698 460.1562 417.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+377 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 464.1038 409.3698 472.7871 417.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+378 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 478.2967 379.9698 486.98 388.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+379 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 490.9276 379.9698 503.5585 388.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+380 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 491.3323 350.5698 503.9632 359.0898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+381 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 507.9108 350.5698 520.5417 359.0898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+382 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 524.4893 350.5698 537.1202 359.0898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+383 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 495.287 321.1698 507.9179 329.6898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+384 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 511.8655 321.1698 524.4964 329.6898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+385 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 533.1584 301.4698 545.7893 309.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+386 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 379.6564 291.7698 392.2873 300.2898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+387 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 513.0157 272.0698 525.6466 280.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+388 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 529.5942 272.0698 542.2251 280.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+389 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 475.549 242.6698 488.1799 251.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+390 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 492.1275 242.6698 504.7584 251.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+391 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 478.2967 222.9698 490.9276 231.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+392 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 494.8752 222.9698 507.5061 231.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+393 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 484.2323 193.5698 496.8632 202.0898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+394 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 448.3063 164.1698 460.9372 172.6898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+395 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 464.8848 164.1698 477.5157 172.6898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+396 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 476.33 134.7698 488.9609 143.2898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+397 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 492.9085 134.7698 505.5394 143.2898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+398 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 496.4514 105.3698 509.0823 113.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+399 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 513.0299 105.3698 525.6608 113.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+400 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/flow-logic/error-handling/)
+>> /Border [ 0 0 0 ] /Rect [ 529.6084 105.3698 542.2393 113.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+401 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 461.7324 75.96976 474.3633 84.48976 ] /Subtype /Link /Type /Annot
+>>
+endobj
+402 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 478.3109 75.96976 490.9418 84.48976 ] /Subtype /Link /Type /Annot
+>>
+endobj
+403 0 obj
+<<
+/Annots [ 360 0 R 361 0 R 362 0 R 363 0 R 364 0 R 365 0 R 366 0 R 367 0 R 368 0 R 369 0 R 
+  370 0 R 371 0 R 372 0 R 373 0 R 374 0 R 375 0 R 376 0 R 377 0 R 378 0 R 379 0 R 
+  380 0 R 381 0 R 382 0 R 383 0 R 384 0 R 385 0 R 386 0 R 387 0 R 388 0 R 389 0 R 
+  390 0 R 391 0 R 392 0 R 393 0 R 394 0 R 395 0 R 396 0 R 397 0 R 398 0 R 399 0 R 
+  400 0 R 401 0 R 402 0 R ] /Contents 545 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+404 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 313.61 742.0898 324.617 752.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+405 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/optimizing-descriptions)
+>> /Border [ 0 0 0 ] /Rect [ 329.621 742.0898 345.632 752.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+406 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/evaluating-skills)
+>> /Border [ 0 0 0 ] /Rect [ 350.636 742.0898 366.647 752.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+407 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 371.651 742.0898 387.662 752.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+408 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 392.666 742.0898 408.677 752.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+409 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 138.02 683.0898 149.027 693.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+410 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 154.031 683.0898 165.038 693.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+411 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 170.042 683.0898 181.049 693.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+412 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 186.053 683.0898 202.064 693.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+413 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 207.068 683.0898 223.079 693.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+414 0 obj
+<<
+/Annots [ 404 0 R 405 0 R 406 0 R 407 0 R 408 0 R 409 0 R 410 0 R 411 0 R 412 0 R 413 0 R ] /Contents 546 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+415 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 362.624 720.0898 373.631 730.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+416 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 378.635 720.0898 389.642 730.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+417 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 394.646 720.0898 410.657 730.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+418 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 415.661 720.0898 431.672 730.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+419 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 436.676 720.0898 452.687 730.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+420 0 obj
+<<
+/Annots [ 415 0 R 416 0 R 417 0 R 418 0 R 419 0 R ] /Contents 547 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+421 0 obj
+<<
+/Contents 548 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+422 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 459.68 706.0898 470.687 716.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+423 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 475.691 706.0898 491.702 716.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+424 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 496.706 706.0898 512.717 716.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+425 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 517.721 706.0898 533.732 716.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+426 0 obj
+<<
+/Annots [ 422 0 R 423 0 R 424 0 R 425 0 R ] /Contents 549 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+427 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 148.055 544.0898 164.066 554.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+428 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 169.07 544.0898 185.081 554.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+429 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 190.085 544.0898 206.096 554.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+430 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 211.1 544.0898 227.111 554.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+431 0 obj
+<<
+/Annots [ 427 0 R 428 0 R 429 0 R 430 0 R ] /Contents 550 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+432 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 442.634 723.0898 453.641 733.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+433 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 267.584 690.0898 278.591 700.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+434 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 283.595 690.0898 294.602 700.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+435 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 424.157 677.0898 435.164 687.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+436 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 440.168 677.0898 451.175 687.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+437 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/optimizing-descriptions)
+>> /Border [ 0 0 0 ] /Rect [ 456.179 677.0898 472.19 687.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+438 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 385.169 651.0898 396.176 661.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+439 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 401.18 651.0898 412.187 661.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+440 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 417.191 651.0898 428.198 661.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+441 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 368.15 625.0898 384.161 635.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+442 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 389.165 625.0898 405.176 635.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+443 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 410.18 625.0898 426.191 635.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+444 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 431.195 625.0898 447.206 635.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+445 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 452.21 625.0898 468.221 635.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+446 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 473.225 625.0898 489.236 635.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+447 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 319.631 599.0898 330.638 609.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+448 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 335.642 599.0898 346.649 609.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+449 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 351.653 599.0898 367.664 609.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+450 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/evaluating-skills)
+>> /Border [ 0 0 0 ] /Rect [ 372.668 599.0898 388.679 609.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+451 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 393.683 599.0898 409.694 609.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+452 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 153.032 540.0898 164.039 550.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+453 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 169.043 540.0898 180.05 550.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+454 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 185.054 540.0898 196.061 550.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+455 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 201.065 540.0898 217.076 550.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+456 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 277.097 415.0898 288.104 425.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+457 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 293.108 415.0898 304.115 425.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+458 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://cursor.com/docs/rules)
+>> /Border [ 0 0 0 ] /Rect [ 309.119 415.0898 325.13 425.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+459 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agents.md)
+>> /Border [ 0 0 0 ] /Rect [ 144.527 356.0898 160.538 366.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+460 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 295.079 266.0898 306.086 276.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+461 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 311.09 266.0898 322.097 276.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+462 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 327.101 266.0898 338.108 276.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+463 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/optimizing-descriptions)
+>> /Border [ 0 0 0 ] /Rect [ 343.112 266.0898 359.123 276.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+464 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 330.611 207.0898 341.618 217.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+465 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 346.622 207.0898 357.629 217.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+466 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 362.633 207.0898 373.64 217.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+467 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anthropics/claude-plugins-official/blob/main/plugins/plugin-dev/skills/skill-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 378.644 207.0898 394.655 217.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+468 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anthropics/skills)
+>> /Border [ 0 0 0 ] /Rect [ 268.592 104.0898 279.599 114.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+469 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 284.603 104.0898 295.61 114.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+470 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 300.614 104.0898 311.621 114.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+471 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 316.625 104.0898 327.632 114.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+472 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 332.636 104.0898 348.647 114.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+473 0 obj
+<<
+/Annots [ 432 0 R 433 0 R 434 0 R 435 0 R 436 0 R 437 0 R 438 0 R 439 0 R 440 0 R 441 0 R 
+  442 0 R 443 0 R 444 0 R 445 0 R 446 0 R 447 0 R 448 0 R 449 0 R 450 0 R 451 0 R 
+  452 0 R 453 0 R 454 0 R 455 0 R 456 0 R 457 0 R 458 0 R 459 0 R 460 0 R 461 0 R 
+  462 0 R 463 0 R 464 0 R 465 0 R 466 0 R 467 0 R 468 0 R 469 0 R 470 0 R 471 0 R 
+  472 0 R ] /Contents 551 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+474 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 256.595 790.0898 267.602 800.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+475 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 272.606 790.0898 283.613 800.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+476 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/LICENSE.txt)
+>> /Border [ 0 0 0 ] /Rect [ 288.617 790.0898 299.624 800.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+477 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/vercel-labs/skills/main/LICENSE)
+>> /Border [ 0 0 0 ] /Rect [ 304.628 790.0898 320.639 800.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+478 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/n8n-io/n8n-docs/blob/main/LICENSE.md)
+>> /Border [ 0 0 0 ] /Rect [ 325.643 790.0898 341.654 800.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+479 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/n8n-io/n8n/blob/master/LICENSE.md)
+>> /Border [ 0 0 0 ] /Rect [ 346.658 790.0898 362.669 800.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+480 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anthropics/skills)
+>> /Border [ 0 0 0 ] /Rect [ 318.335 700.0898 329.342 710.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+481 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://skills.sh)
+>> /Border [ 0 0 0 ] /Rect [ 334.346 700.0898 350.357 710.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+482 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/obra/superpowers)
+>> /Border [ 0 0 0 ] /Rect [ 355.361 700.0898 371.372 710.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+483 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/langchain-ai/langgraph)
+>> /Border [ 0 0 0 ] /Rect [ 376.376 700.0898 392.387 710.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+484 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/n8n-io/n8n)
+>> /Border [ 0 0 0 ] /Rect [ 397.391 700.0898 413.402 710.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+485 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/agentsmd/agents.md)
+>> /Border [ 0 0 0 ] /Rect [ 418.406 700.0898 434.417 710.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+486 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/anthropics/skills)
+>> /Border [ 0 0 0 ] /Rect [ 108.032 641.0898 119.039 651.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+487 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 124.043 641.0898 135.05 651.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+488 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 140.054 641.0898 151.061 651.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+489 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 156.065 641.0898 172.076 651.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+490 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://skills.sh)
+>> /Border [ 0 0 0 ] /Rect [ 177.08 641.0898 193.091 651.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+491 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/obra/superpowers)
+>> /Border [ 0 0 0 ] /Rect [ 198.095 641.0898 214.106 651.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+492 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 219.11 641.0898 235.121 651.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+493 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 240.125 641.0898 256.136 651.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+494 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 261.14 641.0898 277.151 651.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+495 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 282.155 641.0898 298.166 651.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+496 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/langchain-ai/langgraph)
+>> /Border [ 0 0 0 ] /Rect [ 303.17 641.0898 319.181 651.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+497 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 324.185 641.0898 340.196 651.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+498 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/flow-logic/error-handling/)
+>> /Border [ 0 0 0 ] /Rect [ 345.2 641.0898 361.211 651.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+499 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.n8n.io/workflows/export-import/)
+>> /Border [ 0 0 0 ] /Rect [ 366.215 641.0898 382.226 651.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+500 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://cursor.com/docs/rules)
+>> /Border [ 0 0 0 ] /Rect [ 426.65 564.0898 442.661 574.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+501 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 417.137 518.0898 428.144 528.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+502 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 433.148 518.0898 444.155 528.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+503 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/skill-creation/evaluating-skills)
+>> /Border [ 0 0 0 ] /Rect [ 449.159 518.0898 465.17 528.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+504 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 470.174 518.0898 486.185 528.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+505 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 491.189 518.0898 507.2 528.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+506 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 97.529 423.0898 108.536 433.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+507 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 113.54 423.0898 124.547 433.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+508 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 129.551 423.0898 145.562 433.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+509 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 150.566 423.0898 166.577 433.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+510 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
+>> /Border [ 0 0 0 ] /Rect [ 171.581 423.0898 187.592 433.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+511 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 192.596 423.0898 208.607 433.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+512 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 213.611 423.0898 229.622 433.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+513 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/langchain-ai/langgraph)
+>> /Border [ 0 0 0 ] /Rect [ 234.626 423.0898 250.637 433.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+514 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 255.641 423.0898 271.652 433.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+515 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://agentskills.io/specification)
+>> /Border [ 0 0 0 ] /Rect [ 434.696 377.0898 445.703 387.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+516 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)
+>> /Border [ 0 0 0 ] /Rect [ 450.707 377.0898 461.714 387.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+517 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md)
+>> /Border [ 0 0 0 ] /Rect [ 466.718 377.0898 482.729 387.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+518 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+>> /Border [ 0 0 0 ] /Rect [ 487.733 377.0898 503.744 387.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+519 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
+>> /Border [ 0 0 0 ] /Rect [ 508.748 377.0898 524.759 387.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+520 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/workflows-agents)
+>> /Border [ 0 0 0 ] /Rect [ 50 364.0898 66.011 374.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+521 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+>> /Border [ 0 0 0 ] /Rect [ 71.015 364.0898 87.026 374.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+522 0 obj
+<<
+/Annots [ 474 0 R 475 0 R 476 0 R 477 0 R 478 0 R 479 0 R 480 0 R 481 0 R 482 0 R 483 0 R 
+  484 0 R 485 0 R 486 0 R 487 0 R 488 0 R 489 0 R 490 0 R 491 0 R 492 0 R 493 0 R 
+  494 0 R 495 0 R 496 0 R 497 0 R 498 0 R 499 0 R 500 0 R 501 0 R 502 0 R 503 0 R 
+  504 0 R 505 0 R 506 0 R 507 0 R 508 0 R 509 0 R 510 0 R 511 0 R 512 0 R 513 0 R 
+  514 0 R 515 0 R 516 0 R 517 0 R 518 0 R 519 0 R 520 0 R 521 0 R ] /Contents 552 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 525 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+523 0 obj
+<<
+/PageMode /UseNone /Pages 525 0 R /Type /Catalog
+>>
+endobj
+524 0 obj
+<<
+/Author (Perplexity) /CreationDate (D:20261209110147+00'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261209110147+00'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
+  /Subject (\(unspecified\)) /Title (Engineering Reliable Agent Skills and Workflow Skills) /Trapped /False
+>>
+endobj
+525 0 obj
+<<
+/Count 27 /Kids [ 31 0 R 82 0 R 108 0 R 119 0 R 129 0 R 139 0 R 141 0 R 161 0 R 173 0 R 202 0 R 
+  214 0 R 230 0 R 255 0 R 260 0 R 271 0 R 294 0 R 304 0 R 326 0 R 359 0 R 403 0 R 
+  414 0 R 420 0 R 421 0 R 426 0 R 431 0 R 473 0 R 522 0 R ] /Type /Pages
+>>
+endobj
+526 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2194
+>>
+stream
+GauHK?#SIe&:F5UfLNE4BRYc3j?,GZP6Q/e2H!Bd73>:c8\0`=0m?.B!rCq=H_eCB-8gan2IKYHnSWMnG'5O5&AOA-Ro`"]kB-5HU*uo7P+kf-UA57(cd0=q"kb;]Z7uO91lg"CJk;-Fdh."SIob$36qKi_V.gX^=ZY\@--aa3m5!O8ZJR3(Yet]X6.0[/)WN1iZf2dq*YS1*;jpd0IeE^:V`E"Nr,?^5UJKLJl`3g"I\=GhVH]6W9-VD`.gl]^oN()gL[c4BYA[DalWhl?%B)"md8lKtjF't,>e+lJ<]7f#-]@G,rgDp+1UnY4kpQq&8M]/]LlRf"!_W1P6HVc;0UYT^+;#,Ns55`(OHL4EEq(cZGf59R;s#<]K/gt"GWmeEr4646>"YRT'n)7A&rTZ9eOnDQAfF_O^8Ud>UNdbhiU57R[+R!'IFg.-/K.+C,aaV?I[Puj&:C#G/,1046rU:JKV>%,))h%daZIL3WbP./!O-N8f<cr1fcV8iKO"=8;$"Ziaeqa3$Yb"&:8iSkD`jFM'jjXs#8m18mq(?:FXtSB<@,l_P2'5=K_O46b&M4UW"RAV7A[-`(5bt4SDoaMUZn#(mo\8,Zi^Zo">i%M7hsJ77Q$bT@6GC$!>*og7FE_U/d%Pn46[jLU(Ic5.^pFK@o4`A<)0P!>[Cc!47K%!FB]Qu-u!%NPL^>QY'f"oIVJ>k?4Q/2]U$DC.tq6XE[>t$h:G!(%Hn>;3X@*QOsVSU0(asO1s+`6ob#H[=u_0pTI7C94a?3eM?A/XCWQgFFb55olnI$&OV/4",P$gr0gA<BXLmh(+K1.urI4G0AfoROkh:09*)J4:l"N/P4.m[lCtJrL2KqOCaBU=5V7[%m((2Z:&YtbbpI6+b9/"md^).s6kRen.O-;k/6Ikr5<Ge9-Ef[SlU:qnH.U#BGpbWDYKPu*ZTQCb)ZdTirp54("@)K2_^agn@n<F=AeCmc(,Pq\b#c\@"b/hoW++kRaj_V/Vn3S\EO%:)kn-71n6BYXTe?.&NWgf:XY>$/Lgg9&i*4][%^t,Y.O@_"bn*tO\)!G&EnM^YWG\=VT\%CjimUL&9A4D[@)H=KmC0Il)=X\EQFsC&EgR][Ia+:&fh.XX9F@)6D`YB%fTIJhn-Ri*hOjjc0[g,PhW+$SF^a)@XS);W(O\>0F415q-5!k]1eX^3OA_A3L]PCR\]YqnBH=D64!2XV4MVZBHX9)d0DiPkZ]'#!:`FIcE!IYY7?glta3Sr6COkO&[*CKU4Phj,W36Uk6![&7BKOJSo%5!]2`F1^l43[CK&gc/WkI+JIc[K$BNm1ets%j>u@T^\Uotr<Jctrlr"rg'4l>`BPXgd'hfg9Ft/5C^]3hE1=VssE49emEGp197:^_Y+b8U&=Z!QB7P2TGRhi4[XEC&h8$K`Z(s"nQ>)kdqMUASE"%51kQAI+M5/DArB0_[<r-)3OD6q2rVXCK[=j)HL.I;R0LTqO[!j?TQ*b(m5$4U0b#5n%P@KTM<O[c)p;pa>GnmD,,B68Ws;'9>c12HQRLC`\r7*bTH.u_E-RFK'sD"\NEjG,q"LAeN,OB%rX$9G[:`c_4;oojC(;kgDn5do<,CP'oc-bY(R#1L<m>r-+Z9*(]\+8Rfs4\:Y?Ua5X5-fU%t!EW)-o^Y^U<fd0d!e%:*`j5Ft@7pj_<`I)tiLRORC#IcMZN"#BqD2%.h'W+o,UE:8eA)$UpjFhRn@XNlj4FUQT;2SApkF;rS^Q`4_F&;)XX_G>6n"VablFQulLrkL<.Lr;A\:OC%ui3$@#e<0$r9%IsXr9<V3=Y.V>1@3','88,1OPjDW+b?.dDEH6j6Z':,2kW)HolrH);`ZLC5mq*IO#7$>Up-s]%*M>W'6]#5hVTbA?Tcas:1_/'1JB1Rpe_B$"1]g+N(!64]q`o]Q/?Vc%-3kTB5P)p45=bQ'UZ0s1ap<j$N.YXmjHZ(Zcm1T[@6m2>7^.h?b,hTiAWDQYI/G_noO%A/Qu.`@QP"LQ7o3_>.95)R^.XZ+'h0gB2TF1?YR4bn>-+CA1i2sd\^ec-V^HNa&P#h8',X,l=XJjLtqm%6MBA@\6M9;\1+@Vh2TAJhD]1M`Q?YWf-Fd_m/hL:2/f?ml_,_KGGjc$b1C>$r_A5A`=hp';djmXNNcJR1i#;')f^']GNbCZ;sA@0HKZRaog3;@".k-1/c~>endstream
+endobj
+527 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3316
+>>
+stream
+Gb!#^=``=e&q9SYkdT*>"Gh\_!3IVci],f9.7[iF[C*UW6XV;d"u,NT5_`M?j0sAS;RRuuPc]fR;4+,jVm#p-5m@_pbKS;.!;P:eY.ePa4BQNQ"`=>+>BmK'p$%_\"cPlCE2/]=_?erL&%tsCGAgiR&-Uo]:d>jQf8IKl4lpY_WZr;l[<NhVqFG&*!nZm3"\\b,JU3suX:knSH6K?t\@?h]k,1)ls7l$Up)`YYgqUD1qt:9i0AO`?,sh]0n>@$N/6;828AJGS9:UI;cVdUe!qt?%9$'\?SnenP=*^*BFaaHF.^""Jd_EZq2ctPs_G)9]K?3^qJ(`$(9pYa:.N-eh+Gq@%N`Rqb&LS?+iq,2<#`-RPpE$ORl,3*a*>cqRqa=KE&k"CVC3$"$JX7hPj8j!%9(3P[?)I/$8uh_UO@Q#r=)9)'M$0bu'S..AA/?I\0.^A0>6asu*.Xrd,,N^QU\Q5Qn/t>Sg<*q4'sDDH8eeRq2/l*,SeWXrYG%+ZPB0/"0<,qMUBDh^8`Z]:V@kABarQGiTB%2YV9Uo8OB_Xl718W*FH&oN.RcgR;5R5W.[-_@ASpM<"DqBD[[GNF/ed#neeP%L2-;^T*.WXAO.rdtSqnoFU!@DPNf_>Z`04kYOQ4Sli-7a.h5!1fl9aW[e-6hD__65COHk&sd4\JY!JM?T)Xs89&:!ET.rdXrUr,<-Z#\f`+'NrLG_Opcjhnks'jKPU2/Es[PFZC;Vb:@\SKqdt*SFK`=]%#`Z&KC,i-8iMIZd5X'fl-$8/`^8H9>r5Zj$c<!?\aJ'dsrK(p=k1\)-5`5L#"rLcmup0hs1G)7Z@^H!tB6jdqkdU[qa-o6WTX4hen,^g^)QZ"IdU-aMA<>O5KqlsU9k9fATYCg;PEp]@dA#%lm)bf1ZjNB]*9LL<"]iRrI/B9aEP4MnGp#k'R1kk!^-D)OT:g%^55itJ#D:O"c]iS4-\DrVMFeV.Gl'E2L6q"IpI'nf@K/:VXT@L\\]k8TQLfC1H>o7+a6H(0X)Ih/1`][R-h-rI$=m.$\85R*sV)Bf,fg5#qCm@l1.l>+IU"@b@>TR[:j3_;boL^ENtKO)5^1ISbua<@^1,*<%\K%(p5'AfWHoAVFjLPAdlm"'t2&`DRr>U05$jo3F.84Ce0S1n!8)UUGEKI4KtkoGW`h]bl7A24EB2&)n0*jUslL)p\#MM!oX]oreiA9m%qR\8kN+L"5cKikU8U1pJ<M#rM7qWX'NJ[EE'PTl-`O0hIe2Tgn,(B^=PcWNDiQVUaInBY;:6]6f-qM<kA6_po@dY%%`;^48k,#m&GW[YttAW%rThIcEkbm#N!'k\,b_?Yaj6D5#+_UoPuN/'n)7k/Q+0Cn.:nU&tU[aC'I;c8;0902tCaL,A5&]n`-K!aF<C2ktKanBt^<r5UZI;/oORY"IT?m\AG2]@Soc*r:jUH(Lq4NFQVXET>aaj(NF=!CiC4-g=@BYL/i:J%[d17:ru8G-tlA!o`PQ6SleJ9bA>N2>?!?XCuD[sr:k@<_+lga\qmmB_'moHMHaGup)OENDtn'uO.k'j^(s)N1FT77<#nQ8YV!XC^L$JV<7hrQ_2>k8uYOD_Ig"g*q):Vnan4_)HI?OcbRqr^CrH\qq?\",g7'CjW1FE2'jqHdS^H&.:@e+9-umVR,17X?u_uF?PR@8gB_Kl\"Qp9d6E+0o9>#@49KI(WI`bY[`2)(U=bEiJ>ULKEoJs?,*2;@VN90Z'81%iq$8Ao43'nd:f_>N,$>-DQ&6.1:#h;(HNq6WNmM2P@cMa.@l\;j&dVU@]*5oXGF-%IOfO4-\nLI#Y[?"B#2WrCc6Pkgn_5j>8e>D=o$FQ+We$Gc>m9@%JRXp''#!6KD1R6Y*7ddIr1>.os\@Z(S-hEftssN+fA"J%!@4*qb1YP7*,U.L"])#;SY7Wn>-`&:k1&_1@;b1\UPZo,E-i?/lD0b8%_hc5YVB[pOrk,*8=+)a3B=9`CU&)0E5cT$Z\W/]?,\2bK"_@Zp?8>)@D<ki*C(:+VuSj1/Dm0_As)()Fmlbh+e*mXqLgJ]RRs[Q"^[6dgB$<B5Y>Q>2+3MFbRAg\01*/p1_Z(^!:=8I21sX?Jp-^[G?)l76q4IC(\IjLS$lB^e+1:&pJS?i%B"Ne@)+m[W3V",&G"SnQ=9+?5OLOL/.KY'>3GL?(LS.&"+81B+UbX,9>c2^4(jOrT%[[ceOo,X-YNM2n.#XiRGIq;<rq@]C_ln-2bIr@eA@#o]+:-_I`?PFuLkR]&%5Sc[FM+n9bVqZfAr8(s/BG(1E,2n:7CQ-6i5ILtoi3:LCNi1Q5ql5B*Cl1X%[2p_)DCfS'/>Z1$SPB1;Z,^j7?UnZH'*U"t"-):nEqmb,41H*7/MH2`=se(J+u`3fHQ6+cA)Xg[P-(tei'b[&IJYW[WD\3FW2"iFVHo_mr)``C:m/1oFr/=]%En5aXU<OHg+hL&pAUsA,dn8*PEg)kR:`U"JdZ5AK:0"9"Q1G#ssS$1,iCNlS`;i2AX4%Z$O0t%`cN%??=`>-XYn^T7>hHV]nm6#I'JAF?h"f*n(qV_j(q6^+>#5b."E,Mo39OlbJ(!e\V=S<0c)%4u+M0bIDN4&0$UOb5@.R]_F#O@MM9Z>&(A<s4]:Wd8mP8>p?AZFCl]bdI,/J\*45XUAbc"`"m=MqNhfGKQn4s+clKTCc!Am!7UYk*fb:Oe\4_SGk7N1[SE4n/c2AoNV[UsN:f,nl\oS;ei]=jJm^4oJMqnUpGkltQ$k).5TeJ$%!a&oCiG*D`rt(Xh3BXCm#ljt:9`bb"gH33ncs0dDQ^&jhAThDqQ/[!a4Q=s]OL7fN^Wr#Ph;G4(ibkhV"c5H>V_>3u<<a0IO"9VrRQ_i'_TP=87[o9KD`]$k@L0MD]p!g)ZR)&T6M.=3ge#5W$L0@@BZe*Xq)*C_E?@5L`)dA[K,JUVn[T1W[dqoNDs.[,/G-\E/&Cbf^r#HhUY.8tP1-^hG[h4A^K4A9n^Kmr?UZsn9IY41I?lX$r-GSjN[r.R<_lEfr355nl?:G^DhlefJ5M-TE3p"RjJ]i$&PYJro\^(RslL\=/RgBc+[V4-iN<lqW_Aa4AE&"p?pQ@P=;>jqW6h]YjK-ag8m\ooPlDhdNTX]ZQsj'/`fZuG%IYMgT^*BE;Va\n76jfgk]KN/l"$XC,;S@Xh\("@.\0?`hK/#JRo#h?&t;Yh#XE92DU_&UHd:`/!;bqh9K&&Jka:\ro7=!WKFJbQ3*$++Q@?7l-A[*RS_?IQXKd%*sC7Ba*jK.bs?3UD%JFC4OUKnBN!=s(F^Gl30nO6NjcX8`33Q>*T~>endstream
+endobj
+528 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2514
+>>
+stream
+GauHM9mbVQ'#*O1b\c1="VMq,;U3CR\nSTj[^FWQ@C$3+KI"JM_#gEtm*d'6!D-.QC/GDQZ/\pfnM)heG<SU7`IG8k)fG`UYlNs6$C&A9$.L=d/8jEYn`ojM,kNMpVa/*:UHo/2ncC`@iU6*6%"'/0&2k(&Pcuj/g//4K=3Y`Y4Y:CZ,9EF1SH88LU\lS?KV2Ci")V/W1Ka^9%:!/Q]m7ACq2au^Ds)(`1V^K7Hh.@;!HV9+=;]sNr\Yl#G6Zr](mrLD3.:BH'9U68*Y![*X'?O6)A&P3<5u475D'P.f=V[:2mE&_Mf11g*=`-8,[TP+GC4Y+A\[/g[-Ls&,=\D@(?$S!KNh.jMW9;,%ro<rGd#Zb7eSkq(h%A2O>g;jr>@H<*b;^j!h#H]`5in9.S]H&<#LR^g$o:"Q:>F.ZB`Xe3T04j1I(/DG/+Xu/P"<sHrr8N/6b3miF9'X#4RsH,"sPn"SpdA#?t?4AHp+WJ/42DClqR>MG)#iJNL;4Vo]_C*t"9#.SW3:JST%U.t0/N<dtr?"kQ:7$cp8]d(kQ+bPT`1?76M5-f0PF*`/g^:G%-QAZE0AIcG.!+P7%VYO7CsO15_h`hHj-fu0EnpeQ#8E?jTL*obHhQN@K+O9Iorm(?Be?M[;S^P<"<2R,!$=?'cR7uoS,[gsn'bU5[a'G=,CkQa@bD@f5F5Q/C:8Ha0JG?E>0?"%U<'07@O^B0_Y*e;#r-#SE[ep<LF-:3cUBqNN"l,m\dLCe4HZ#m)#g`[/'8jhD`n^/.9Ma2'A-cn%VIn!`;*&;SnrK@pX"Ks`nr9$n$K+;eL-\bE&&i',`lF<,C+H/:>0;+Plfsnra!(Dr5?/9;aQnfI==6N%I.q>dNn\dOC+RCq(p\K%rN!hcoO9P*;_UW6sB!T5Ip)m:mG^jWPkXH8%Q)IZaL;74Nk#9\cj>m_9*R.CK(.3K;?i4PtK7_/h_73-NkOCA-n1;^/;E=Ml*]VIWJ`>5]\/A*$hb?B'L?MrgKH>CoWG$h8#EO.e+^\jZ4r*Rf&`>p4d$q+%6cA=\$ipp/I0"j"+8Had[H@QIrc"GDCJ7K7Cn03ccf8\$0iT,!#N08XKmt\@QsF3Vp4sT]d^9VNjKRfujkI(N*3amTT1&6rQTIR7@Us!u;p5bVKRKt-n-bC2?p4oPl?`F#:`Ot0b-P*\7a%<@l.EgEo6bs-O3\AM9&'Gd*)GLpPlR&/f>85(lcHSM3Y0.leZT\er_a*q]!$)i&.J&6,9>B.A;/\^:Aol_Oo_.iUtZ6tCl$[]GP\o[Ti"kIBsL]a_[G3OpkU!P4@Xq+$BROggct?/a1hN]qTWlTC>8+@[ebRBe79;NcBN\FfKE?j=`j3gb!NaqmWA,02a*'Q^[96Gj5&cQ_UP;9=cIWhh@.:hB<iGb<:-N+M:ur48R5N;h(mdr\kFoHeL7gUg-Kq:kP@'am##u5?/]:DXajh]["J=7?_/[YUS'3OO/L>h##@0r4L_eFo3O;&U+48gV<T*H+i_KQ=4+P%$:(Q-Ro14'd%q26puSV/IOO[D\nO+j\h$Pah/\-V?-B&Y#lu:p54M@=MMVeOpbZl@Cne@@Wd'+U:"A$u\hgt#'kQ,[Wi9:@/V]_:;.!KJ0U7A\`T7<;9&m-k15<S%/2c;jb89B[$N6oq['+a/frVb_9:L`FrI_*2MW\SJ=,7nFR"Lhbm[-_hVESZ,Ha*e)W)hOB`EHQf(X_.*U0Y*O3aA3?ep:'F)<&&f#)ea16@Qku&urRJXU3SpI:8VA92(f)[d(F^[(qoOSk:h.CHeV-,X[3oKLBREo)<rZHO7[S*1sU_:osN$N%^Ya3@)8Q=kcMCl`L\J%ubf&SSS-gf.)$R\"68:nPhV[PleM=bEQes=f@Bt$lS):bt?gjrL_H:Z^15i:iQDcT%:iM>-:6&[`JculV>LG&+SLK_p\5A.EC`JqGk2cX7LR@(I`5ES0g%lGU$*H_qCf,kd;DH"uUl6D%25k0MAoFBDlnPO"3IiUF0nbRQ.6a;ehG"*H]MpL>EYmGMn;s`'B`uEM-);0,cC^Z$KQJhHb74]L:YZXYnmD.ZYGc`ul,k^\mSumRsK=:O-@^7hV`49E`2QlX0iONlW+E9Mc7`6E/Ja%jj.^*%T0BQmf]G*(^!.=6$>Z,(JY#n2#*G%\Z8rHmocn@/c4\i#P1Yl"fSU/UA\dU=i1I?mU_RH!dP"GXof[(S$OT-UL4&Z24aKTm#aV:Rr-3[M:BBY[74C^kW;WBj`-J&)RfIJ)+Ms]TB05/V;%/=t@9'?u0Z7Sbk8K.N4LQ$]\u*?O?JWSX-,l]S-,=hi\lZBH'!5=b0WQ1`DknQeCg(JO%KlJS7#(Vs"2Zm`RW!dR>D;^J=0J#:h(ZrjXHtN.%b\">dA*N0tG4f/]Qn9GhbV_`[,d$M?oe"i4,&8^G)AZM!L@A-DoSSD:i*F7Xj06]+[;>81*bpK;4KD:LgePJkj7A$>Z6V2#el@IG/V'2"nJ8mglK5*JP^N*KqlquaV.'=Utj"9~>endstream
+endobj
+529 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1374
+>>
+stream
+Gb!<O9iL(A&;KZOME\>FGbc4*_hkVCL5M\1fXiL`K/C"a*dqQg2X@CAnS(S'0GMTcSR_b&\M,)4qX&aoSJDoUI*qdR:'#g3JFtDrb$Zt.l4Om[,8a0Nr]23R953;d#pMjP!(c<u/99_Cdn'bH$Vg[NGTJ.^nGMR8K(6r0>YmisgL.t9#^uopfn=Bor!>X7WXJ#;-&fr.R&"\InS*5(Jar21UX9orLZ@@4mH&9U*QInQa2.h;n_K!(lj,e4(mrQqr-Gl9M9'-,.mouVH''&K%#AhUP-HRg)N6)Sk+tU4^uS:Yr)=uOPC_m$`!IH6RtnV^lnas'?"ZM9"saVP&;u?Om)6-EXfeKqV7ilt<7Sjg?[;pS?Z&AH:ral*a;iOBW`4,;5WgE%Sl`+aQXsUN/5,R>16^gIH+u1&a*C^CX<_eW>!+=u-rJ"(1(1(GYu33\mI*tZ022Y-0QNI^FY-1R4;%3jP.rM]S+-m?>#gR'e&f04BCHXSQYWN5+Rhm-//?dB>b;$@EXac[--+LXc^H_GQoT_U9e3>FE3n%<3NKbPTPS"+"@b-^RDJ)'"cqhU^kdCKj+)7:E-ghXLjUd"XG)T8\77(?B@R+7AC5[$lG"\f7TYqoS+2T)ho[QOIcMT'`$g\Wg/dYk'0"L]+jKIl4F5/DN=VMu5DXYm'SB;N;J%`KZYOs?HcqCuWi26pplt.t,7P,;Ju^Gbkg<%VU:#Vb``HCpI]inR&[Wso'J&g!-0peB;mM[1qSXkX:1CkT^XQ>@M-_I)LJrF]I7M*F1^_R*n&Qn>g,n'PD5VR+pEH%!Z3N=ohf?2'7P@PV^&;U/>P<`n4I[O$e]$\gcX9$9YS*UDnk,TS"(T9DZO#pU_1L**Ct(*(SbKJJoLr,ee'fA.^c;aoJ'B("!\J'VdSpb`ND,m1S/:M6l4TfPMH<cEQCBHU,3^AjEVJdGN=<7`3@.F59kAYhMo42.Kk#fYKc8l%I<jh"eC2TL*4trBggMmn1i\PDX^A@PQNTfCLKn1\E2oR+-Oq[eGcX/-2%F!Zl>ABD@i!;c_.1H"4DZRC1O&#\l/>\$PJ/Shm/$5fJIV&8XaU!2i&88cYlc:3]$>`LFm%VSiVtZ$[!?fViZ:#b>][RiAYF?"^tS3GFC![^RV.QTFPgrl7qlr4)@q=&2^i5eg+A72H+qK8o]A<mD=,"'nu*EOX:;si)Bd=0H>rjKR,q<8EICFiT*N"5L%2G[]#YtHY"kcE`a(N?T#_$65A$VBj7UF;mkqSuA"oO?Nm;Ncs.#+m4AD.[2SRiiGW%&uigL>b*cer]Wr1g)+HGIo[K&]^,7uINd/p2Td_O]'L6&qW0+lW1nX:!d][IKa7'*Eg*F^METn&?A!RVRe?2~>endstream
+endobj
+530 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1530
+>>
+stream
+Gb!<OgMZ%0&;KZF'Q`LjWq4X&<P%M@#5'#U]*/Q&L6cMBNC7MQb"7ISI#!lefK%%0UiipKi5DA6q.Jj=bg7E@q!0f@=UFTh'V+n=GWngai.Z=[dkQfY-XT[9,kS_p#!3_!?Bfu2#*D+YiUZo"6Pr.O5RC<KfmXRQk$8"OPP'*Ufe)SLZNJu+*eGE6[gHXC8O+oP#J@Gigs_<l>/K4aI.V+[P@#r^isAtN-DRoj[iaOHR#"pX;ut,1<RDfA+hXQfpoY_!nn?!_atjATAO@b4,nqdBd+bR.):QPF-s@3S1sOpnoM:kR@)Qn2Lr.(?dNIE1Lph3u'gpF*k<b@.G+&n>$mI=6c,-VF/qdgMkIlprD5*MgE""("$s108J?!6m6+OFEa]=X13F1$!<$bl)Z2;mgltomSCsWQK)3]cJZ+?&%KAS<%VpOdH];Zl?!Tq:1e,qc>&jM8B]9ZW%lI9f!\ZlrE0C)cCW6>CrW6<ISl%k`QNiFTZ.rdqQE_=3YUTR`s.&Y*7Vb*gmk.TXIl/&pr8K6<iLTSIHl!6_RiN4NORPT?sR1M,dS7j(>&SJut;:Pi4\9\Ju4D2`.9aY95BnG?<k%$n_6"U;>M]f!b%/&d[0VoXofPn8GcRC;?[A<W_`gMC/d.2S-*SN2Z)<D4eI(Yi`M@l5#Oko2D4P]E!F#YHt:7j&]9(j(DKUf&9141ablF!'+a$?U)U?0:)U*[e$,UGpQ,<FZ3_7HE&ctGS]aQN@=lN&>];.IGp`T!)&p/I@:am?_T=`)5t*'m,ab=L$<8iC<=mn^KDYS3'qT!g'iX[l;&6Y8tNLg!lfL9F-*HIHZcNW9%.dn[[.hUAA^9&oA)ktuQ,'9A;?Cm0=noS7aIEgt)PDM5Zo(ZGYK*GW1Q2',0+aE]Bn[;I!Z^S'@*X]S*A3L-I13uckq,!<=ml^Os+!RA4P)fT/Zpmpsq42W.Q+32aMH@U^"73Q8I*Q#WW;Sa>;W0aU]V^2+HG.M!7\g:of:oD1n"0H'grDo#sjMg_Gn*Y^:bVpQG,DikoHCr223m&/b_pT/PdD@SkiNl(W77fD%R4B:d]l&(u)`Q=^<V6bjKI'A#%8WGnmc(TK\tpmF@=g;6]#F'Yj4f?Jf@(G00-3?*Dhf[^=%is=$7(]?LN"g7Rs=QTLlX<K*5L#4-=i#U-X-pdE*D6XHXF0kboN;a(CM]EdTu>70F7\?e@m$Qh#1)pN\nKsD+s`a>`rjT<@g6Enf6@dUX-HB#"O<I5aC"8:Ia`>8L^RKdn:[,beh6<hsQ'mV+9sg6-kle"#T_4?)DcM-cK4g;6?DikU3GU$cZn%HCFUp02TBt5;:Ca'g)UkdRkpB-cY#rfc(E^J^IMdl<pn']*G99A%[<<giJK6?^7"h5fdb5Q'Q:Dg=5I5'?7J-%IItR23=Qp3R+ba*'R;2U4;Of\PE8JA@$lpL3k*5JesKuIeXJ+3N3Aq=qjpKS-aQ0HH2MR%k&icEpFk0mFPE2r5s>;D%KM3o[sQIjThiWmaAB1I$]DJIfRc4\eG~>endstream
+endobj
+531 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1492
+>>
+stream
+Gau`TgJ['$&:N^lqU(ds/i1)VPJ`gu'o1KcDk;1cdb(-[dO6o7JZ=*FH6g\$S*XEZ%THScOh/m23IMbWYjn'eT4n>qgC1.k!eeF,%`C51Qq_!E48J'X$sZ+#+3Yk%`!a?h*KNZB>^na__0*R#TE*:_-4N(Es-5s!Z8NM4CZ3:#l(A2E!n1;AEddil5VD[2A.8i^;@d@CN5f3O=#5[4\=?<(\=UX&nb)_Hn1V_SOXX4jV"gok#'L-A=UNZU4t]W34C_sF@&6PqUo8r=EWtg'b'D.qr"0XD&t.6#qZO7o0`+:kgHsi/Ja%iJhrF48DYjf/ZFS;9+J`Td7NhsJ([Q>(q0$Rn[1V_V@U.[OL,p<L(ldEL)F,1+^n_YWQ:[M+]NdR?pX5a2[N*$T6QBrK#=$Y^H:0I`G!/!Bf!9"FeF=NS5nci*oULGX?@1;0Xt+X0=d_gGM9&@CXEcGdNEe#ZC:-$\*iCk$P_M7E6\6pICTniQdHn,IVslVq1Q4ognQs9u%0K0qMCN6cHkfYF-^*)BV_IB7BrHocI*PZh2N,qHaXZ7pEiU9#Y6ADN/5_C;fkJ3ROk,OYW*r1C9R4cQKc!!`'OY/ll&lq6[%UqA@N(g=.i5j/OR`.:8QOF):aGsPG9l%oLqfdKLJ#YAie>)Tq?qmb9;L`@=WL,06THP+h[B,ebCDe=65E-%P-m]R09gHfNSe1cIY@)sDX$#IGf=Oh`3!QPUj+KPj.J3_56eA#?8%dP1DPUtfF4Pl0137^^c<gncUFPn0r??]-$l%hce5,40tfYFFWqRUN21.0N+Fr?p83(um;[bJGhK\+VANDh.;L7\aV?m)d\B+V4a6XLh]k:3,$cQ-j;kTnGEi)FZl9pZFdn:nX2'6ge'%@)<BN!oC_3kbG?9/b&"&/IJQ4S,\L@=\*K\oL3B]p6)uP(:O1+=qf,OE+f(G'ObMOSRk>\/ApLMf#LNW5kbj5-oZ4C@87K-a`IRs'"Tj2Od/2t0XYt\7$IOWbhs%`@<IG1qfrnE8e`]/R;iul4&*3cLTMSSbCd]J]:`^9'#fQ#]-.ce6A[;=8LK=`3'SF.63!bn7q6=F65qc+0lhcX-`1FP\OO(YQ2%Zd9&?;IiSj0\gG"5KN8Z`W'kYsZf?696u?c2khgY]g?64^!l5ZIlA.e'L*q@HccLAGbVEHM0knA2D!nEI#t&4Yo-pj(eggD)AON4FkI<!@oMeY^iWAFT4gc)r*[6^&RgP5s%Z.2cAW0HJRXU%CmZ[F:9Uo/Y#iKD9%u)EV]T(*:HiV.\pHR[Fc*#:?@4"f05DZGd'ErM"_VfDllg#W5;#@g(W3-,r-kQip;]DHX^sFoqAIR;H3MRRQ!2hJ@acdDIdS&E`)'u#Smlq#5\ZLhQ^icO'5[gaIA,+*I;;hc#5,7ek>>0hO;u4;H^3sC:.u-G*JZf]h@9*Wk[,1daUo5H+E.Ur*4T8A]@e6CTs/os'B./pi4-ZhcB*p)k?g2ctkM-~>endstream
+endobj
+532 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 589
+>>
+stream
+GasbV997OU'SZ;['k^[2lGRic-f"qQ1E`[uR]p98-#PHu7@[=Vil@,Okg0eI80f^ODpJ1H\Ya?59;aYNJ2\pIHO@oW*^DmJ+l+;:=$KbSHB_#D7#$X-#nh3n64`sK<=R7VQ`)#0,tnYqgm(E2Mjtd;JnHgTXb%XHn3tLkm3C"!`ujMsA2Tc?>%&F7`/c@1&+=_S"T(08U]&qkpl2'e\m-+`\Qt1Ei.ea?3LJ!;HQ8Z"U$>nAA-gnlBcE8$#3o8ol<O)F)+M#:Qh@A'L%IITf-B&cJaarD!V\5enuD&_NT@XqKa\e)JhXDPg&lO[\8B9?2i9ThbiUs_)iSd<'COg0@hMX9kkYSV6^O+e$uOa@rJfi1:S1s=rbY+"BJAQjNd_cmXM=+G>>32X%2]o::1B_>"VFup+f;8XIG^Kqj((Y[pG3Q3NK]^_mPh^l93'ZKXOg26A/"lQ0&-:74:D-+(mT/O9*96"lh&u4/Nt3cG)0:XR0U2`3"C-*"J;-+.'l\Ck:IaGL`fm(MGpLu%%SlVdr!c7[W+ZdS^(5PXSc@f%tE(i2&LK#AmN\N)![=MoKfO0]]^'1-TK*'MZ~>endstream
+endobj
+533 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3331
+>>
+stream
+Gb!#^>BA7a(4PFJS<pA&bh@qs[8![0.`2CDSLbFn[V!"!LUP^@73o9;9*q3D+2?]I>qCaj(Vs'&'EN?WqqSo,'fJeUgGV:6Pj##<3dte,mEjsPCsV\9nsmuXT7)0#9g.7&#%UHkNpTWaR^p-gpZUG6B,Pt9\Pl,BpMJ*Aq>if,[!:/,2s&e+h.;n1)hL(QDKD'Zi7F3N2'9%AQ>ib^dq)-AVm"D&>ghW`fB;<)H?ZeW4+6k_(]#d:<)nTLP6g\WbD7KdqH8R69Ul+;B@h,KZV])X[O<e.Y-^_VaY.oPLN/_u8]t?QU6O%9FSUbGIq7\f*;JC?EbB::nhKIDp(f.BhODl63jiS+q$]m6`l)][M_cN;00+LGO?I6)3%h8laL14g';\=1UfJb>O@_!hM6,gHdV+^*D6i"saEkk)Z\GPU0+4&1W@1DB4K"/e+qXcZ`J$us<bf43Ks!6h-WdT]7I'bPnNGKmG-"fP^mTL4=n@J7RlU8uo-`/nEuCU;#8Wr#en>rUEsq,s[/+c<#Qr&&iS*OHf[5@#2DB97k`-D-_?5C_LO5BuMuPPua^NHJG$kK;8an;G/lY[d4-nW+dW&X%#O/hFg^<tpq\HcHA0ull=CkH2M*,T0Z3)%Y"qesFHMHWnp4a7-AJ&S@P?)JH$/$C?-\,qu!;/#WG8g+ERdqLcgTb"\fT>>0DAf7FF*/^c:hWFP8cCH=-sjrj*mnShDe,_@-rZ@$&V7j[Z4M#-Iul.Yjm"6nR?h8]`n,6T#`][<E*"4#;AEDohOF8AainaQ(Vu3NWD/]I:*&4NX=S2Zb)WrlpR0KAi<F!XOub/RS3c`PWt)%K^oI*Ai]Q)%%c9LpZnFg"Q7uCNV8(CebX//#34i3m&dtpI=ND-N6A8lO-%_-+g%9VqCZ8If@9Q(m!h^UpJ&?!-Q;Ro$,'hfnF4V>sEOA'M;2+tI9/paZAX,[jE]]F`$878mS\p#%FqJ.cM1eoL+pY[.L`UQu.@-O9Q9S(-Th9AomM_c0Rs-icgX^6>d%<uQl\0n*bm%AK[g\O'+^q^+[IG6i.P'OYN[P_&PupZ^ge="mWjiu7XM%KBr9f]ro>'B/7Ad@)OXS2d`qflX,3R+Q[MaG1ds]^<g1oWhf".eP<6QZdP:MMY/7kQ:\ME6d%G^T/5$*VoB!^'V.]^uDf"QX*o7e"q,"[mNUN*84EZ!iKn2Zl_fD^K$6P_C$rA"$:#9%@Yf9,*rX!&7CN7:G#b7i<(Stdj5CJi$ue1i71Nm;*6(:+b7R9F.K;LS@Y[eg=/I(HM8KPWT\c61s9#5&$VPF3TAgR@I\:\J,^]l`a!n,gAgDjuGugRIVJHIL]94b`G'RqAAMT$<?)Hb8FNh=P=cS\7bhghm/oHQ8I:HIK=i)OE!PpX#8JFhAVWr'pFbHfOK6>oQ*tgU5kko&bD)U"dJZ4(0DgD@=DYXYMC=<E.Qt7t7Z@ibgN0OPAAe*!oC-,)YC64-0s!SSsVacuf9aTBB12[76lLotYRN2C5"/8OL\\)I5Q_Q7K7]K>p(bn_fgP?4@?lZP7&aG_Ff_NII-JVfF#m^=PW"c0VqS`EKQ[,iHu["&E0$&6oN]%S&oV)@K\^(rca#<ud>]1,W,Z$#t:>NSq0b-Z6l0eT(.LUjN^dXsLA[6n;95'Jh\-Q?GFc$),-84(AG\c.K!ub"Pgg38YFEWL@c?h6TYZ1;f4/FInQa?K^j@(Q`Tg6]gfmHQhoSU:<MaX*+<0.PS$E9%&2a@;s.8%?6<SgeV2172:ks&AmX'DY9q['Um7DpIl2LFDIu'-Jsb#Pjh,TaEEiJ)n]G?;Ph<#`<oHS<MN53K=06I(';BBppjB>%+07g%2peo(BXmX9-W"tRAfV4F=>KeYSF-m<_YMm\`rd?$.^[(\Wq"?fc!$lDT;UOE@e8HkoA_?:J>cXi)/IgG#S_6X;bZsko-bPi[R\9h(P`Y]%isK?EN_J0'O@0$00,%+V_Lb2rJb`jVt8EAFbNbWtYp$"&T579guo9`?*e":TLg-mn%2_o[3H@iKlp0crHp%D>PI\h0GOJ1GqJfoB-59ib^($=S7,oFs_s'T^T$DAH]'6bcC;E%62h;^5(/O^hV!and&)j?SPq\P\54tZ&30g)J@@0KF+BAVY;S+KK0*1W]61J?T>K/KGW#`'Fd;1h`%9SKrS>YgE/!\5VG%r-J2YaT]T>]-NndjLi13+RuJhW%A.u77.pZ:.#N!_l`TG4OpJF[;$/pI),0A%>-1=>A/bG6).+<ei?n'GL]p:jlPo09lh@8P_4ccth#cRh(Ppl9'FlD9"j4%O\9)@@0\q%55/078Gtri2GKM+U-a."d:VB#B=Vl,Kp7)n2k@ZG#;1)$>j\5.M<PcR!(eP_QU#\&C5aT0rlL7nV7E,oe04JIX1B%Bi%0KVOGERSb%sJFD]F)$2Wcq6IGTuW41;QL(MJ<X$kj>+1Y7^O#D9jh<VX\\=or`TCo<SGfMj^"WR&BJc*b&lu!)719k2eWF)+WesbM"bqSl)#o?>:%td5V6m(hAcEH^8@I0]ggt7J-k"di<ZcH4@7I;!!iNX/1[5N8G.9[AN5ANJK(]n,o0i8!)0M-j*S_h;#!Y9rq'iN9WP9lcd@]Q:V$p5u&LASos)>X;9i7XICMNK5mn8N\,AT0l;t?^MfpiSk'mplicjO@0/A\P6'XU0W4@#:Uh]gK!a=0-e.ppN;cV#d';DXju2m?'Z4r2H,_!h"7eIQZn>0LH12OK'MgHf+\WUM]pU1`<D:nIWeeDBKs`FPe2/\TfUB]N8Vn'b5_r^*U1Mc;!^$\O_I@@c\>?2g_\ebRQAnmU#1!TMZop..\-=f]Jak$R2rmYn6uNj#8*d`g5g?eHaBrta+)0$T=o/#nG'i?]:@0\4`4G*T=9.8K-O:jVP&ni:<CqkLgO(6V2pL*.F0O5D;O3C)8lSC(n6f9n3?h#F?OTbCSi".%VZ*/`(\2D:G",6Mm9\NFdi@dISNq`)F>f`qO8@Rcp=K?,O+#JpiqV#;bbB9]KAnlS^]SdAqZ[Zdg.qsN*m9MI*sNVYK85$p<PeZL>hUHoLSYqbm'dDmj5uR&G/-,`(r!R:TA<RK@eqOk8s>Y%?FP9:fXl.a;`T,oTdDrc]'EmL*Z3_@_mDKr]]"&1fG)aYdcQ#rnG&:?S_UWId;_8&)mp099eLFZRW6PfG+j%-2rY`UepT"c364Ut\][p4JA<igDbNMpf+5pWBBWiiQ:=uq?T*6uP9j;F!/WJ1$F%$5kf6I$:#sqKV"qKSI_DSiB7=3Y\RU(*gmZ=grL'07hk*H.kACpR9%oag>4%^(n_IC99XK01fVtcgo^%&r#ZDr~>endstream
+endobj
+534 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2519
+>>
+stream
+GatU4@<:25&cM-)YqqfnpoY)qOeP7oT@,f.H?[*AZ/+`$?DdmfOG&uH(]]f[RJuuq"\";lA&i$FYq-O+@Meq8m/s7#icjZPZ]aOU[l!np9%/T6f/0$%1V18qMqaFk-c'7MSM'%=/=+[?=\t4"8[P#8p"P[fAi#;\<)SlQK4pCkq5U*WPCpCL>>'<Q5n".m,mEhTe81/;"dofqQl]Labp]:?P"soI]m+`o2o#?>H$Md/(H3.KY(-3crJ,94@kqaiAGEMeVf53lb)E&KRUc,%VfGpOP'/aVg?;^E;-9!RlU#1*(&)6M/W=X(s,Lt]dd?eqgq\PQ[KtkLSp,W7#EO;KQLrLW1nR:S10pd07,Ftd*\Ct1"j8Skdg5td8VfY8=Rh>p&M,YPdI,QNkqYNnP1JN_K\g7O&O$f#:IN^1TjJHliui*g)pXoG)3'5.]Bp7C9\BoZ"%/tF136&h&&K1g'I@HINu.'\Zc3Neb)CG*10lnC3HCQHZBDlX:G.U)_Dk*+Xa"E!-M,5>D>kC(pf60.j[pGA:&$lYkEO.`g%K3:/S*=VE8les-`3lAeuEaKGUE&>%ao>\>rRJE?]TO2!^GsJW/=Q^'1N;HECO_\<[pUjO[Y\#>d"/Xgol]*(:`f%N)0]K5qBJ\4/L2CdEcH-Eg1Y6)cnuDj3/Vp?f-Y/93lqb![N_'C]74g'(hq.rGqN/h;gM'mW-"]L,dXm%Y:79D*0b>W,e'@i)/iFq()qdbdq;t/*l0un/oE`[1n>#:1_3BD`Yp=$C>U0[:/\0""4WG1NH7%!\j0S3'^S;q^oV3=Li=,kMhP7=DO.B^It?Q.MFJq[di[r?[ZGdh+85m43#_LeO>*Ie$^\o7Aa3*lk(EGqF/ZR#Bf(fF)d9%U[&$2]V,6oY4.LSE$Rl\"duJ)&5%:Y1S\\DiV4EBbGb,:n2U^%(L#mqgm@%!"b.VdP7p5Uqa$i*O.ESi_8=&":K'*JZ@B*j+1CqABRB2]i%X8N(AjT[K-pkH_M:M;s1%X==]#eR]$B96j,F:m02qM=JIR+b%5(OtpL)?TGD"!M)&j"\lY\C_U=]^'rjm<DP<AK,Y91:q5&e%Cm)*<96NuGJ:'Ed%Js\Y-U^+u!6O)C(B!=#fQ41J;UicH6CI"k68_'.G3.u=+53$<(c)P>Vd(]`?H)2ZYW@D3;c2AN:SQ<:>biiHY;I5$L3&)S?[Bnr&P"M:gJjdHBqO[+)]shVpG#-f(7XkNYdHoJZ.3.`?gZ#N'JrPB18D6beP.&ShhHuYe2#gD&n2I7f!@dl2RDX98&r#tSUWQaZLW4WS'*8'fp/HKUe-8chmh#!@='6u>FhPMp9du'u8qMC%9mK3n7Tid&i]>%bJ9i>^GpS:f]-f!_i<_'iC6cnkromJk_DI.6(rDeYECrM00;9`^Bt0#t,KIHedF[R**mON4e,0FbVaH8fRAFLI7n#D,G[[+gL5LQG93H*k---hbFoqbW3C)GQ6JL[&+YV)o3!u4c!09S2Eaa"XA#;n04)[Cg<"u^f!7XUVH;DXc(kt;lSZH#=qBJ^2k1r!d$`"KIs%PP:$R\'!JmO_Im`ZV]HT`oB&6ObVp_7f3NHW_`9=0eBGsH<^73g#BNdl5U<t-(SUJ7M(iPc^&7Wq9Ka.,@u/mEg%(jg8[GF2=sn'Wm.iU`9;OFOu(UnHY[T?FYO1&FlOdGXG"KX0jO+D/'LpM'NR'tTU4&+%4LNce,@B[K-pDGR*%&"l]-WoCEPpi8U`_k^do*riksK2#`7q(m1.gKHg*Hsh-T0'rdS:WJi=D8#M\!m%-(;-pZ*2]jZo6:.r5Yld()ZaH!5/$lj;HXDF%^9rTWKj(hH[`j,hs'030K5,A*KaHY8mDMQXR:/@a%UomC$1/!4[6RiNlu%Fe4e>'%5R5<i%d3&4rsV(p>n+9^8aF%EZh29eYdT03TX34LOe3Q]G5fO+:S4Fq;*(usYIj)keG9u9mbNH_F=fSk`KhV!G--Y)Q#J43/rqIE]kk#pmgBZBjGIgLPT=pYW,]Ha/&40QE*M(#j,*J)JHq.bW*jLKR(d4AY_B;0bI20IB:1XF=>m;&hTDR)Ar#u>P$DQu^G8,ao?'m6n%B[@qlWQqoW+5L&Vm$+1dOcXMog90WZYY8qdWeu3atk^:&QAEVPF#]69d2L\],+40c10BZ6\k0Ol!`cPWXZ_AH"-OIi"T/!R[3_qguXM#](=a!/[OhHN;+.]^$!h3.Tr"PrJU^JpRQ063[5)e>DMNO<9#7nW0@PlGliu;=[i?'TcL`f\mAp<a7#X7WDkNC?P)+4'.j!/1=>?J2-I6kX;jl;;66u*<)@1]UM_WL#<aq(49/?F5B>I,a_2A%cW.UjIFsT<e#2`o)f_PhA5>6Hju8H)oAT`%^7MN:P-=HENt%g&I+hI_P$S<K2l./cupm;U?Fc(RUSNhi"X4Q:r_>7_i?^fQQ2ah"PL/?Y@JuikQTod9/pOR9^k[VAqcL<;!kk.6p+5"F`)\m&pm2q9c%:d4YGg92+]1q"el\G:&~>endstream
+endobj
+535 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3140
+>>
+stream
+Gau0EgN)&i&UjCToNROo#n\:NM"6bhaBmK@>D^:uUahjh+YY1^_Tak=dWFU2F*\&K7:*;k`j/l*70%Dn5(1`@5tD+U%Gf@;+StDgY2>!K7PpZ7(^Dci+6\1Mk0'5:M8M"b;ij\IE0O1<1E8iIQl\K).4L9kQr$)D;&D^CB["6Qo^o"$0&b2q[Y"`NN%gi"0PlN%a7tj[?LS&*]-N=QNG)MBe_Q#Xhkp&<lc4d9-[NFT]"`T>pC$qdSuP8XdZ@#ie&[IP'De1l.2kTa>eXRE9U;ZRPmOD?<F$K))j4Ro>c#U*)`"]7>$.3kRAQTjqA3Jnh?laB0Sh+8\6DH_fXpSoLroA1!@:;MgtYS@&4Kh@\-n)h),SPP>ec=JS8^`f+iiUm%d:&H/'I6$/O`Fs=lhZp.>g0Qk$ZK$ZOR4eZQ;du*:Rd<RtGe?VX2l&=&1T<WDuqiKs]#Q];<&A8MVoopl(&D/[aXSAX"X']CSaXdUd!#8b5Q<aK!sRJBubnNgO;CLi_.WJZlJO@fT8S`agTN:B=1VEmsF>8mm&5SC1Z@!kYoVbp:u=oSY.J@nDs*MEJpZ(D]Bg8nra)W4=%I;V)[$^eeWGC&=2a.IrHqL@EMAnO(J<(Yl)nJ+EWu@VPA.QA@U<)pl@UKj\j5%7`cNPJJ8;0H):cB]MN=FLUUGf]tG9oVjNnn^r>OAoo^d"%TUHe!h+C+i78lrAIEc7o=lVR?Rf^Ts_1!8uj_dQ6kXe>Von5O"Fq59R[,IpaET=>%$,`*$h/$%<X9]aC(K1e"]7nB5-lnUI19l'F+3&;HXo`9:nCCH\=hg\T/4k"<(i%CuaL7]DLKWmSCu,(qiT[Sab!M=[(r@ZZ8/L>o;4@O7lf'm>uB`U*U2Ma+*(&)!K<$AI!Z:i9hAm'W<ic#!q0cXD97ALR/B$P:"h[5.MHCMs^$TLVjLFlCZ6/.8/u!5FYld;XfsmKGD:a9p_NP`^jt#l@p),L1t>#Ki-sK&J!'cCr=Sb>K/U$9#_VL_?+>K,Cpot+?QQ8Q-``,\,p>Z:R+(hp[Ab^#b<SpoEFh7])alm9!3MK4pbi.m7<b%(@EcjHt4j&o*1?6eY+($bOt9X!D_ukYU6h`o"W'1FbT,=%=)\%R(4q\QHQrkT/U=1F-IC%Sl8r.s-jn,&K(f^0^M^"ot8Be$p`H6D-nILUN(<_cL3Mcq`"Y\NFrk-N\?k'Ul[>P2!oFt6su<\Sp:LTh9Z/gYL1KpQ%E^P?WP6Ik4BCa#J.0<)GZ*^7:+4=Qi0Tp6_7=I_>+)F>fPnu([_cFfX_9uBV(-9GtV<%AZVmj^<C20.9<J.l@Pl>W2?dTgu1d@"_k4Na:HmqY#^M5$D(cAD!-834M*.#iO<_K_cn_RR3?B-lN>?r+FgN,kTUFoN"5">3'JVQ)`D'R:sN.BE'/ENDFHD6'p8Xc6?/qml*]huP:[=I9CNKmL@r0\+^j[1NijZJs1cDS)uI[mji(uIVcJ#L!"JUr@*in-?DU1AH`3,04ha1#P#iI!G]I4(%n,^O5$PLL5_9_6=-?YkNi3?:9Ii-ldB$2j#(*>7<F6Zde9"RWNpg\(WEh]P+agST7^8@np6i;hB!mg)=7OR@_U0j_+J^kpL26Ar`L&)t`7OC/:^rO[CLrRnVQL\<e4Z0FJ?EXg'9Ojke/IVG=<tPV_7ZHuHpE[d7h.8@#?F+<Rc=[Bi50K.dKS44!qPVC@ZG$&+a/2fab6HlUUHUjc*rVHS;r.V3>X5BZsEgqK[QgMSs<i;mprt%m=)erbd2:iL$sABoFBjge,.cHBe>DT%0B'D6&kT_#TJ^=h89Z`M`:"3#\>]'4E)B`4nOuHetn!JX#u%;-sOr9_qWJ!jR^)]j/t%Ml_=iYb8p^<R!&gJ>>Ys[?jOgnE9LJ5#R`^W/\a,UfF0>N#hYG5]bZ'70X06GW-j:Man3-_'C6*7.X/>!?mJ95^nBl-[o2'TY-BQ"X,t1@8/\\[Ho8&7DpAC"0SqFuU*3^s))Sl7KBUIuktoOVo[WZ3lZ"p+m%<2r>IW262iI=UL2%S*OFG(-6t+e-g34jU:K8Y8BpH0@r**W4U3rH$VnqI!95[A,&h8)JDe07['^/gGICXCQrBjHJGra&l?$k1k?.Lg(ORSV45383S=W!!ER#!Q*m4Mb(N?R,NLgBI[]YEe,)'>Fa:=c\V0HMO,'&E<LPcnc@b]YKe:;U&^ZfaR"+*-5aeQeu@1m]fn]cW`;LOY&#Hp).(J>Tc.EhO<*\^D6[mX-IV]>N?2_o9qYb&C^#R-.BDAbtYba(;\.7=j>nT:M$4kY%Mb0<j'Yj5,d@NH;.UV/Br?[g.$4.3(C)20$6qbJ(aTL+4<cWr%D.Oe2!4cc]sCo@&@#4?h*A@VL8<>ec?u1Ob.\hkST/]au5ii01js\:Kt/52*Hd@$D;k1EY0;C$)t$Y\9W?k+%bHWUhLR?HK4893J^\(BMq<oWJEJJ6b\p/Jj#]QkMX\>LV&E9eSmV&HY1C)&6OYfKO-TbFpk!ggjX"n/_qb5212BO0%c"486.#)Lc/Yls0#"2<P=NB$L)+/VB.]#UTB>5o3:6/f)U^dmcR`[M4jG3[rItp+rgqlYY71T_Nu#mln=MjG/Ko-_E8V7`"$7+#e%6(`jJQ3_S+32H-N0eEGGp[W$=s*"S;$"5A411Z)_UrU9h53Wmq0_nui`FF;n8c;3`L>3G<Lpt>=P)L]mHKl*l)Hsuj"08<"r[dNj8-K*!G.D:qsb+Nn;c;_Ar6Xdb_m\lsPkh!,r$_"-Ag%0/<XY`fT]3[+m/Ypn0C!l?BMX.i:/jt':fXe?%0Cjk2j,5:HWcDgpr)Ab;^EtSESq#/X%H$T<%@Ac$T7Ft4DJdK-9g[+n6$U]`Hu$6-jc`&NBQKnr5P(83;jrZkcRGL1m2\_2Q[#4<GuA_h5T0<.mU/f6&3u*Wma[^eoHX+9!5#iqj[-?!3D*LrjCp`dNX)d-kch31"@*b1.,g@Xl![Dtm2ec^TA93l2DoQ_HS]fK+E#HZ-U(H[35bk6.c5$kN.9OC)e?>>R.Xj6V=uFC<EYr<A#+7&]+!\i:,"p?o^d>e*ZKS,ih5dDar7m6a+KI%>;^q!`\3&h<;`Jt[eq>p9u-pL!"Q$[V0b];i,9Xh:Vd.Hq&bl,YTj~>endstream
+endobj
+536 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1475
+>>
+stream
+GauHJ9iE8q&A@ZcqFFM/QuC_u,.hHn'm>dK=65P)+DYLlMe4drBah/eO3d-sYq[]K(0(Z?))IFZY@#%n4UK+&:&7Xg'E'V[oBV'mP\(:qngLEh%8CF^?VdD)Sg;4:U>\(+MBPE`X@UAlh0q=t.*j=];GBTB7-Up(q*.6qP?k[A7iUiJ72[;6@u@QtW4^'pOPH!0,WePQR2.W[l1F8YjR\>-5CL2TRF:J53k;hMpETW*;qj=34:-j?Y:>FMoNk*]j0ZbqA?@B484@;9;<r%6]eH&-6Yj'Y_/.2n<]C[joc;;kd-Q)`pB3dEB2Lifb"!FCnmpX]i+0SWVVrq_7\fJZ/7Kdj(QS*D.H`,Bf-uOCkoDK#Vg26<>:o'"1`_ad9r3KNNA0GC69.fVT@(:Z,RCn[j)q[R+)FSV0:O1ScS;7l0c`X'(s=%^i\KP@BD7X$%#<"`Aos(_JH!^"%-`B1@KGTkXg575<>.o\<m7u!@<6rl\tQ?+FOc$Z=P"0g)5AIt\AVjQ;4%hjFQ8!-#0S#RFcBK2D8b5r,<-F.<pN,$@Km1h8WmW%*qcM[5(JcOAiO`k\U+9i6C%,ikrGQE#O:cb61KZ,X&d<,)Pg6CV=j$r10+J00CQ)gA1JYiaorag;Q#j3I!#dWT#3T(9uSW=,dBknG/KU)Vj2:K/V7:Z]!q);EkJD?)[%r`X`CiCT"f$dBL&A9$@Et`27Vc]Bi&:?eLA=b260j/X^Q=YE(ZPC,F29+3o?,<SBq^4W$-/9Z:4D4^FP13Bi\d.5ORH_U*:PR7F;ouRe9kpeN]gY5Ej$(3KuWfo]N8YNaL?m9DM$L:*-3OD7JO'b!%Fk@lnE>.NL&lTF%oPCN7<ZH[UV]MMeQd^ATmJl3`=;DkcV@'YKl/=d1RNPJs`&o@n$/.onX?dK*(m5q:5KkLH:_(WaOuX:#0U]+)/K6i.?BU),f&5%W:JZ5:l!V'Z!\/N\4=);VJQCPoiL>2B\u*?BGleY;_`R9Aa^(U3()7aIVj$i+jXlPc5d^$nIu(-#[g,m`ND)o"=<mTP.E</ikgTD0W=XL+>6HK5@l#\X<_!5K%pD?DZ]=5X4PJIY/to<,&d?XRZ:R[q^]$#Be,GI4Y>6o5?Y[3]mn)C/gk'`g"XZYd&A^9DHeNi!l7J"_P&I.Q,Al(,0;%j&F"DrA.JC]E+B7JW\M[R9"Bl!;3<#<O"jWYegZ1A."',236SIB[*QVrN4#g\$0#kY"u/fp=AV?Hkpn%^=5:IWSt)l:M4<abHp(dRkBjcX1QQI3@2WXZO73JI\:[Gm?RC/[k5#I8OP\STC^u0\P?2X'!\=88KY]n#9)>_\_),!@C7cO!5I52WmA+(`S(_SYb%Z1J5r:/(l'C*Rrb$--pcLF4Dkm*_&sSE8N=0_jH-p)na)HJD(Iare3V)XaKZU@i(NbgXs4BA_K0Rl>I;TrWY_Chf*3"^J13i/VfqHn@Y%NjDX(l6!"~>endstream
+endobj
+537 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3165
+>>
+stream
+Gau0ED0+IO&cV3*Z'2UpV'R8dI$<VeZ;&(jMO]Qo8NV(8Es.NA7<m#3JM\b!J+'^f!(\O`79%:sN,4WlhVR\,cT\rIBn/FAq\eQbY826V2P`%$`JVN00VZN$bn_s]IM#7D@5sfS0KkK6nW\X3iA`k?dET9>"cYu.S5N,BE>V*mnUuD8B`=_\2e?c;SZuQ.$^5W=L5i1["TM1fYPEmVE="Ou0eIE,\U6?J?I8V^%p)hR\s^fUQT),*e,O)feiK+O7#[a--8[][2_q7D&5DZeCnhVG`0*#*TLtPNBgcQ(I]5(;/">qIa@^,SAb%E)I\Og=fXV(p`hQrr3Y*U?+(99\gclC7m_Joua.qSZm/.8h`"rOM`SLD".%7H0e$fpCk8]Uta8n:=#BX)S>NS!s=&d_n9UQU(fp;JXQ'GQpJK*<HA@*h/0!+<FDO_E;,unblJNM5n0>G95j5>>%UYg98e9O#o#WQT^$u'$L;HMs\C."k)MDYn2-X,KuINg^+/#sX34m'Oj3^%H?cFLgn*uqkB0Oe:7=r2_iIt&-01)C`J$:1918sb6#8?C<?A[N\H_b4Fs'n%b-D,P6Z&k,-*4t^NN7?s=.<0UAW7lXsgXK;7(\S]P8TO_!S`E5d6'eYm#Z:oEB/Q,/[R:S.^W[oP5L5*Tc&Db3dd'/Rt@3\X"+$1L0V+q^P=?E!"J+\<-f`H)&r'Xg5O+updCkTsL16V`EWE9p*?I8Eg(:6ruSl7n\K#o#Z1<p`UE$h7X\0lmE=Yq*/;.*Y'+U-ob1`DE\.-KRA4gPZ:O.PjhjPEQ0I5K@3#897H1sbd#e.rc;")@O]5"3lgXd1=$&4]8E=^c4<e`^`!4jNXQHmV6Gl9oAeX<$(or$YVs<3DN2EJUPK;=l86V@kd^nJ#IjP?]nApB[*qi(=W,Ad'(anL\Y6,@),R_Q^CEEnd@SqSKE[:h!dL-S%YkYr6hmp=i*FN.F.MMbdf4o[oGGfbCefb=qVr=qpJH^Z(c=.1d%t`S@IE$g8>p^N,Y9<;_B@@P82P--AcG"#hu?<S5frRkN*X-4CPeMBW.3I0h@XHgP5L*qm!@L`CMCBrU4?[0"(=571D,/0^L/O3CZrr-02E#he13M1=UgfOg^B^6*_c!QqsEp"[m>5CQ_Is8;`Rp$:;Uot3fHZe:g.s1Xm!CZ2&alK[Eqmq-K/B\>6kjqB7bfuqt:rZE%O`b-IKd?[PSdaffV6^^X!-jru>%9Ujthh^Y9lgcZ5A7)b^5Sb2186cV@j7]aBN0kBI1(!/sj_gKdV6WVrW!-FmmEt2sep9/lT![$^4ElD!g>3#)Z)EXm'Ypgc/nR[*EuWL'3_'cQ'8t)0!-]kJp7G!s>saH;3WG'HP1!M\Ff[ih[*6\f(;8pL0@XQM<?[bVqQ=LNU\M8.."2WH$ms<]MY@Ab6B&.Yi34PjEQo<5E&GEb636#Q%H)SgNNM4PXtX/Y!&:kee5MBWXdMZj^I0qdEUZeNe\6I]),=a'iOI"KRTl4u_B.H^Y"Q,;E)Y&(?rcRI@oDncMBtLkP]B^X3>5]-"__GT$Kq\JO97.mnFt@o@;sl:*5)0Zi8X9\0!nV/*8YW/PJ)fa`K\9n'nf>[fO\JSbS1/SM&pk8hpGZt4Y>i(]c3!/P@s3a#h%(sd&n@<L-e*/%t[5ADF@P&_J/K9W"Yp2q(8-9@I<a^IK"f`(bjA.-2h?Qn_3eaRS,.2"ED$8OtP=`9*k,Ga#dSPRiEN-fTT4n:ggpJ2k;/("KeN+*sI9EV0MWk']0]uO(UFu\9T'pGNP/ubmIU0/oBh$a]@*%mrD3jf5G=O:gYW<:Z"&sPmeL^CorUCCSL\,H1Z-pl#URAPscGL5RSs%9En%JP4gmqI67"<Gp=]/U@G&T,/!N$'A'1/2T/nBnO4B)+0$Op-<dKY#(r]E/S:KXG]BTCUW?q>2IcbjQ*VMkl>=O&=3&^DMD\@`U\l?Dlm*r/58<WD0:TO:^616S6F._KKls;U?4nSr>eAc4Np'qb*6OD1dt[H(=pWiX)tB1p4fYI()SQ-@V\r$.R3djFa^*5';uXN*L,%"mBXC3uea@#":d*C47OGj)b%@F<'oHfeG\3*:cj2I>E]6>U*X%In-W!s>rGk#+h(c-@2VDip5,6-m'KC]8'cR<Wk8a+g-"F@B[Nc^t[UN-T3O\%_$s:Ih657T1]]A'eJr6J>11XsC0]2_U+5[jqf#_![R&q(3:4kg@66rj02inL:q9!iKihALp(6r"%$qL$1f'DHf6kN?EV.IKp:3aqN,/e[BN#,O+@0uq;Mua*g/1sT)*.lc;$L&Q>Sh0ttoM4*6oo^qU*k[_X1$MZG]5T\f5Qk/rV+e!f&F7C7MT3Ou[ZU)!PXZQ6?`chjU$=Ed-9,I0!?hU%S9i6&l$k1L`f7F(cY;>Q%";h<giI]0HiO>+qr!]V-e9SNIM"]'1l]JacC)g+/%GmGD"/nB-;1pG3$-)1eO0\];R.h/YP_?9e)j"sKg0?[&QMua)$"DqSNhQsp%7@Meo*_D\i96/V5XM)LbQcRee<QL%?<_X1tXH8rpk]-IUre81J^,`]]#96hU!ojcQ2NS6scB?X0PKq1uLFI3k8*0`9>emh>4D`5d4=25+qc[-Le?"((j=P59q()Yu[,3*55i0\-LcpTa658Dsk9TSH6n&cbKD;^_J](J&X--Rn<X(8AG0#n/aM.4\3N+ZNp7[h-p(upd'n6)]><"Q_i+^F^2Qj(>aCO#[SW@+CLY9)(+E\a,C/l')>E[Bu:!k@[[`4cUuIM;7Jp:Zb)q0/:QU<Y=fq!@>]X'8_.b!%2ER(-G[Z1(Qg?LhXh!fd5lA2](%sAD^I"6#hK0Q_!=GUa2c)#c>t_lHHi;FcJJ"%ia'bQ-R:4KZC>h%OdPt3bh,UJ?K$)"ejZf)]`K6a`RVu!cYMXNqo)/kD>6>ucHb5uI6'B[3T$P5@QZ]Rp5Ssd@FgQ.[r5F?Ap5Qdb^qN(?Lt])3FH8>6HO4\ns>q1*G[.]lFF9CkNs1/5aU]jd'h%^^^aC]DNt8G\Lk3n.(?e(H.AGAKn$j>5cY]TCYaU:8?(7?;?uik,ldlj<ntl@BhY.i19&V*mH=]EA'Q;^1(JhQn>1a>mm!C%\=XkNfY*KPj#Z\n2][-GX"<eQ<)E\W@%TW@WMJXjH`k_RrrXWV(An~>endstream
+endobj
+538 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3349
+>>
+stream
+Gb!#^Bli#u')et?dC#sUFV5!+/frFga-)KO506c=.o)pq^lX5'.i:N,Zb-6c?dF6&W0jptYH-5(MZRKEh:)>6qb;]$%Imroha'U$_jgp,D6b1N0?No=O65&92*^os`#=!24W]_CSiX;E->VW;cIAV5cV@C/4EAK,ORLqi1\O=d(";NF?>duf9q'$P(FtHAA@_A2h?a/$<35iq]2f5R3^1e%HM%!ceZ1^TIX6!^4em4&Z`D.8Siip#dk%PW5UmBIIOc;aE(ZHP+D9ns0RS!^Kea)_h("?R,0Mbg@R]it*_/Lq`Z%f2(PO8Kpas`Td/5t+Y+pR:\X#1^7pA,m[kmJ)CskusdWf;,PK@nJ.q50XaH51#5Ae$FHa^qYXYJ<i`<s3bb"BVEcc7]B8HimtLi`ES/X3ZAU,\r2Y*?KBX$n#-[?X?%@af&$HX!AV;3@]39M:<+CJ!3"M1&jt<<Ya'eK=b-I'=>RP/i_8-.R0?O#fq<_87ZMUFa*O'!$/qP"M"HOH'3Harj?DdAe\SKtF9g;^)1>,/,PfD'\R\!?YQ:JP;?)AQFlu7:&IJMUub-IhY1?@2?6H7>e,;<Yj(<P2XCRp6j'7J6N'H(FogV<Ed6d"ZDU&>7nh`&PJ%2eOs,aM<"FbnA^9lan"8mj87R,1WS'f>(?IYj5g)T*_mY5s8>Y8Z'@_A5gUGeiaf[B4o\=1s+@5PM1[8;i6aLU8sI^Tm.rGu7:+EJa:`?'CqjF0_fd5Z(N/3JS7ND6eQAhpqK[.78AjGWIat[uXYWdQWB/5NF/g"[;KWbmA#elhkd^?!j7iL[+8#j80C''9-/E.O%<PU8Nne1\P6!bX/LZjo9K@,P(N^1MV::s%H!Bnqp<"S;cgk26P#f)(!hf.(ZWdDs`['OpAP47nUfg8T+aKUg<8Ye?9CQ=;=Pc&TOD;/Rb;d,7_pj>?KW!1soi7DG2_5fPiQEW`iLL?E)_HTjOD!gVdYJ]c=/T5g6l$b<fF'IdHcL,[\nMr#[7=($!Cjcn.mSLCG+JME8:(Qg%SDC,'GHI?ht$#8UoS-^aOfU>'ekh$iM*D5A)#*,G0.(bUm4Vb+oVPKH^a^Cn&ob:2P%S8P\Zq(^<'r2)$T-[bpF.o9gG_3j%jC/+'NOV+I$U`_j+32%g:6WUh<h1SjI]jL+LUc,.M?&`Zqtp.1,P@]/&kT3b&pdH)2CT-I=g\Sm>I$0j9>e6G6-1<bjs;.i#mFRre-if'nF%/YLY;(\9Nu0[Q:[f]EZ\>#K(!kH_aeq/tgW'B2%rmj-SA6-?_CWDe,Y6gcZgoLF8Ami?NLCs<NloBNm[iVQ,WpO=t@ELcqJLcF8%GtS+j\ZVL6Et9_c5OZASB;*54[3n,2rjiBo3##7;"<,SKpi@hXlMRM5>TgH?,!Dt_Bt!ee^Ao`4Ji2(U\rnJ=S0;YeS8JQC#'j4WKE9;t8h)GA^iPW<X#8'9@2N_""5DoqC/20gaP**t_4dSfZ.t*c8sR\SKiD'2Cj*?\7=r#X6kMnfLneuXM7A\j`(Lq!QO'\BPfm):>"0U=.Hhnj%8*$e*p#/;;?YKc/U5/lEhd`97"&3I+QQ3(lEH@cE>rK.=)b2&:\Q'c4m5ice0:$0\tNB.XN;37?tcE4Vo2FSa4TRI_RKnP+p"#9efm`Z%(<]7iM^i2c9SoQD>BVsT[LN(X.'t@B3F)Y[?/024"0D?C_Foh-h7eRAr"@==pap:HR+RNMa`=n>&qL/-+%5"r9#hmf`?Z,MZ?KdKBt@*!M1p`,SCk+H.L7d<Ra]o)G-/3V,e=)!R;t$FI0u/9nqH3dG*i;:0`Q_2'hmi^c'd]Lf*@nA*gGPQ@$#/0L_Lt#U)TrqMOOb3so6<[!.oZ;*'9'$46D7SkN5>.*mlM)Ob_<\iXp22l4&;Na%pk,<sI[^G9V]Ml%Y=D5f?HZ-?ta9-h$Z]8))F74F"B5)lpO9'^co,$M*..3\KedRn(1.IhFP:AOf3+FW'#"s[6lP2f<flr#L$MbT^u:ifG9?0<d3;$IbFdm.d^$WXnB'X..W-MP;fZ[*fgeE'Su)X3eK5aFf10r`O?VUFZ;:(kMV8#+rHNMC"1k`5AriM^51KXWgVCE@*Ab^O<qE66aP,ST3e[Q(q%U"_AUmiHRcGNi'5T!dN&(3,>I9A:lMmabq90G:EC;bU(,)#V=\F(*JH(0pLk;@S)(GAZ=DQu/N<h[*8p*$>9D:'hX<(fc)$d[mlpa&d[_B7hPhJ=+0L4%&+h2_=*Ydrlu4EefA",kINIkF`[_bcune"2__NQJu4i8qN5LnrD<j,aB!N[2+X3:_ob$D=k/tK.Fl/OVa/.ZiLbI89ZTaX+eL%cU3m[%o&*NWAA^EQ\$qT!G)h>ju*HKOWT`FRTeanF?D>LXNAO$HTkT]Tg+r)q"4J-P^s#f5;=0]r7'@U#1%*J%):3\],aUgf5[`hF./\1,89q-Q?R"l%Z6_3ThT%<j$!k3n/c3]5RA[i,M(_BfmN:s-ds^\<`_6<g;Mh+1Tob6XH>T9I#5d7:(GK\ZK6,1+EugLSj+-CM4eM*ncql=Wu9uIS<,n>nRt.Z<QG_s`k<4"RnTFXO<kt+3o;qCd<7'bO3!Z^\-Y/;InuE7k80S41`6IpNO72p5+I2PGk1orp>>cY73n3%djZ1(M2.HG.ju0S>@P>^=tafrnB&r,E]TB<4S)=W^bjG>(\GW<lR+o&?'8/H/XpR*9TlfETFc&cX4PO&l37KK1JJ,sKTZ7s3ZqjkWXhk'K4VD(6$k.HJ;X?#Ipj[dF&UGY61Z5J4u?Dh^\AQ\%^4b#):,?OUihUfJeg];j#-QS;*?+G,W(N@lC][ff!KW^f$q7h=JgZ>!0$Q:q5S<+4TH&lj`$\V)5@_6HM9qe48u0"qob3"]huNl)b,:['=8j&;qL<(N:\'K$OUGVlP<6[ZH.T[#^)6LLLd(T4R0:>l!aQK49D-_?iHD.1R*0TD7]0bp*6oY[%i0)?d**QqM+:\p`U!oi+)s#gCkrQb_mY4U3Bo[2/dPr8kd:<.j<5k._UejG54jFFakMkNpeX&If6P"o"M#b?\=_Hn`Oo=?`JR!@R:hslRq\iESu.IJpK6`T!YCsdP#RL2d$oc_7'6m,,*KWqgW;BnQ.;gZ:-r8mkcmD:u$@)X&B:FT*NlShI:Y3451P*kFpr1a3F=i$OotCf7<_o]nM5\jWF$m_kD#.@'=dF;g6Z]]?Lfa:/7fXFG>N3[td%D4-T@j#$heGh-k`,)>;'3KAO*YZH'aGG>R2L%SnFE%\6IF]c@6u-J^t9]cD3l],KpL1MAip'*Z%Dk+]I4a*.uCGt)l&S`*=u#&uc#\S,WgrC"tBf_/"qT$YT/!<Cd>V#~>endstream
+endobj
+539 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 654
+>>
+stream
+Gat=f968Q9'SZ;W'k^[:+tULR/sK0RU!VF2#$<:^Or/#W89.=7q!hUWU]a^lXVm,ZHdC)`YJ_%"i6ts*_".n/?ZPWIeHS-J0rcN8ea30lAMN@N$C2DM:GT.:9#;dll?]<=a+uMC8.s4b/4ofC6TI6^A_o#R2e*F[U]jkB[#.fY1750[n08QkL'ak$(\?t39ni0*lfGFjC/HVGX/f=sM,KD3Q563lfuaLbJJYU](ka>l(]1Y'Wg;:AL;E(>>L?Tp+%+Z2Xm6J$EY(]"ffVUo("He)G=I\4&W7$gSiCtBQ?Ptb\PEWqV4?XmO]*&FE+T_*$G;ft^3\[r_KR5lL=tSG8uoNBD6"C07e^j`BdHW6Id!SUL0>)ms-"3tbi%jN0[+4tN2W;\6mDr9I%d\7]?uFW-R"Fa2np$WHDGcf,AXuZk2>o)]2L:W!Z&^g*9X9gE3X+gf0G1aqWc!XWLu`d^$u6-Tn$qQSkdk3o>jhs>GG1OQ"-3Aj8@^G7&FcJVDp".4ri@<elsAR*Ak=f$?+)]2n7<]S[KkMFi"G3%+0mI8OLJMG,m5]]TB&gS32RHh6hDrF\QLd[-7`;I%#FbOG?[Gd0oPaP_18Z(+./QmugHqIkKXls.Lk_+:?#ALsgc@?iG@n[kl6W!TM<&4o~>endstream
+endobj
+540 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3076
+>>
+stream
+GauHN>Ar<.&UsJXR"ka`4gASS05&Z;[rKil3OsB_:_[aYBI3(!@nBWJan>f7nXZ@!Y1ASD=c:`3\VMJMAj4N%,A@NZr,&FJP8rN,2fS<,!m?=f2-@$?_T`=q\iKS8@K`iF"[3bhA6W@?7d,)?jMLTEP6+u*S,dU!4Njr2c_mZLQ7(L1!R2DFaUADen09WWDCX8Y?NJ4WI:.1EiLI=]2`[C7^:jAf"3\Hmqs\##f2p.rbNlq@(&e;.dE$u@&1@6s`DSB7Gg-l*:"r2.eK%FgOYF;G$n.r#729GMY_P!o$*UZU<32$i>dO'`E:XNVIO=(Z(3lul\<5nIG$*VZ]e>1uIaNfk#`LHr6:;ChV@jmF@tI@[>eI>XM?jdJ+ZrMJ"0PcNnsgFDqJ\+Km5bpTn;kb"5EOQ6T!;Xq]&d'aitlpjJJF75Y_I<@Wcq"KV6n[N-mO%2iUga*&Y,TXOs)MNbs_Xm&f2Z9hs_i85k]B@,W4Le[d=J4_e3&!".;^LrQ]^;igb-AJ0(kIKH2Zc,hoh8M>@Vf;+',cFXl(!=#H3:C/r<Q9VuHAa!>#5*+BF,jMcl9qhA^STm8%<;BaAeVC[G&>9.uo)t:"b(!B"MWIU`g"bS[d6jgOccX;H=hNFPg19Fm%R?=DO''\fm1)Ac03d_*Enp#iuXedF\<.J$/kB3;fW_9j[1QKffH%BI!QBI@mDlO_#?=jV._uJ7%_OJROFAefPBISQZMg:=d"rLlUBjqT(Bj.nDWMG7dg5b?(nkf0c@!GFSH_+EXAK)Qb2*HQuhaB7aZL(.(rHg(DrU;,TiMtTFG0+0$8lpC=5fs^G+V5?N(^=8dO/fVNk/)$OUEIQI;pd'tS>t+))mYh4;ofZ>[`k1g4b83iZr6@jXJBAZ'$dL5%$7LMo[.CYQR]2C*kc1O\B/Ka"\+.*Qn3Q[(HMo_N!]U9W%;Erj<A.P_cXG:[g\J,d!?O??#Q56.[<p@TbX?nL**4=]k4RE^s.3NPa^'no_dmQh0I_BohDM;Z>IkP]er7E2WZ52]e3:h&75%46qMue+Yb(M<U-jBifdKJ+/'i\;^ksodGm[KeCB7dCAO:Zd-<j6`TF:]b:Q_JRMkT4*MO98]/4\uY3?-lL6T`ak%cdWeY)AadNeG.VSk##pGgL+m.10pl"0k^3U-@u&]mo#Z:X<c",Bo>jXQo'K5HP)f=9Ojreb22a;oZbeQYmU]T;O@AKlD&;clTWfPMtB\VAG<j9aB)5N$j==Aa'>flXtD)*>mug9<kkgb1+!O1*u(9Jn0^#]2u.i(>\?\suU18N3@n?F+s%;,M>1.,=nBS2-&PXsHBA_rCZGSNodUP>nB>[c)6oomB?15RH8TV1r&UBZ'SWlN^s_7&Ie3Rsq<3W&T30$UIK%*G96'P];=hOOMqg>K"'EG$Xll^D?<'J_`CJ*cUP*!mV*b2ZXlSE0d=P85s9&;,,X&G1-V=)saERn0_J$mgU"f"an07;:>$S)2;jF>DW.XDV5NE^n*+q748@oiXZl/3j(Nt@uRlb_[.RKe&k-)`*VPO?ppk.L,T%sH6t\'<Yo;JCE"=D't!&ugklMNb8;Wl+*a]N];b_52/h)-_52<7L5BdB4XpL+?(?]B&24Ii-f)$Yhsa@h5=WO"/h1,)db[+"\;hRI^?<,KB_n"5"VJ<RkaL>Vb64scilACT<65nYhUai(;PKP/h%?ZkJ/"J/\=S6*HnAD1fLor-1a)]@+V%7<42+jtpk2a2@epo!FbH&lgO1j:(J0QsSHs"*Ri"-m)ch]$Sjq^p'7cRUJ/(e-#+m6X2IAtpL:c5G5T4Q[=%Z:i6oC,s8nsnfDE"*T`LUI@N<8B71S[cdd0Y?K<KP6ILc)hPIej=C<A(:c60Udl1T&U+%He%g+)rg&Fu4Q>RiO7(jB0LW#+K0>-X4i<mZDa\cNGkD-%G'G.h4E;l1le?lY5"?OYOG;,M6>'K*u5&\>Vss0^$t-W^KkrY?K/b[VZ%OBk1GNfSqO@iII(-@qaVZM6(B&q88/:*pb+.'V\u\M0tb8d$%j%6J3"-l*^t7In(Jf^K9k_"R11#g4>(hCR4s;Y;u^2q)YBBmh%&KhJ^57Ipg68>=YN_WJE-;*&guAI#<97_$4b`o%KZqQ_\1TkE@TjYG-/I;EM3jCRd8A'SSYupo7,/qVr<+!Ou.F?1T(hRcd@@"^n^$eio`"n"QGL+PYIp*lLZ\$J.=2a(2>qKU1L&rk2`ZcZ(11m*DNJ?o+q<%#&(f/SbE.a/GDdgjC]?e>MNKVJ]2\<U4T#1!$MiNT"Q)7s#nA*LT*PibTq+";e]?]@YT/7%^UF12Y@QY]3a(\rJg2"CC<9=+,'&:u<<AGL&NH3A:K]q-'Zh,0R<>ZM)1>g!)J&cs(P+;YQ/!O6^?2?cArTrM]j(/r0(6'OSm%-[<tr]4DY!o1*KAkGds&%X!FgI1mbC[MYURZL?<0ko`rp1^^>G*5b;V[U,`<';1o"Vqo*_M;@tgkcX-N^&L40QcPW@g>ckB:IRK)#%Q`<AT/!q-eQAdE6d(5)%7P"Dj[%/W:SPfB(DI0>d8g2U5/W?C>#?r.<+Ei6j5"[d-mP2Ek[hUjLO_#77968.XY;>YV7M[XOL9f!NS2j($fua5%$ONULQ9qmSQYW'OR+W'@'3_/"1j;Fc7uJm*ShDY:ar5=@f.F)4b'\*@WY1d5#+A8(#eq/>]k7V_HWRMI*Z@R]E5KU&'Js'>1'O'b'"(P(>suW5VNfQ;'$9a4+.]@e,<n.GaFX/XoQLAh**`cQm%6WjqI-rWp3IW<JG8N\)d9Fn_"I-n'ST^OM;o^5`(V(tPAW_8TEg^Ue.bkXWMtA`Z0f*XnMCY7=lbE\c7TYlG<RC-[\O#9aqAeNbd263e0Q+DqFkfQW;45cb0sfQ#=%Ti_b;Z0<Go)iE020=F4Yfu?;4%VW-9*J2oRBX-S>3n=dS0a?ZhA*lN7[NbauZ$&BjK0s'$&@hgrf2/CM[+GiuI;T:sfF/:=D?kK-(`p8iSpR.I*BL9n2:g0MFc6gCII+'/eZu87Bdq!m__B"KXC<[BkRIKpJ)e]_DPEp)/ao#>3;G4In2E9~>endstream
+endobj
+541 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3542
+>>
+stream
+Gau`UrGN[b&cLO8`?9%qV)[<*LEs>4S6/PB\rLP4"c=]cGe:UM>.`jajIUa<rP/(9ak^/MZ!n`B2?osjQQO-(b^48?7l80!;>?QE7,M7ti;&0uA%GpmB\K*,j\%YLI.[D8Ik_t'(3Aao:<0-_K)-jYg%]Y]Dn^RoBf`*4JkDKV7fDjd2Wqg^\p0I*>OZATm:-##<g]LWJ!-+dcLKeDm$];\P"Abs4JU)_Nh1]Drp#Y!rqbX9b6rW;IW>AZc*r2"J('+ND'g9[$pU<,Bm<7rA4GV<G`LD=>EqjP8_Ua><Rt-hM8GDQ:_bHY^=\R3Q*A-Kr+ilk8!gu'j#Rt"VN_#OF>Rq&(sP/&rXPR-",F7Nbk`\7V^LsX???r#'&8&kUC!Qa]lD3O(l!N`9h0,4B$+$:>^0iP)7aN_'VohNqgk_0IZ_f3Z4r=6-g<9#hnPnDn:7*5Z1<:tiULU:Vru(>H*.s<IZ3mDkRYMtUX%Bai(rlEY;t0rQ1&L"A_p0b)H02#D\&aNY!cRjG*JuYFA^Cc'XbS2psTn^nt!ueM.R\%NUX:f$C?;M.NZ5u(ZF:QY*JU%7oF]7E4_Oc?78O5n=/"UX4Ge$YBs7-p!qn+<L1$/b<f+0f$a?p4'6bL);OgAqLsUJ.=/LLdTs:WYH>q4N#/>=jHA<<e4"i<=hHhjC+D.OB'T%97$p8F)4X%CG\E@K;^F#SE+DT&>Wcu\1fpE%KAnU8KAbPXaK&4-E0G*LTu'c[h>BaQNX:uU5'm'LnJ=mHCSdj9Rq<V7O;pF3`Y2%i&L+(0=Hc:5+2X9An74YL9otC*cm.i%-B%D1(4u-%`V_o)Hh>LF`kt.jN=VF6]eeon>:FkW8Vc+ID'n)aegW!4i;"5R(GP?3e+RJ3T?nOfOu<;tgE@h,KUY8Ljsl&*g5<0Mp:gLgUNsKODdQ_Z1:@l<q"#CXoGMukae23ndF2LKNUiRF2@>8QWDn%1++Jo#cfhD8!fmTFnQ2>D"(T.57li:R2olk,'%f;f`%dfs2]Ja.]?0g'^PIp=/;LITY1r%f_:X.Y$D-6o64//Ua1C]E.tps:CFC5R\,!,%5DA4PFF5bn2n,>1p+0Y<j-XI"9KdiAPkNNPi$4BIQ3kYV=_4*lB#u1jK]5"0/YV`>LtS<d!S`F]DlsRT\>kIkdiDsiBIb%SldI-gP\&s#!1pDS30D$*RXVRDqBsbhoTYXK_%'FA!#\0I7Z5>XKu-e30@3/O1nbRH#%V7$#kqNjGV\/jT=tiR>(Gdiq#sbe%?q:E@sg[-V1\/`H=d5C8S/m2"9G'r#ptp1RHHOLn/0BapPEN2"PeF[jD%puILmBtJ<,M!qB;E3f,XA%:OJUlf^*FHjBsco4tM9&5UoS@I*&u-Rg)([r_$p_!;Du=:T]/ji=7agC(ea5TE4F[p4\TUqL=.YHdQuI(`o&[:ID@<R!/B(Mub/W/JJ70QWX?UjY;7(_gr&,4(9S?<$D/26Gnj">T1\p(BV+PEiTVcl.153CZfEBNtBXebfXA9O=\:K/O+K?<ST`-'BVJ%k$Zal29%V+Wrol^9qL*C#:"8o:)5ZY'5P_FFl^P^Hcjom.VK9*YlRArp/W;ON.:tUJoJl;$%kE%LaBN.3(\<bFBu$%g8q_b)M-_>9N3"#b8oGhGfs:"-tL`'<sDi_h9g,t#c8k,92Y64UL`nr#GH(/AqKd$%2(';R2au0=rg.RS<k5bffn0W/Xa5;0K>J(CKTg1[_6:n@RLE=M.5XIEgt=KT#$-C=HtiCp#O;)$21#sR@KigQn'bEEO]2G6+63?R%jVj6?sg77!fBH`OeGk_''@%M*kA,%-6Ym*4%qBThTl`Dkr13cSli]6$4U\=0O1(H34_e((aX7!fRdjJ9.P>OffZcec\Q\6<o7UL.Dph2SJ++M<7$:Vb4S?S#tbY:/hthl7S>5XU1_,WccR3SI*>'pAB*2-"ZKmd%SZ&#GbisGt4NXNGGCfQ>`2L&d&C'qSn4o;.X"G'=4Bo@5"#`"[.qHNQ4U1&?-BeAJ*U'fRh3p?j/WbON7PXlu#TN0u)[dB$a^CZ"b7Hmm,,&1.,RBIku30-O5Rn.:%1A6n,DNC6TcW.MR0,E[hP9"E5o:)O0(9NrmV?f:_ZtF1F+FhO@0A>68E;O@G2-I$J-P_=MB2&Eb-@NG%kT@W^o>:*K2a6RR^0Tf@_^2Fei3;=jn$GCmJ%pR(5/Q8$M!AChgn0?lQ=ieqIHK)`jClW%A2:`ES5K0cT+HP%,LP.3],5YS"12=D26#j^"J126e#fu0m*^+:ed$U1]AFZ)a#(6GNtb.Qm8gchPO"(:X;i/pR?&@LXK=gq)f6%sU6InG>Y;_!LdCLp5^R3U9"G=VAdHCV#LJ)J&U.$s?;Q=!$"GM2-86lOB9>FS;6^JLD=K-Xj)(+"#LJANb*4CN9MJt^5IYp#ceC*mmVE4bFQBIEGHTNIXdZY3,.*;LAm`FpgC+IUD>lt,N]ACkG$HKuh$Q_UV'GX:A>>ofd;59%5T59%*Wm]iuMBt%,(/*]7]WKjbcC$ApP/3-IZ5aRm"9r%tP!o38/!jplGdKA:k=J`u*RV#]Ti8,:TTZB$3+1Aj^f[Tb$Zfo6f#X-;fO/EPHdP;j#=N/q4i\D8LC;#pVmlCGOhB6."P=!$>'qE?6jhnoUPLW>;XRVArE(W+D&nd;6e.sfB;6_U/.2LCfrgI,`#PD7iVnZ%;*"T=/BRYPp\G:NNIhTX@b0S)Va2-6k!G@:,eE`fs,B2pOqV[H-lj=tfJT)gsGK6K$kUWtJ*CY^@42;QZJQ3(IX7kt9Cu\C253SnV&hjV014XJfA.^>DVA):h#[Wk")1uI&.ns(>Z"`rN!O4pT2Hk?#?et*/ZG$RLa'_<G&C,il\?233L)<E;,Kt5)Nq"M0G-R4eaJ+QrTiT!+:46@5Rb4NtdDgnsPYYD7e.joE3d$&>/6PSq%P(%HHW(-r*]'H&ilKH-UAIj?>GE(tEH4HrbhArYM8HscjsqpIDIMTn2BGN)<LD"06#5Uu"uGZ[Gc1a3IA[nh"X=jIAK$@FA[koqM<l#o%#6+J6'E@U:"/?X)TV'NJJ6<qI&?2%O]O,RE/!X6Y0I*lL9d,g57YdPdud`6RChc]V7*T71(K:;^.P`P]?j@-15g+X4#LnDNWf]t!sP9MerS7e4?!$qDLc]_Nm:IK6uqGrOf<?>9pa4I"eYBRCgWuAV.(GH>Y+7c]7!+#C*H^LVZ;MZ(QES1Z4T>S'ECeJ#)3m+XCTRn)eG8t1;H5THs=Sd5=F9[RP]@f@#_#gX8*W_+`T8dcO$r`Q";1j,%CQIoPZDOm=m9=kJdAX1#7:6PG&!f81=nK3]581I]ti-X7:FTacY$*K%jk5.oJKZOBEUOV[to?LOmYQCW\j>,P=Z5OjJKCC6$712'3?):'*AMY>r826S`[V@.^<rZf>Y<[:u<q$@\<'!hp&kd=-B_5BunF]GV1CA$0<Q%_CRrQ(e*c75]LrBQ`JTJJ&X:KUn9XC0:YLjDM$c2JK_'i0/jQ%*Qd>A;RLXJj[[u)pQ(2BmTCn9X?>N~>endstream
+endobj
+542 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 912
+>>
+stream
+Gau`ObAu>s&A7<ZqP[-A[(rS]F;!\4lV6bM]Z#5JaH;,Y";h-'j/RKS#*c5L^;SDFU5Dr%9K.9DH3@jXM"0;C^rmW4DZiIcH399W3U/+GlcGJb;WU5E-'E#*MP<Emc\ch,j8//]+O?0MkYMs;8ZSSE?Q,ue4^AfUk!u^&@to#T,eKts9E%q1gB\AbP*e$W:j8:5^0Q2dZ24@re^Y#YbLQ1SqUIZT_o`Il+V38qgJa$`!jARh3_N+0?LCfdVBP;SK&52;HDs'kCTga5K"cl8?9/t&r<r9Ge1[Q+7gb,99Cdcb+*<>(;;H`gag#f>WYER&^6l6bI.2r&L27XQ,)b8I2\sf#g%`'/VERi&!rnO<-f".2+BY]C)1$=onm5J:+4e9UQU*WL;ji(?gpSF97dd,$Eige,A`%Q-ZKGQg;F?n=0u;\>\$9G#]uu-L:N0$:E9<jbC"O"UatUmHJ]Y/tVH%6o8!8*h?`=nECOmS=::e'u-;AcY46=;.ldU*r+7%2kCP(U4U@m<p>/gk'^)tp0q:uS1VdlRRRbZl94dhW5]s[;"7b_-*kMo[6biWV?A=T-V4Fs<LWjF0D(K]j'o#'$7r#1ckJ.^llTZ%Sks$%goBpM/,@[>kh?nC)@K'M@>PRj9)NX%_9%!Zf\gl`!,aol`JLP/0=JMm6'g2*huLZuO]9Gc&hWB.Ck`ITkiW>b9MR__#@YIcTtK8U&sZuJ(hlo8)gi\?F'R(&cLYJnN7%MJe4pUR]@L82dsWNG+jf,V5bHB,d3.:'8YJJsP!`Lq@^-%4(uBj=p8>+3>/0&GXo3tC[PDpkAm57g%"^^%t5**':*e]P[:J!9'3BA[Zs#EJ7Agg"Yuf^D^0(XscabK45Sd&I(?m?ZP6(.S5,n37/BT!H],dtN7^AsdrN*=:W\~>endstream
+endobj
+543 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2849
+>>
+stream
+Gb!#\gMRs#&q0LU'EeQ>,eVCkDIFX"Z'=((,0M0]I>ElU3R]8.R[^p9827aPpH@%i_cn<S-5P69"sm%%C8t%"3n47Rn.W=X-me`EPhJ%s"X-V''_GQlRblKco[W,+X^NjgL')0"a'm=:;JXeLLZ9F=I/b[k?B;Zb8u^\Y>2c\Mi,8or?<,_hH+21EZW7l(%*$f^<a55$pbsJ3huuDX'(ub21em6*c1fh6;k!XRO5&Cq4^:dch`Q;\GPVhEnkr!+OGNC?A5&OK]p01`ST',<l]m?=(.h\t()8k`E[)2anu5/ZUhm=[,7C3!Q1<H_rC#+QfXO'PqRpdI2\$&"*PlE-hL#$.40_/jI]kUINCWI^#!-Y[n9m>3%XFQ;9h<*f4VDqk+d^(^]e;gKm"VSu<b73@V"9cLBTNtkOZr[$#)On.FflhL8\V?E\VtR2ARmUli5!':$c>3;YdZKok5[39$k-g\e5DIP@Tc6LA<u:K,c.^pcR9AEWD=R!)!i>nG\39Q%@f'g/C$,\H$&l?4lMDWY:7m4!@)t=$GMD=/FtWRRoZT/6>G\Wl;<l%m:1f6/Z`ZJ1kgmQ8.^1]IhE@.M3ac,38S&:co>h,fi9)M=d]Q/Bu'h5o(cP\@PWuo8Xdqj>Z5>RKE]YG;CS]bhI-XTP?LNtR?i\07097-bkN"^>"VnQ=!If(g(lhBKJ=g3;pmdo8RlPS1,lZ#:PAaL0K@[767bj,<T3kjK(nfI_T,P`([\[%X4DlD`0ThnP?c$]DUFqg0G9e+'X,\nSg1">g.4kXTouMiYqf1:A)N08gr!0*'R'@Zj=mo*5coKZ)#!hZA<WUSZAW.Drch-k4BhCI,bBV8F*Qtn:?#uFKPFNo<J/FrTe3C3>uLG@$jYTOHuT4V.uJj!Tr"7.oUZ^(TebZ[+d1C)gj?c^$@c',!C@X?/g;L)>Hb'.-nWO)XdlF#n="bl*ig"X-sFdW;9XP/!G^('Ambl,!PXk=*3XJS[T[2_$5L(XZnRH)AW"iL\PdImE?tXE!ui^F0XA-\fg/RuK+Yc'VFsk=-IeOfi+iof;?8S0\Is["PtHGdO-4?`+_Lpk[S^6B9B:r!lsU/M"L/%AQaau!S7DafC&&r4KkJ3c/-q9-K4'JJo6WI`pW$q;g:o*UY;$:icdNT`l6mAq*-*c![?=DOOrU'Qf__=!qG^o0QiRpFphQN2$12\`d)JsBW%&-2"(fC)`\C"]lq6*q%(H>\(c4olYbF.A^klm1[Bbr+U,!B.^oc-?dc&=^g+4mS!l/9rb&e/;VG-N%B5s1R'UN'EL#&Y-;nA\d00rB]S8esQ,aMZ&Gp4f^)3St'Nb/t]l1sTX<OFM5[?rD0aou"E1P6[P3GflJWg_8WbD\1Q,-V6'A)u,tT3aE>")q[fcD"f^T-R$FE-BbBksl5/jEYA#9pm,^,t]oOL>5"9HuEtAIQSV2"6W1:"5_N(p'q#Y[AS4M0F>/B&aWkMi5=[KrnEq>%pq7TRo&MG+5cVK3DrR0nJ]Pi*:k'1h!gi'qerC"e(Q%dT[OoJKebAX\^](];Wki'QD[8:P[QPk&Ea,DGK`M2fiUf$"Pi)?Kpob!WD[>!mm[_328ZQ8@O>soT/F)uG39_M5`t6O/mB=s0irQ"NM/-7WYal[2Ke"uFkXh`7>+8b;jKAf4QS'6Q-1\6?VFUeON.Q?"0Q#re6Zj%EZps"C@P9&;OVSXkA9./=dOBDR!5c7!^gaB_1D"dk"h]fH9p_DKL<#`J''%L'QB;S"[iLZ"fXA0dI7='0t:2@AQ(,#GU)>`9XS6S/%N6'Z=W9VFP;R(].[0k>_$6'fPBH^Z(/Xn"R'XK"D5L?gRMqY3P\-Q\XSTgQ?a)^RKJ)3,MB;EJs4$MPXu_p,?]Jg%YgP$-UF.L(,RF#Z>-M11M?kuC#&`'\%U7[R&K/)PMufr$[Bot.hH],7SN'L\f'^*0un&OaB=FRZGiG/)B>NSEKC67b)5(DC3S/fS$9M4T[GgMkhJ7$:UXe;W+t@lF2QjBHgXu0=ut*KZM5ImnhYFlgrH]H?/OY&SK7ae!gr2gM;k-`W8<HaFMU,fVWk/W7:Uh=;aHfAe,F)E="ta#NPgOC5C(-O05i5i\(BM3ko73ZGk[u"5esYf.^&c((@0sn'D]RE>/idR1!R?/F7SaZ'Efn1dFT=4#+E3>h5Qk'D<<=1cL?lb"1pDQd=X04^2o&R1>4UHLA:,1]m%r"4C_*(C?$:NP\H$#oXAW(:nr[YbRFC>&bX(R-Bj%?0+M$2h#$g2m`Vf[hfj`>n/S,+_p](I;Xo+l*=sX,E3rFDFe0tB`3)2Sn$&?#Q[eP?%,r1j>hN4qY.,F[\r:mI0:r:t8YW^=<@e4PeFK!E5lq+2>J_unoU1S&BAQ)D*ojC+Pa6[@<LZLJP5F^Z%<F,q<fYcBX%(G,*Coe(&pTQaK'otFW^$91C::fKnpWp>C\@<<26A9sTO(r%$H2Hb<=Xl-orM4;o#E:gB0K(X-5%X6N;IG&nt&eZH:@23%_bs$86`fFW1&5e^iV$`_lCi2>`ir"YXp:u::0C>WJ9\ZFtE_`RjaEs,ZEKh<*dc!m\1,lkQ2u_f^LI`<I)%E>jJ(DC>:@Zj5OqZ9%5lg3bgd/pMb_&FfP-&B#&tk*GJs?1FMe0R`MgP1$;0_mfpJP<DqH>5X&AF(Xha/%1r,&/a5qS1N_5/+HLOMU#G:F6W`A=LqGaWKa<T`m\s4+N\NAr$)b/2p;a5K%1C-BrO,^cN.OZSmWpN6A=U0gqiI-N]&,DC0<)5V^D?*'Mu$eFU7LI#4?5dH.RWO6i8(i:(;7tlNK<FVpT2+CibPOBpUoqPiS_l_`.W4-G].p$?S8J^56~>endstream
+endobj
+544 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1796
+>>
+stream
+Gau1/>>s<8'S,*:($@/*P;p9`*_A]I2P`^mm;tC+++u36.bKn/a\-%<j*N'?)RBOa2upib55+NWldH'rj*0F1dg"at'&NO+5S1f<Jfsbr=J!=uo&/hbQc27PV;PoR(aKuDH'EtN$tgXl"N3#_))RF#JJVoiC0*8D%^tXXX">EXGnFd^$h0mmW]7u$%+NE`&8Y'-SRDTC"qH\X*<3a+`Q)=]:)7el]Jr)9HhRpG#7K36atsZe^GROX0Ao!g&Gfgmio:J$R@jsHg4NGJ<bbNJ@,K\,;f:kNd&\ON(fpV=b:g)IBoO'7OMm7t(I>X=,:H%UIE%W_2u8VJTi^;DN`!1"b0r&&'CZ>nan$)D`efaCoMF0f_TXP"WN6W]l_*aoHNr$D"5g*E,N1E:]1dlF*enl*&4BjW^Mj$L0VgPt;JWbbJ/;<Np-#A<n@cKrak2q6ah9ORo!/&'Zu/m'PjaR8lGX-Pmi)lf+to@^q6VqC8P@?Sc-6t7;1_Ym[:0KA'S_#l)Rt<\BrZDn\.g"^m4@f*4H,F/Mp@W*!+$:L@?NUPMnn.ho9r`7iL+NNTmsg!e+o%(Tc*bAL=)I?XbKJdet>`=<Hp)"WN^]QSu$rp0<sa">aAI'aQQ2=#\Sf5SfE:aZH15P]2!0g.EDIe`("J,:.*,<UUH.t/hXC*94eI5T.Sst!Lf,<q*(D`D&BJd;ch<Wd?3-0R4<s?$3W_)M(,WqEW`Hff5+cZ+3I[uUK+Y%?aPd_l3]VXm>QJtZ8;7d:0uAU28]g1D`=KS-(3P_1VuB6JKq;/``AYgPeF5r]\m7Q<pNBu1q8feE7_om[.T3rQkoPsAskJcnjhakZJ5%'GL&=$al1rU0<pM(C:LK@$?k:a#jE^3.4L!?f])3R=g:PI:Np5<g^eYH8-peAKRnRWcu=Gf/le^J9g:#9fUrU[euZ+YZgTX!9rl,k8UO2A&\52mT"eJcH3&uO2,q5#0/S\Xb(Q=V_Tn%B*KEcS,[2TH(@d4pA(K5@s3R!B]u04[oV0I0g32ZC0m\_Ia,S$5Xq]H<L/'-:R#4gH[mgr\D6\CS9%"V:IK6k![D?PCN'*UCQ74HcL-K#d,%l#dE^YT*%28FO/40g>MNPupFkONPlfb3mPm)Vs?oJk5$Ti@",GU3nDS6^\3UUQ*Tj-u=EIl4L$/KnT$k)FdOjL4W@@0H2%9TB\`Jr9;pY,i<8>?3ppI.q9,4W:e3:==:`-ucPSNA>#;lYbUQC%II#5+MhfjrG?Ch/#4o_ee0T*=lcfi7f2d*H>,&>%osJrptt.lYSY/AZ<B;AGm(VcY[/q#&0nZ2#GZ#8tqnc>9IP,RodDAGsO(a`*JY\n5N/\@[&Nb'a[AVR$<h,@`<iSKd5S\n,iSE>WnJMMX).;er$PAj%l`l/P]"htf-UfKtDP]2KMs=s?#d)$O_@]3PS!i.a,!%6_,t$,j1?k`dJnf<",d$p/.S>6Z^"o(@gZ[B/aC,25;.5.#`+Ta_m/n$jZKbYEkFi#pWp(:,FD'>UI(`_rs&A9Ne%!frUBT=8btgqAuDK/fZom2.C$>48t-_g*i54TO4fcEhgp_PWt!LP3qHp^Cr%3(aEME:d.T[!-.:l4R]e[mH04Ci5u=f]D0hJ=YW^Z)FJ81H]C=\J!6a>WApr1On-3pka6BK"4PO&Hl.mNP/:L[ZRZIIiWqu!MZ-p1M`ubFl-R"ZT0>(n["W2VX\&dOFo825>:+4>OS9U>KVgdgb-UVSaGBZ2TG,p&%@`WDF]&`*SoX3g1W9)[`GTnAF[Ls4'4U7PI#hZiS]3WoY=u~>endstream
+endobj
+545 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3524
+>>
+stream
+Gb!#_D0+L@&cV3*Yoc#*23fR&I'9Ch'O,`$X,1\mFZX`DK-PA[YkVf3P^Jnupb"fQ?X2nj6<;*G@Yn3K=RNN-G]pn_@,i>!s./3N5@27lEsEZdf5#=fbCf+R\@@"YnVJ!,NY;V)Ke[TF&?NtG8aO:J(JbD-4E*[/_=nt.KRTSs1:VYY4YB]0Mu&33/j:G7_/d.XGldmX6G65T31W\:9]Es4%S,\8/q1NhX&gr-0<a=$`RVs'gS]OPs2%dhe-QdR'Du(='^Q[.YlokW!Yf"snrsjqK3MbM<L6]7BI87XW\U/bRI*8DMUkb4oFGp>!NpoKb)J7I4kK76-eR`Nm*WI)BTmn>%:L)W;%uN6724BX0RY#^4S=rfk6.;W)2,NB*_3I=kD_$6.X=?:e10.WjG'fm<1IP_`UU6a]#g>,/H<6^W9g1mA6gQ^$_Q(;9mf%><U[`NCFa5..XQU&k^k-cW6776&e-(99=/U^[q3hGmS@dJBp$h)Kg.q)el$:o/o+Gc%0"P0[&d-1/VR..?h95I_/!n5VJ_N#/tchA:AlY4^MeT-\1?m7F]R@iDHO_irQ>#([?\Hr<JdC9No<>M,[YV?ghMVj@t7,077F%`24BB]=H*Ac^`(U4BMT>mI+>00Z372a9YZ4&aIE97.uMa3[5k?;+JItN(#+0O&cCnh2VK&]0(=lD%'0a'$<u[XEFK<h)(kHt`"R6'ffHE0+'8E0&-Tpl%f$X?K%>Q.U2VGC8$/P6kiFT[*FQJQ]c8E(!o"2+Z;g:nXe4I^Q:k[;n,r,&CL+2LVHsO8DFF^ni;X@5"S7Q).^*ZdGO-3UEs^]J?mUS1mQF3KI%lH#'c.%u=e!j@4?\>&@KeDCVb'nrr!D]#/7boSHEY^natfQ`\(BUJrd"Lp9?:gi^CLkK+"["0K64,QPT;'&]#K:"QX0d3J[iFP8R&$>#;"aAM=9bU=,rk-gis67^W6"2]BS4.i5L@\$8,H_Y3@tc:L"'$-Bag!3bbor*&F9,V3h^LZ=%s3hCL?&'cSk4]=g8?)01Ktn71'*LV[6rK-.X)?l3Al$0OGp6/\:7m\o4fB)Z>!4+5N]:Jh0d2s`@M$c.uqnll=Q?+"6t3#eTOf.<%q]u)OfR-NhL2)<PQ!Ee8`Yq]YC'#;^m)@)4-kk)F[q4.2tF$&(Th<u?<`#IYs#H'lBmfOr`Z\U>2rXt`+cghMI.k,P8=a\1EhC#Qdd!XRP^.-8c"=oQ?k"J\6XgFR>5H90O+0)(t<A`"Ul:,sp5&eIJl<m&"&D(:rY3%5XYK"N$3ir1:Gp:EEX/-<g4%tYWRL2\8G(;O_8.>>3+`Z'K&Sa`c(>t5(MB71]I(\)jVP^Q`YcE#_NfFqOLWSe3W-au\-:RKuFu:"Aoe#TD=>$EO=n+_<"\Q@'7F_XuXV`h8;*+*>7nqaaQiZ'b/7r>/$g?+.Wk^X1OX7dHra?:c&@`!P1g!fq$(CsdDotFr/CPW@(^:YPr0["@[477GqStL#bOS-m%;7Hf,cs"!T&_1qr#R[XJcEmX3J\.<=GkbC2RJL,'d6S2VEd%=$^u3L4g;u.!>],3"qP+6ESlP=JN4$qg#o\2FdK%;D2EGRG)1-51M'8h>`mBl.Lt/HK!#t:NPKR<cQ.NX#P9#*#K%D@g6A_e(DRC^:cXeSgNLa[fGBfmSfO13;TE)T[r*0,VGmdS]IXX@6t"8SeNXab*I"SP'lglbr@a:1JORD[b/n4LQG\SC#B@Yf+bK$cPV_eJWVT$m^Rf@@.EK&53sV-jdD,B:V@o_a<Jhpj69HBPnK#>H/A#>8R"c[S"(snN]0U\/(`hIZ\I.%j;kt<1<)@cZkF)kZJXc)s41)V<hl8`k;KRpg:olTS<ZtneBm`r=3AQb+;MRJG5USL4UOJP'aG8]g#lH^W6q\N>Mp.TX6^B]j)]<_)?Q*')\7L,`H%f+oZYA//dQI^A`!!D23lt0!^\eLAad2%qG8*cVF.-p-.%Jcq$`I(Fk.&N@)Ip5,FkuTIc++-^RfiDJIDU+N;h"K/\\0CUfE_/GYOuqB*L$_+Uml90Fct7HAABZFPFFA<.E]8RM$o==Ih]jgK!&<T9qeIuW\=\G_)-nY4hWF-<Y$4cU\Tdc)HG0L;JL11"i-<M2C3VSr/s#e@;JX.r`8NL%3#eZKZ">njYP^rm!HCH&o(q/+EaW,=B0Dl:+Ig'"$L=c_]7#nAhaF:J*Mk/@TfQ<7]!tLIr7.Lqqt\/5AN&X67%F0Ro2lN(jChWR'0ICL(T1^U,R_^+^Ip0ES;\*#?l;M;h8?0qK1%;EKX//q::to+G4RO2*aZ,G,Mu<T30Qq/TM@HV!TI!Ha[XT'Tr*T+Dnj@ZegYFWG/aDRd:ZG4H4:(P,?fQQ7`mD2Sk:s;k4OYD-ei6m4Zo)g#^'g\s23[ZK@#1Fs/jqr+-2$[+N%<lH^UUT7],4?s"-*Nc!M.7.C.$i7lOcWd0C6kcZ@g@R0OtWmh'WY7u+Un"UuCPQ\#Y+EnRT+$+s6UMB@&9q[W*b_RD@qjnA..8[W\<oEG<Xrg[(5@^<H?"_\!p\Db:EsO.69Fq'K+bBk-nUQm2(0D(Q/H")+ambY"14W7=$3C?q>c`-:@F1Ee#21<($o>WgZW&rP<$u<f8[A@*i!l1];ukkiG^\%)dF5Bl\]USV>=<Id:Wo9;A\`$cqt%+P%H5%$Bp!4e;eEH%hs^u(3,*e-5A1Q)K7/]2?(ZVu[o=H"[gbiM#lA;)r?D/Fnpj%L>(Ss^`eD4o;K-Kd2(uIM+F26D7jS)i5g:#=:WfPr\f+,^NU#c+Xe9lj"A/EjTHC7E)"]=X-.V</R,dL$'`_B7_E0Z$!&%^-Y)clK:@H.Lp$OXu\Z8rA4uU&SrOkg?JM]I;32s(jo`VOl1">g^!@:LVOt*Y-WL2Q_+:%3L2f6,IrK8B`UXn97e3hipYP[au@kRgFE/iV`cd#mre;%!C=dj.WFjP!ZP`$'0X:>&HlPJsaS:KS"pSb9n0nXKtmXNdEXNj([Y`KIdVd3g49YJ:]<KN8J__90eSnHcT70crE\FUcqVHn2s^'fA?ee.WS#M2"$,*f(d]j'\r,DK,X<i`nt;d9fVHHZi>nounX`3)&I6b>?1BfK[0:?_!:8#5@@-\GP\q+LDjc^a_]C@n!E#5)0sK4[`eMB<oS<kKj1Gu1BP0<FgnX$5$H=hX,!N-9RO94]$U;<K]U[LDV5KWhR?[Hd$]K?).PF4rZ>iI;pZrGO!<^tn5GqL&(R^)^&MK1Vc'(l@V$YW\C8RWS#9!ah@6/Cjp:R"SL"&aP!SCes`2LBm]bKLh)Um6E>u,:!D%Yo`,JkQUrRX9X'V*D\9:%d_/@A7MnbM;*SflqcJ??1oK%9XSaCp0os-aLt(&G+]WVA?&Zld#21RW`D4.Ms[Lj*^h:GVJ<L@^"E(V`bYm+1%D0]C^9ZC-P!"+cjo\WoTtDDm6E>u-N9\kH]\t:[;H6Ci[C8L;IB/(8"Tf%N=:ZX0[WEu[mJ,Tg2s6?^:tN^]M#mq_5J7M`A$>3rW>sq#6SZFPl~>endstream
+endobj
+546 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1070
+>>
+stream
+Gau0A9lK&M&A@sBbV:[^`mfcTD,6YP].Fp8D<tK9#DsGQgeae5;K`K@a*/rbC3Fr;D4hYP^ma6Bj5ZVA%Wcskn1@jpLCN$gi4p#Y1r(o5_<)>1S(YuD'cH2R!a&;H4>24:dl]'8GksBUOCaLhcpF=FQ5'-=rmJ$BS`#B][[b-88dL=f=F,SA(A'&kD;t\HU-tA?%\"5OhLAf/Z@V\p5<V35iG#]+]monX8,*bK[W`?I#YEnpCRCIX"%l,Hab%[9]rKINKY;$F3SR[iZj2!G[#up&,C&R.'*7E;@.P6ohaVX))!"iBZB?ld4;.Xjml/[*C7IXgEjf5=92b:%V6lab05pCDOJNPVVbrg0<#LCY&!,J^brUZRjIP)"Hj6]V(&U.ld7^CKTWA0L)Y\j/GY;[`KqWCG[d>mU1o/5FBbPfd+]te=6e<gVBd"3^S$oZQ-:s!,l`:KDD'g]LUid/YLbN3U&3u\H`XO)C'ZSc*'uIC,"\h7^<!5Tg>60)E<@oC^"qO\!4&BcnI<ZQP3HmruoWh@uKd-kY5e%I2Tb$/Hl,8bC.ZJEU!Bss9%'#utm`_7P%Xi:g7[h&p4GI:F7OS^DgZT47W9L-[[#r8>_?1d$B]>o:+aZ%^gACtq@]ujXogiRJ:;h09C#%^@k8dHM(jU@XCP=O-V&9+o+L1_t8b81Z*iF\obL7ZWoC7-jU#kb?^4h&D_i&:G/[&8uZMT?6^-:!f?d-_qUTmqHY8iNL,jVgN7[oqh8(ZLp%^e(e%d5*!JenmEW"1HI5@c"a#^c.laVUiVs.XJP6\s#+XOfFI67YAfG;\$uqS?g(,/=RPPjocR,FqFjM_.[^V=E779>O)3-qVq>`;G7?FjH&U#H5#+XLSlp*'69ZPf'Vt+["USP06^'>g0>8Q*,sJ8!c<5e(0@nG:C\MAeM']64!NQ2@X!/WHQ<D)LXTDYQH!DWeqD[XL,\Y$=?[(+o9X:Q$j[ZKu't<eiit5Tl\f\EMGuH.5>.J$m1X33_FQF]V<03:)DCFF&1B`PU*4`KAB"?N8A+F-&JcCodeU(f7[6$J)h0brW9X-E,>~>endstream
+endobj
+547 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2569
+>>
+stream
+GatU4Bl=s4&cJk>;4nLd]-'T^*hl1+!?>8!<MIPiaXdMG6JS)FP&8J*mMTaW>Q6ji]'#<@c,R!h".\e^H?Hp$Z;7Cnle?oAR-7<r3dL%T5GZhar382XeI>fdNkQKYe$8@;ccDU$LAk^UhYCh?S;h7QdnrHl0o`%Edq%Hb_s-6@Imp_,.`G+bg3G9o)aV?oN4`":C4(b#;pnm!i0TNJF#]jn9ZO>d]"21pnh8TR2bR=Z/[&J6/q9a:ZqLiJ84+T:^IEs"3hnVhT],/)%*)Fr(!7e`Zo9%;3mCPI,"(qQ/5h&AUB;C%#q^08r]mO1[/,p$[1H$O,B#^9cRKpP@I)cspnYWK9%3%S4$T@._i$K6[0Kua:2.pM:>QK&T<Ub<,PK0_J*PErVkp1gX0"u^6lYq]0Y90>>fKnLJ>T+:\SAm]\uThh.Xe@R"(Ck'i95EnP=C_^OqRQrIlqJ2k;"3GQs:FnY#7_fKBQ589Ie`="?rT^=Mp9jVnfi"CkY!5MP:0UEM)fm/H*l'Fh1E^Zm?m_`*QI[*OEttK\!QLGElnT!Qn_:.cet'UWRe*7:HY4<XCpdqI(&6Ntf`1-6-QM1g!EM`7D:^*2N[0!<,7OdO:@6:nH7L'dJb_pO^4&S1B+;LkLY*F!l"o$pYG@J2[umcVV3h&Zh]p`0)oK)'E-SX6)gn/Ug@;,%I;"Ul\asBsB0_R=LKD;TJEs[/ucM_qL)FA*Z+ia3ST'0-H&IZn?Aa,;%kZ(%Bo4S$rJ-#SHnJ3"6@k-M6MS(%%Q`%nDfqb)?_Y-Z:c/%OVo/q5&#51o\j"s8HX**H1k^ms-be*d#`eh>^O'S=T[5ofBO'G])hi<L*`iHlNWoA5ok:;I`I/$E4O</b_k$Slj/+ipaF-N2E?ga<0h,B1pGT'&J2.rWBC`D!%CM*4='CYea_o'GV7e$`6)pV$XNO\@C_oa6![OJbc%6]@>nG/XPpEBR+`AFh+f0\AYn%[EK"h0+&W*WcIdYL-?b*8@=aLSq)pim7_81&bGK],pAc^VYD*FkAc9G8%t]AKm@?5-'<gR5g\]jb92p8)pFud[^:00'W?QkQbJb0FJiG<eh-/)&4dU/!pqPg]p1mGo*<X$=:67/eJ>e$^R4/3gSqC?4U\0j6f$-?\k]OTDi/l!ON__A9;+3-PneA:[Y2P($%JCBR[%])!jIDeZU6t\kHYo-rdK(_qYHN+,);=N_"G]]iSkYh"![&8B<o3#YIMX3KrNpMb]c)WA6A&MNIBqD\</5]M&(i'"RWuYkHM-B-ql3c3YtD%C(Lh;\cs>@C3->H_87J,B#(e3JP;2WSft0l^3MiXj"f?U4=\ThV,Hnq$s$A9HkG_Fr'DlQ7T<RDm2IXc9_6N@M+>apq_O7ldP8(HRA#XqGD@`o\OEstiQS'(b1:*Oj<?pn?c%r.$b^NOU53>A2r:@4?:m4:(Xn7%dQ0*@`H)d#8YH#+b1h2u0YtLN8(JTUTZWb,Xp"b5d#!laAX>g>8iiXad&l)u9`[ZYJB$@Y!m^nQ<?ugVVePe?Wd!%h>2[7Q"4X"4rd">-G$^egm?o/YKg,.keDgb!CjUTq!BEih[h#Te`Ee4pEdN)0[_$G`N@Nq+E%Jc(K%ZI?HB/FdMHsLGaEAWcmrc^d<C'Z_pJaera+MgDs![ig-nB<3:E;pnnG2.8ko>?Hs39_Gn<KKFRX/V,R9)fO,J@Bqq^^[EA'G15XsB&hpR>9s8H%:noG0<$?;q!+>QV$lDXc@DXonEl*NYil:FeQ@$>8O=*M)&]lm.t$TJ7qU"BKL;1O16DL6a(NpTF@9/=TK0T'k@"?Gu;"Dc'AO.FjTE1V"7L._C1]>oOO2N_mp4ZkR,M;k)fqSq"RX&+[M@*PhuB09[S4W>dWt>t%IM5(3:W;>3*P*=18\O^m,tl>iF28LSE4bs:5]'Qo*fKkZ,q",105a=aK#%BB2',;k=+Wk\VZi*-Z\Z<WRZ!*me>KT(Ud9Uk"n5\lIhNFuB>#Ib_89n@#G$_nVWh4c#1F`s@"j)gj(r&/j8//='[L5EchVM.iaciC_)bPR5.`/2l</Yab6<Tb2#njB0iLQ`!g.NE5+\3m\h\B,b[D(eAV`2pTkp1ZP$Ihqua<6ohW2s9;8UCGQRZ[2Y=fC$P<Q)-Nk1%?8kVK!pq%[:0*ck&2sRWIWO0fi=JK"+f,3dgj6cM8?opd$2I=<HIQYBcS9@.%.\WABMkQ#3&+k!Ej'GXAaf@[!/R.QQ<H*C4&gbt?*3CYIV=NO$jkrpLWWcNGofo/4+:'ZlPClY6sL#W7'Zk!>Zk`@S.Y5)FeK_l0\N9-HFhEXS42M#=o%_mTV*6:KF2B`fQ\6t@UDW!EG9:8?'OSL)F<LoP`#5U-gZ3ERM2&"N6=7pCPG^obH7<a@BND@<QJDn:oB>k!T61JAl0Sp<??5>/EA1!a@@$OchR,ig.*fP9O_aaS<igu6.o=61AhoNf1MN*;Cseb^+&\d@4geSY^KAL+?Eb2)_.:3)hO[@>'<4Q^XJl:MM=.H%*JEH&b=[RmIl!#Ea_0Fc=^K$/H[PlJiZGM<sa3naD$?;3ri!\i="Xo~>endstream
+endobj
+548 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1229
+>>
+stream
+GauHJD3*C?&H9tY)!P5c;B5r\K7SE][[3d>WNLb$<Dg^%f`Q'9hK@Cb&sV7&n*JaFbY,-`m0+a<bfhm74>T'7(Y\M)m:Vddr&BD]CDU4dVK6^)a+rmbY,71S%4CXN2s>f+$p;!<JCEt/]n$^S2[of%&"N\5k]U7P$bALm.u$WjKF82l^B/I;K[:Zgdj_!g*k_VO$PVHa,n[$+KkUVOQZ'$US&47<?UgdsN3=R0QfF^p_I#!Z\I(%n(=HiM&[Vf41PXhq]cNTF<]i\\,-3O);C,80YrDj`P/]WF3aP1..8roMoFe#C@JYU*DPr)hhf8RFgY:6:Fa!\3-VZ)22?X-6l1YF2;R,cj[DKIR$.B$*9c4jdlWE?%#1&sN??Za)#"G0TB!ZbDM;J[^SYXa&+%^O^<C^IIQ%i*BX^iEHg>kJj.V'Ii'&h0[G9^L`rLV#&>_%nSQiJ2JH)=/#/qjD)UmNg$2Q24)\DZGS-N=@]897N((eGJDZ>^-/P/gGI>pkIK)!:rE$tH05URB+YX,sgkW?P<F+D"[[;G[mBA\J9D#E*jq*OWFU<#K6OR;6T?E$ebc'Ff-'j':On&@b%q+=e/%"P8qM_2V=T8o,b.R)Cl#$H]$ugt\u6&m+:"\AX'F<[PEm6ce[dV0OUV[oVp_8i-Z%>L4qj.pF2BUbGc<`B2iaLLKipJ4T0KpCDcuoank&F_W&+iaQm.#o=g#$b[O3HX@.WpaPAOoT4mjgQpNUCWSn!)PO=39::?QS5s?@DA]c>mB!j&$F@%XRYAi8K&uAiK%VrJUPh`cbR?4!\k_boIP50RlFlljY\.TG`(c"iI(b.qVsT!lcXLkmA&VTUV5fuP;Jc;--'nX..lpREI]?&l<Y!mUFm.TN4k6@Gjlt2Os*p?tj7FblI`0;C!Deo36jW6V*E$Bok4\7H!04BME'$6?%r$+dcS@T>KX&)(%$e#<nRfAb^]/n)&bZpQp+"lM[gD10.T^im)DURX\-_>>Et(r[X?J_<3K;_+K&s<;N_\=??5-Jn=j-gC@fIXH-\VHnKRK8V,FYEMo0I$8MFpI*R2sTeUeY6HH'Xr=4Q-OCkE^gGE^$+,89.37jOWKZbUf2sQV7oHZA\=A6AGbrB].d7g3n3B]Yd1go?<f#8*retWa>G<SiYGgm9qLa@n1$MM78@0ERlVqC5j]U`b^g5'6@R6k[Ba&=H/M%=/W'!Z:1l&/pt,#>%s]#2e3i<`W~>endstream
+endobj
+549 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1982
+>>
+stream
+Gau0CqestR&H4hB`CR?[X`D.^I;boRP_Or36(2'U$a!fHYO@e0]4Q88l&"PPn'(WVH-eeW&\t!/q<%3qZh@g\^O>i4aoHls_=4uGIK6DOr3828eHm5!%R(qYZa&uFVVo]7JNoQR2\.:P@LQm&%O@"R&C)DNai*q*fjm_T9B#fAE]54]o>[17U5.t7]WcE6T&QpkkVXCM.nJk[R(t2(_l#/J?a&Dcf2j=IkAYTlIf/j)fh;)Fc;gP_DLb1Ne*n2D$i#EG&<)2i^-:D2R*1<'ep*9lPq0aM"8qUM'p5`b%Lg[OAsUJ%_!2$'IO&kQ"I!ihN>MT$`Y".kG/%H[)T*02VIOO.?d,d4#N).gSg^-aMloi1_SO;2p@B4hYTUEmk@%Md"dS6^gb2U'[Y.H6Ts#b)2O<N<(o]@ROWCI=k(S4?XNV_mf>%m>2eL`*!73i0g>6eViR)5sW3kgaH2mmB4ir`$-J=IYSAl`6jG/s-[=1E0e`gQoV,Wa`U#ZjQ7WT'&A_9"Qfbur_@9X4bQfF8=PHd^mo*"G?34)pX<Z$`$fg8?Q))ZhVFhs-C@)+$%Z8@L`eh"';0oFR.AOOZe2?&1t.c\fq+s]g4Be'f3=V(K?Jl$M(j54@f30OQBJt-U$Y]/%-Pno[<dPsd`CH@t#F\6F%\Jlqj8.2sdLc&[/JhEi6);f@2R9]Cte.i0\H+_-bRt)+Fi&/te>rc-e(Y\s7aM;2d))Hf<"q1SWP*kF3g1:Pro^)('W&h?F\j[2%<*VDe=HA\ViJfosNmtj5Lm57bWrc=e_/l?2b8!;lm#">DXC+XGe/U(J)'aUGK^D6rC@XK3l_8^#Gn<_;Ucf$>&)JS%"d=e4Mt=`P["EB%T0M@3^YhpBqN=5CnG_^8@uh\[=dL2=F+7Fm5<t?R;EK*`?h#[CYpBt0*7!J/1Rr+u,TQ6>b-0?]V+WB+<q%U\&#bCjY'372Na<LYM^t0D(0<IFJQ9oGM1#(fMm_RO%N(P.We/5ZJO$l<k&#rL2`YX%+@@_M1-8L]/Qs;nQ6dPV(+";:(ma[QKi0mWaQ9em=[$O[Mt(]]A9uLI?LNcGH,N-X^[bcd@pC0WQ(4L65c/"Qlrm#V*a.?OE5\EfX!=L_BsQ,-feL9,aG?]V,]'J_D]E=H$I.2dN'\a87#IBVW@YIeY*?Xo;IoKU3L+$,<OaoJYbfEK&pi`sf@"X1n?ipik-s]J_-kWc9:C7OOEIqJ6lN,k2".>.B@f6jq*d$RI7q0e[@h6)CWa\L)sgp1WXD/;ToS&R>lAQE5T>`XDGU_QCR^_bRQYBkM*=R(YBQi([h1^)l@pujZp^u'!es9KSEX5$XOC&0!s`D1,R1:=[]hN)=j/G_mao%."3cV/E!bY>gJ!Z_>JDoZ(AJK3<Q/fQ0?'7N]5Gjl@&\rR%VV#%(h?W8UXF#TY`hI\9."kc1bIo)`F@aVg/N[ki-FfAWL6#L%GMcUT>\ksZH1uogWSMmn81fC3fK/X'SZMq51`j;4(gJ%_K$?i0ukl@*.qN\<PORPMM\VHolqI=#?`t=q8&XNg5(`XF/s<m8NTa>0pF'%@h2<P:(A[T1H/_d`Qg[k9gCAa.1G*Y.cdGE"l/eR=1#RbFNU%,=^[2OQIs&Fl*sc]G"CoqduJ!R.q<I"^Y@1?-e@'6+sOa^Ff8.o>I`$_lW;1+lX$EISL76>(%;Q$GH5:t3B;[ba:g2XG-_>O\p&ZO?Q`#2QA4"lY'8=IDrTMOUmFY1@/Y%),F=u\gtObH2P@C"j`sonm(EEJnZ%KXk[j2tI4]EN'"T$l9=^\Op%@0m2Q+#phS1-(Q`s8;N?;%/q,"l-^g1:S/<0mROJSiqcj>0cn/fU?`q`W2fR!_^$EksYXn)G5<$S_N^UqZj$;dp^&'C-XI`KBKY7f`->]+.\ddd>7+'PJgl.;0aIi/Oe<*uj.4$BSW?\7![\9<uEJ/#=&K"`XqR,%[u-OGV:I5(>4bAcr(`^DM"~>endstream
+endobj
+550 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1080
+>>
+stream
+Gat=)gMZ%0&:O:S*+2tr/J;49`Nn9S,&P$J7>#&.p=geDYS(NR.o?XFfl8\FhP#=^P==5k%0<28cCArf829o3A)0;KJ03nj^1LaRjonlJ7@;tA3ZgHo]Hgr;)8StoJAhi-E>SppKY'/FKd]9TTL'VS01b)bHR^`hm,/M32ElY:+X)eBGi9,^)UXg803eS5;'O4,`k91Mc(!t$F3K)YH[@ilh/kQg\bko0r.S;0l:`&aN:'0rn5K611'E%[U=[kZb_=1B<lRM%l_ZSQ1_<GW.5P\]%?+u1k#UR#@/`7Mh`>d*%,r]-U6LZ24G*>RmQGi9#kX7`e/OIt0tB:=qOJBjXXe8qqAiQQpg%97+6>m#G5+,R)O*:0/j\)mg>ujPX'5V+Gd8"\q%Z1kE$861>4ZLm<\OG9$,));-R;CI]mTECQK8M?8r27rn3JPQLs4`M?AbJM[0\j*KiYk!?>F7D04_a1lC=hu4C<*8p<8L2N>_0L%I;T.OB4fe$ZX\dgtn/8r,6qMcT^CXQBB_bR@'=WkB\:X1;6u]=oZ--05H!e1OqD@T.=6>=4cH:Q!.!ST94gHl)LFl(H5X.J6`NI(!eGmRCZYNNnDb_=#hba,CCZK^Z`LI@J,?l=8_<X1R&Gb*nV3\f!T[rESmZtX,l);#o_Zh,H%Y)F/iUq>h81I/3._1iSibe;\2Ic0EmO9Ak/Q\osO8aj+r\oeSDD92;F`eWGDN_8E`05Wj[;ubB]E(.[TRcQe`.fOrL><>BXOS+`qpi8Cb\gl82uu*#3Cp@-V$N)ef/H\]U5Fa]:_A%+!1)S*pVD[R!#rL[?"HS4Y:$,fq4kMIo15f#+$9FK;LE>]W?b]!=#,<H3FL_<<Sr\CQg<_bPb+IBDc1cIJeQ[\.kEXg,sDBhH,(Oh,Z4&+e9>9j)N=Bl-Q`:1h-i2rA`r\)TuDZr@G&P/p!Ohe9,D$9DWfLPN?o+`MA11V4<f/OfBtWXC3DAZb&9>t^1[V-Sqh!<!9DlB])[?!s!?5'0*?l6)$QqM_op&VCmT8J&pJMe?kU`>k@rL&[7!IR-lI^*G-g9=jRdrVHU"rr@FL,<c~>endstream
+endobj
+551 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3544
+>>
+stream
+Gb!;emrR6n&cJ<9!oN9d/;^0O3r*aT3mM$nS80)@VX=$P!?r[!B9HX&d#N#?a7ntQUa/$!Cc1UUQT87c8RV)^mI&_?/0b"Mq.Ek<n])S'H4u2r&N;3P:PKO&F!WGW?@6uPS58-h4qkj0=V=Nn@^m7NPI$*js8@jJ9I=42(T!Koj'a^8cKMGu>eas=S'u,1I^.iK/'Q;WE83''RGkokY\SP-DGA!:a].&[ioL%7bF`[jooF$pY-,b@bNm@CpD6&MIu.sifMjjS;uC_e'@E4mX\t9LaUFLhmrYG,</E[q'X]g+EO'OMIB3gIC0te1;mj!\X6fT?k#ZQo#;U2;K'?f.S=IR)cAlGDF5L>T8Uk4qk0qFkYrGqf79kZD_Z"g)Oj%O-d@3PBB7rf2-9t>cGURHM-!'k;M%>Sd?CT)o%8J;+XY,LI^"$FjCE]7tcHF@SG+?(t1e!-,[sOu81bOW.N8(ZfAt*8<KNuKNFlnUGpF8%3WN&XT;(hsA[kdVC<pj9s5[RV>ZOPhm:/tWa8pD=%2:W^"o0YL(FoE-/-qjfo=2p+qj!ZmLX&Z0$3ctj^$R#)>gOb!)@0EcN<k)M[U;\I5!?NcVap/$]Z?KL.MgOi4EGt42W\F0X&R,a/Z&[?gL;,JI[f-O#3/eWpGWH$\M:f'M:<2s:3b9;6-[a)QR"$0oH[7UI/Ded+!$=VHBKfQ!r;4fm%po/kQQCo0aFS;/GgUi-OH=6=0pnLhWB0-nV6V<)d$M\"!3Yga/3k/F!h?jl!>m9:`afbl.Ra=Cds,-p:0blo2n!or6jB6-p^ZUoY?,7khpg<(V7A);aSAQXDXJDQ7$3)(b%g_t@$:i2Sr+b_+d*V@`[QfJ1N?Z\Q.>1X^A#0]JMk:#HT\Qm,[K\%5(:!s5iiu-+kkMXPtnkgd'QW."$RBZ^eYa^Q1XgN@<P^Eg&Y(L8P$d,!K!^:'@.c:2f@SaK"08N'Q4O)iO&A[/'DpjJ.-'jeXa.G.Z&o.Jrk0h(bRm6&AB0D\ZBRHi@FhFVH!$g!.mGh9^mj`-fbPM6-VJo1ph\.<Y?"[T<K*mFrg'*CLim10!sNC9N79Eb!\E^if_s,apMtU?ZX-:+n9(khLK.BcW[6^9;d%GM>Bb_9PK\]m"B4*b.*D:Z'hnqiH&U-'pVI6YSig/SN@P]#lcQ[X:W(\:0/I%n<@!3^;;+\EFh&[PY#E5Rnt&7=LX9GOIOlD!AEMO`#0D;![aSKjrATd8lVU%2Z?IS)^Qt:W[Gg*lkknX*TP0'R"p\GbV>&J*`HZ3'L*G7FiDp#pPRG7lLQ_j&dA,lS=E5V^'q@]T(3kq)aTCt6g`g][_sg%$Xu)68iR;K8T-[OA-gU[eY/ZJA>Hs)]%DD^n(re=lYfAkX/cJ7WB_>+athrWZL&Q[PbnJV:tEa'VuC<tj%1d_`jbKtCU!$,^_kB^-SQn-B*^O!"efc-#kYf%:%;,W"UWEgoJ,-S3Z"N["C6Z>DNJRS`L;]Z*5.bn9u<JL^Eh92HQh7X+P'gZBXM_*,+lD>.sOI!XJ]OV;f@@nj@e`'[caf]jp'U.l7E\u^GI3MH(jN6.tQJ[ebSt2G?7*&EoF'`b#$HV$X<+_ickWI+"=pqN>g=S8$SQWG_O4fp&Wplhj&quW$e8Fc9QQQeI&Sp8H\6,P_i<8d)(U_b*?U26(/l&5Z<CM\uZ9.8torCpM41D=nP8YnitL:pL&L"`ViARj'eK?S-#GGM[ek1e,:W3nn[XRg+!:HDHb5pc0uL;?<?3e#,rOBL2t!gAB/6[*'5LkUd\od/?Vho124'I]bDfIDn1A!\FhqnGFTY@#-$L'h:A^VFKA%NKhOK@XdYZf7*>^R)QIqFU%gt\^Q\@L1\[0UdJa2!e1\ECqq'G$6ZGuE-4@r[jEKRL_^VY1fUg=QL8"i#KD3AHUV@s\i:IN(.LE4YihE]\I:BgID'6p!g"EcTZnBSNNF[#^2t!39EiU9bo2-?I))Ggq:Zb@Vrr[L\a<1-T6k&'B5;q2t8!rDXq*EWY;foHR"'qrM4t&VuJD#=q!'?00R-tI,N;HP\UM/CY+:?5)6W<$:6ICSTY[ccR'_LF@%il'd/9<(^Goh-':a'u4"hCGl@g?>t4fu(@1@St,F94bZ;J/S.7\>Rl1>o;N8hj=.3#daaOS0-NKRR=,01.:(PlFJ0q<mSH>tPSL-,Y,(lO_KK$.4N9acr]HZ3lePD%]'O;ZI=e*me4l>Ti3>jkcM4UH$sahh\RXeAT]t9,1tf2Wfi1HD43;Q^P5F9?o'ca\bAF'95?q4h,uUNQcPG!]Xa?!<`JA#hdt^<1:j7!*Z3.eF/,@s!4n1+8-h48X,0pcb>6\]p%VAc&*oO$WX;l[>qlX&$RmJ\ijRt1-:rPQ-W=s>A^YL*9?gT&#BPgdNPlP?]nrIc8eYH>Z:k;CZP"(R%"H7-P,IU5:Q54jbg>k*=BjZrIjC+[I'Djf\q18KB'cO2qVY.h7.i"S*^jF!Ch`26Tm+Q-sH1-]/G]lW9b@iK64Na_0OF&P741rW\^1&Br@TZ2GoWtUeMr/kD&X[,;BHpTVJQ!(lQa/`%tuj!`bPA<2n`W0=l<')dgEXY=nh`igeF9d*K'cqm[I>V7\,HelG[N@$_C`jP<ZB5&S*6>lAdLB*Y1TRf!EMj8njr8-g;YbsfOoq3RO_\YO[=Nps\JOKtX\LMue`56"mj5*G6=D]]rhdBIia3H?6f1e8A@bF30009Mrg(T->G?SK]&'2LG=brS?:&>)^m#Xk+-V\..HJ9%ProH[]rAh1L)1Ne&n<.#;((2#aPk3rD7;)jFMM(,Xmc)n#B(C!!GCf'aP_B?m\DQ0A;]nbs#fPO5u-WVA`iu!ps85E:ScbE>"F@m-no;;t$7BOcC]lcWH/9.aFmdT.\$censR4A((QpM\hhiiOPILc26q3PHDIC:bf`>&oMaItFa0*"1sMC"=GMLuj<n`QWa3r<C9L"YW0A4'^d`;@aLfC(>S953BX"R]5V2haDMWl`d6)+LOZ/C`?fFS5@enu(fsTkF,+Ce"56QMgFd7mNl7AoH<B3(@D?TRTKQnUNML)Ql[1/Q?;CgnDVP#>E)u1bG$d0pWqBjkBF^.XiDX1LUUsXCDUKB5b.NX77^Q+L&J%A"e0<jD;??d"q12e>SF=ULJ3Ar;+Z5GHn8d'F:HJ@3O!7Pe2Q9Cr":*cF>*l+QIY%2iJR_NqKc@(*/.P?BH5'[o_P]"@Jj*Z3f3H:>NX`TL8`Og5r=@6$edYQZB'_:m!3$O\[FlobOoMmkLO/G:n4iD-\6BGacK2,5S0,4S,d\4lr)AVWNqoUke+K;i8oslk9C\NXc9W]=0_o!-iH(7fcPgDb2cW\tJ%['22!X/e0eX%VVPAc6R7>f2P'=\+^dAi@8-bb3utI$_g6s8/^Y3/d]hmK9!GU*2g_cC4a8>W1R;U;8YtEU%@J8OZI)HAYD!sC(1euSIf^''L+'IpH,-!7uPr;H]Mer]iF%M>9?)s$Z1PB.:AVA=$1Sk+YL">*V'&?H6LUSZ[^Un.lhh9q:i:+qG4d!2gnijB)~>endstream
+endobj
+552 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2309
+>>
+stream
+Gb!kt9lo>Q'#"0DoPL-NM\8TY+.8=:`\X)fmj)[a%pM,BJ4N3t$k`sKb#TuV5-I80ei5`4LK--qW^p.d+G!"Wn_WSL`\bLn%\J#<oX>Qpho6?X[+\>=NMa(oVQ88#:M8(&)TVFe7It('B6/qGBpL<JFS"q%U?Roj3L,h?EKn\R)?80-He+USZaE5?/4s>Z[\P>=9MK/Ec,jjK6JT*SRn6)MP0P`<?+jUmm6A=s^:pG5X4s\uS(E.f?g-&t2OBFlN__#1ROm]_bUJr*1Yf^uX$TjtUqM\b[\brXBLhWeegaa-+3;Q-=Q*i]%BY)TeR."?'+_B_)GQRgm-$qp58j2K`2"J7U%r.=/JcM5U50a97OBtRa`5Imk?oi$(mFHt><4Ek]n>XN,/9?&_Nr9cX`@`OJp0;(q44HtgOrj%o\\Rr1g))<Q6M36%P^CT3`!%4(qn22ON1?RkjrlX"6M->b_adLPENnH8Pe1>ha[qHoE_eP,<S`t5A*!*Rt)H/+U^Kao/HcZIkZ#?KiS+;U+.Q-%H)tjcRh.]IMt*.Z`s8.EaEER\S3P^_MYj2WDKbKio'$,>"N>nUts5RJh#f3YsR"S*u0E81kc#'?NFuNA.mgLYj!d=DUquO7c(_U$E^>q"hEF<o!k+Z6>\V_!VF6J"/*Ml!op3n0TCFiLMnL6V4=MM^_P3J+%3UIQ[,NnV80:IFhap*:Q6>ONq%!L;`3om4l8o52@A)$Y!8B5i7!qNIo#7rV$]&aU:OjP+T!4k!7lB-jR*]`V983UH_mQ?VIF^?G.s%]9UK6-k9G:kW%dt22PTE*E6[*^jVn]Y"uD]?m"NksXo"2RJh)m:j?6LtA@5E;46ZSqm?\2NeQE[E>I=rq]jYia!A3QmfXm,$pFg"Q&44@b+d7ZE8hu4k6e!NDIh1FLl!be2(s<l+QN3$N$?1(fA&'fd7;@>pf78$6R\Pj"-(3!^=\%]G:2P2";4'C00K5GUj/6Za.XJ>n>k=g6nT(Dt@0@&jjL%J@d1L+qdC9$7Jd,;.8MJkNm.c9S#:@$e&;q4k*h=:]>38pEVts91g>qkh"t-+(=Bh&K^gBCo=hgo$U6'P8KLLoIO!+eUIkLbHh$.MVmtB^!<r:Go#Cf@[['=(EigMF<9m,6=Rh1kN=-psD*d7F7825c26P<<[q*QqrSdf,pO?Fmc)>g."a]DE7+X'VcM<*-I5;-<+`UHbOUDo&[,PON[,_^geUgjUl<i,BT\WsL(r$g#e-dR\4XXQWGP@`#(G\OYLW'1bkbscR6'biI&l74KD%ma1V6`uo1P:p]#=3A2tFEods$Z`!^`+'klV,n2kR#L8+8j]A_,!XH?`]DEC-?".l,08l\Dm%cO``A8g&M&"&Mq4gW\@*8B]N@s^?`:=_<#2d^A^pm;fnRJ[(0`C-l6*J^g*te7neRJ>`CY&kJKi:HMi=<RhUo^_1?dHa:grB:a<emc6m-d4"r@.F>CuJrCS!ss(2!`q)9!8]0o(d4_U2Q0M@c#pNtA1Y.iloWW3t,uMkU[:>@[J"E,N3%!+KqG4;B)Z7Zsh,Hm]:if^cO=C1J.(B63i-9j!X#_WErViQ^,5DY[]3()D]af2bG\iV3hI=3-;\8b;/R4(_l2ecVT85c2tbLi0_="bpTB$8@eTRg[A_8f+7aiHcR[A%G1\7:5544d6"hA:E-1LhjO7HY"`JBqaE1`Bs!h2K`CRHha<[*[7J6P00Gf2l'OQNRU0#g?E);4(L)(2G%+U9I"l>F"Np+a/=`b!iP[YG&EaB#$-sI&pf)IMQkaBjE@O50GTT)@9r;e%Lrd+\nGRl95*mh&`;#loD$3^ge_C]/_inPLE\SI4<U1_&SLG\$qi:5F`sPu>2>BsYu\E:gga\-R\WP@=F!Z!3FEQ")CjHKQ+8[,`rrcLJrOtGKW0qqpLqNB(E0C#>[f3^=?5V/\Q@kgEU8Ck)gcO2[b)+<[D)A]QpPG_:0?eA.4[Nu@=;Yg*p\WVTJr5+R-1Dk+V:db`'lW-:K"E/%@Mq.lAh1_(pq&S+X`d,'^o=#g,m-u`'.M-Z<rTC6V=^o'`9c:FjJ3&qWXI3"c]7AN=2j(WWU:)R1"FLGW5^Ng-\B]9$5"JBn3\$OtcTO:nOU[`c5=CkaaGV!t&KS#Ltfm1\s.;kr9J?6G!h8h=P4;@)"JAG"8EAXU)Tah,WSY"kZk!efWRHME>^&>:SfnTDh*&4D<7/!E6%+]q\TNYtiGjDY<Wmi=AL8kIXF5D$04C6-0i]g.U13gs`0o\?U[eRn!!Z*[e]>.u/ZF/$e_)><2ue$W-22Cn\1B!B2*hJc~>endstream
+endobj
+xref
+0 553
+0000000000 65535 f 
+0000000073 00000 n 
+0000000138 00000 n 
+0000000245 00000 n 
+0000000357 00000 n 
+0000000543 00000 n 
+0000000754 00000 n 
+0000000940 00000 n 
+0000001156 00000 n 
+0000001340 00000 n 
+0000001567 00000 n 
+0000001798 00000 n 
+0000001986 00000 n 
+0000002218 00000 n 
+0000002449 00000 n 
+0000002686 00000 n 
+0000002873 00000 n 
+0000003106 00000 n 
+0000003321 00000 n 
+0000003571 00000 n 
+0000003804 00000 n 
+0000004031 00000 n 
+0000004282 00000 n 
+0000004536 00000 n 
+0000004751 00000 n 
+0000004982 00000 n 
+0000005219 00000 n 
+0000005449 00000 n 
+0000005655 00000 n 
+0000005841 00000 n 
+0000006027 00000 n 
+0000006277 00000 n 
+0000006686 00000 n 
+0000006871 00000 n 
+0000007101 00000 n 
+0000007288 00000 n 
+0000007525 00000 n 
+0000007765 00000 n 
+0000008004 00000 n 
+0000008245 00000 n 
+0000008483 00000 n 
+0000008724 00000 n 
+0000008951 00000 n 
+0000009181 00000 n 
+0000009417 00000 n 
+0000009633 00000 n 
+0000009801 00000 n 
+0000009987 00000 n 
+0000010237 00000 n 
+0000010449 00000 n 
+0000010655 00000 n 
+0000010888 00000 n 
+0000011115 00000 n 
+0000011369 00000 n 
+0000011584 00000 n 
+0000011776 00000 n 
+0000011990 00000 n 
+0000012181 00000 n 
+0000012374 00000 n 
+0000012552 00000 n 
+0000012758 00000 n 
+0000012960 00000 n 
+0000013128 00000 n 
+0000013315 00000 n 
+0000013495 00000 n 
+0000013761 00000 n 
+0000013978 00000 n 
+0000014164 00000 n 
+0000014332 00000 n 
+0000014517 00000 n 
+0000014709 00000 n 
+0000014888 00000 n 
+0000015076 00000 n 
+0000015313 00000 n 
+0000015563 00000 n 
+0000015790 00000 n 
+0000016044 00000 n 
+0000016259 00000 n 
+0000016456 00000 n 
+0000016651 00000 n 
+0000016819 00000 n 
+0000017037 00000 n 
+0000017205 00000 n 
+0000017787 00000 n 
+0000017972 00000 n 
+0000018158 00000 n 
+0000018350 00000 n 
+0000018530 00000 n 
+0000018718 00000 n 
+0000018906 00000 n 
+0000019111 00000 n 
+0000019300 00000 n 
+0000019532 00000 n 
+0000019726 00000 n 
+0000019916 00000 n 
+0000020148 00000 n 
+0000020375 00000 n 
+0000020628 00000 n 
+0000020843 00000 n 
+0000021034 00000 n 
+0000021231 00000 n 
+0000021426 00000 n 
+0000021607 00000 n 
+0000021787 00000 n 
+0000021974 00000 n 
+0000022205 00000 n 
+0000022392 00000 n 
+0000022629 00000 n 
+0000022869 00000 n 
+0000023279 00000 n 
+0000023518 00000 n 
+0000023760 00000 n 
+0000023998 00000 n 
+0000024239 00000 n 
+0000024466 00000 n 
+0000024696 00000 n 
+0000024932 00000 n 
+0000025148 00000 n 
+0000025316 00000 n 
+0000025501 00000 n 
+0000025802 00000 n 
+0000026052 00000 n 
+0000026264 00000 n 
+0000026470 00000 n 
+0000026703 00000 n 
+0000026930 00000 n 
+0000027184 00000 n 
+0000027399 00000 n 
+0000027591 00000 n 
+0000027805 00000 n 
+0000028098 00000 n 
+0000028295 00000 n 
+0000028490 00000 n 
+0000028670 00000 n 
+0000028876 00000 n 
+0000029079 00000 n 
+0000029247 00000 n 
+0000029435 00000 n 
+0000029615 00000 n 
+0000029882 00000 n 
+0000030175 00000 n 
+0000030392 00000 n 
+0000030621 00000 n 
+0000030810 00000 n 
+0000031000 00000 n 
+0000031190 00000 n 
+0000031421 00000 n 
+0000031611 00000 n 
+0000031801 00000 n 
+0000031989 00000 n 
+0000032220 00000 n 
+0000032408 00000 n 
+0000032626 00000 n 
+0000032814 00000 n 
+0000033026 00000 n 
+0000033133 00000 n 
+0000033321 00000 n 
+0000033534 00000 n 
+0000033771 00000 n 
+0000033989 00000 n 
+0000034177 00000 n 
+0000034409 00000 n 
+0000034777 00000 n 
+0000035009 00000 n 
+0000035247 00000 n 
+0000035435 00000 n 
+0000035623 00000 n 
+0000035855 00000 n 
+0000036094 00000 n 
+0000036311 00000 n 
+0000036543 00000 n 
+0000036775 00000 n 
+0000036986 00000 n 
+0000037192 00000 n 
+0000037504 00000 n 
+0000037690 00000 n 
+0000037853 00000 n 
+0000038090 00000 n 
+0000038306 00000 n 
+0000038475 00000 n 
+0000038711 00000 n 
+0000038947 00000 n 
+0000039184 00000 n 
+0000039424 00000 n 
+0000039667 00000 n 
+0000039835 00000 n 
+0000040075 00000 n 
+0000040315 00000 n 
+0000040555 00000 n 
+0000040762 00000 n 
+0000040947 00000 n 
+0000041186 00000 n 
+0000041428 00000 n 
+0000041667 00000 n 
+0000041905 00000 n 
+0000041984 00000 n 
+0000042223 00000 n 
+0000042461 00000 n 
+0000042702 00000 n 
+0000042871 00000 n 
+0000043109 00000 n 
+0000043347 00000 n 
+0000043584 00000 n 
+0000044027 00000 n 
+0000044214 00000 n 
+0000044442 00000 n 
+0000044673 00000 n 
+0000044901 00000 n 
+0000045129 00000 n 
+0000045367 00000 n 
+0000045607 00000 n 
+0000045845 00000 n 
+0000046073 00000 n 
+0000046308 00000 n 
+0000046477 00000 n 
+0000046789 00000 n 
+0000046976 00000 n 
+0000047227 00000 n 
+0000047478 00000 n 
+0000047728 00000 n 
+0000047978 00000 n 
+0000048166 00000 n 
+0000048416 00000 n 
+0000048654 00000 n 
+0000048895 00000 n 
+0000049133 00000 n 
+0000049371 00000 n 
+0000049609 00000 n 
+0000049837 00000 n 
+0000050064 00000 n 
+0000050298 00000 n 
+0000050642 00000 n 
+0000050896 00000 n 
+0000051151 00000 n 
+0000051367 00000 n 
+0000051560 00000 n 
+0000051776 00000 n 
+0000051992 00000 n 
+0000052208 00000 n 
+0000052423 00000 n 
+0000052621 00000 n 
+0000052817 00000 n 
+0000053015 00000 n 
+0000053211 00000 n 
+0000053390 00000 n 
+0000053596 00000 n 
+0000053800 00000 n 
+0000054053 00000 n 
+0000054293 00000 n 
+0000054529 00000 n 
+0000054759 00000 n 
+0000055016 00000 n 
+0000055234 00000 n 
+0000055450 00000 n 
+0000055650 00000 n 
+0000055847 00000 n 
+0000056266 00000 n 
+0000056454 00000 n 
+0000056687 00000 n 
+0000056903 00000 n 
+0000057098 00000 n 
+0000057351 00000 n 
+0000057539 00000 n 
+0000057773 00000 n 
+0000057989 00000 n 
+0000058240 00000 n 
+0000058474 00000 n 
+0000058702 00000 n 
+0000058918 00000 n 
+0000059106 00000 n 
+0000059356 00000 n 
+0000059565 00000 n 
+0000059866 00000 n 
+0000060117 00000 n 
+0000060345 00000 n 
+0000060561 00000 n 
+0000060776 00000 n 
+0000061010 00000 n 
+0000061238 00000 n 
+0000061454 00000 n 
+0000061704 00000 n 
+0000061938 00000 n 
+0000062153 00000 n 
+0000062387 00000 n 
+0000062597 00000 n 
+0000062835 00000 n 
+0000063085 00000 n 
+0000063335 00000 n 
+0000063550 00000 n 
+0000063738 00000 n 
+0000063993 00000 n 
+0000064207 00000 n 
+0000064458 00000 n 
+0000064673 00000 n 
+0000064871 00000 n 
+0000065274 00000 n 
+0000065506 00000 n 
+0000065744 00000 n 
+0000065995 00000 n 
+0000066229 00000 n 
+0000066417 00000 n 
+0000066668 00000 n 
+0000066900 00000 n 
+0000067116 00000 n 
+0000067330 00000 n 
+0000067623 00000 n 
+0000067859 00000 n 
+0000068072 00000 n 
+0000068304 00000 n 
+0000068543 00000 n 
+0000068751 00000 n 
+0000069002 00000 n 
+0000069230 00000 n 
+0000069483 00000 n 
+0000069696 00000 n 
+0000069934 00000 n 
+0000070147 00000 n 
+0000070379 00000 n 
+0000070618 00000 n 
+0000070832 00000 n 
+0000071033 00000 n 
+0000071271 00000 n 
+0000071522 00000 n 
+0000071756 00000 n 
+0000072011 00000 n 
+0000072226 00000 n 
+0000072424 00000 n 
+0000072819 00000 n 
+0000073008 00000 n 
+0000073223 00000 n 
+0000073457 00000 n 
+0000073697 00000 n 
+0000073887 00000 n 
+0000074121 00000 n 
+0000074355 00000 n 
+0000074589 00000 n 
+0000074828 00000 n 
+0000075037 00000 n 
+0000075278 00000 n 
+0000075518 00000 n 
+0000075758 00000 n 
+0000075947 00000 n 
+0000076180 00000 n 
+0000076413 00000 n 
+0000076647 00000 n 
+0000076877 00000 n 
+0000077067 00000 n 
+0000077285 00000 n 
+0000077538 00000 n 
+0000077791 00000 n 
+0000078031 00000 n 
+0000078249 00000 n 
+0000078502 00000 n 
+0000078755 00000 n 
+0000078972 00000 n 
+0000079225 00000 n 
+0000079441 00000 n 
+0000079698 00000 n 
+0000079888 00000 n 
+0000080143 00000 n 
+0000080629 00000 n 
+0000080819 00000 n 
+0000081038 00000 n 
+0000081228 00000 n 
+0000081418 00000 n 
+0000081608 00000 n 
+0000081798 00000 n 
+0000081986 00000 n 
+0000082220 00000 n 
+0000082410 00000 n 
+0000082644 00000 n 
+0000082864 00000 n 
+0000083054 00000 n 
+0000083288 00000 n 
+0000083478 00000 n 
+0000083711 00000 n 
+0000083952 00000 n 
+0000084186 00000 n 
+0000084426 00000 n 
+0000084614 00000 n 
+0000084850 00000 n 
+0000085103 00000 n 
+0000085339 00000 n 
+0000085557 00000 n 
+0000085792 00000 n 
+0000086022 00000 n 
+0000086252 00000 n 
+0000086470 00000 n 
+0000086700 00000 n 
+0000086918 00000 n 
+0000087147 00000 n 
+0000087365 00000 n 
+0000087601 00000 n 
+0000087819 00000 n 
+0000088036 00000 n 
+0000088293 00000 n 
+0000088510 00000 n 
+0000088761 00000 n 
+0000088979 00000 n 
+0000089209 00000 n 
+0000089426 00000 n 
+0000089626 00000 n 
+0000089879 00000 n 
+0000090109 00000 n 
+0000090686 00000 n 
+0000090917 00000 n 
+0000091130 00000 n 
+0000091337 00000 n 
+0000091592 00000 n 
+0000091808 00000 n 
+0000091995 00000 n 
+0000092227 00000 n 
+0000092465 00000 n 
+0000092699 00000 n 
+0000092915 00000 n 
+0000093216 00000 n 
+0000093404 00000 n 
+0000093636 00000 n 
+0000093887 00000 n 
+0000094121 00000 n 
+0000094337 00000 n 
+0000094598 00000 n 
+0000094807 00000 n 
+0000095038 00000 n 
+0000095289 00000 n 
+0000095517 00000 n 
+0000095733 00000 n 
+0000095986 00000 n 
+0000096237 00000 n 
+0000096470 00000 n 
+0000096725 00000 n 
+0000096938 00000 n 
+0000097191 00000 n 
+0000097429 00000 n 
+0000097661 00000 n 
+0000097899 00000 n 
+0000098087 00000 n 
+0000098325 00000 n 
+0000098537 00000 n 
+0000098725 00000 n 
+0000098956 00000 n 
+0000099194 00000 n 
+0000099444 00000 n 
+0000099678 00000 n 
+0000099905 00000 n 
+0000100160 00000 n 
+0000100375 00000 n 
+0000100590 00000 n 
+0000100822 00000 n 
+0000101060 00000 n 
+0000101291 00000 n 
+0000101498 00000 n 
+0000101753 00000 n 
+0000101941 00000 n 
+0000102172 00000 n 
+0000102410 00000 n 
+0000102661 00000 n 
+0000102849 00000 n 
+0000103081 00000 n 
+0000103261 00000 n 
+0000103430 00000 n 
+0000103618 00000 n 
+0000103849 00000 n 
+0000104087 00000 n 
+0000104300 00000 n 
+0000104488 00000 n 
+0000104720 00000 n 
+0000104957 00000 n 
+0000105225 00000 n 
+0000105413 00000 n 
+0000105653 00000 n 
+0000105896 00000 n 
+0000106138 00000 n 
+0000106369 00000 n 
+0000106930 00000 n 
+0000107171 00000 n 
+0000107414 00000 n 
+0000107656 00000 n 
+0000107873 00000 n 
+0000108080 00000 n 
+0000108284 00000 n 
+0000108472 00000 n 
+0000108641 00000 n 
+0000108828 00000 n 
+0000109021 00000 n 
+0000109202 00000 n 
+0000109391 00000 n 
+0000109579 00000 n 
+0000109816 00000 n 
+0000110055 00000 n 
+0000110283 00000 n 
+0000110451 00000 n 
+0000110638 00000 n 
+0000110888 00000 n 
+0000111116 00000 n 
+0000111370 00000 n 
+0000111586 00000 n 
+0000111778 00000 n 
+0000111993 00000 n 
+0000112189 00000 n 
+0000112385 00000 n 
+0000112565 00000 n 
+0000112753 00000 n 
+0000112991 00000 n 
+0000113197 00000 n 
+0000113431 00000 n 
+0000113645 00000 n 
+0000113832 00000 n 
+0000114069 00000 n 
+0000114320 00000 n 
+0000114554 00000 n 
+0000114782 00000 n 
+0000115037 00000 n 
+0000115253 00000 n 
+0000115446 00000 n 
+0000115661 00000 n 
+0000115849 00000 n 
+0000116081 00000 n 
+0000116332 00000 n 
+0000116566 00000 n 
+0000116821 00000 n 
+0000117031 00000 n 
+0000117244 00000 n 
+0000117861 00000 n 
+0000117933 00000 n 
+0000118255 00000 n 
+0000118531 00000 n 
+0000120818 00000 n 
+0000124227 00000 n 
+0000126834 00000 n 
+0000128301 00000 n 
+0000129924 00000 n 
+0000131509 00000 n 
+0000132190 00000 n 
+0000135614 00000 n 
+0000138226 00000 n 
+0000141459 00000 n 
+0000143027 00000 n 
+0000146285 00000 n 
+0000149727 00000 n 
+0000150473 00000 n 
+0000153642 00000 n 
+0000157277 00000 n 
+0000158281 00000 n 
+0000161223 00000 n 
+0000163112 00000 n 
+0000166729 00000 n 
+0000167892 00000 n 
+0000170554 00000 n 
+0000171876 00000 n 
+0000173951 00000 n 
+0000175124 00000 n 
+0000178761 00000 n 
+trailer
+<<
+/ID 
+[<a87eaad4b85eb39fa14e11219e7e5a80><a87eaad4b85eb39fa14e11219e7e5a80>]
+% ReportLab generated PDF document -- digest (http://www.reportlab.com)
+
+/Info 524 0 R
+/Root 523 0 R
+/Size 553
+>>
+startxref
+181163
+%%EOF

@@ -1,0 +1,35 @@
+ID,Name,URL,Type,Popularity metric/value,Access date,License
+S1,Agent Skills specification,https://agentskills.io/specification,Official standard,N/A,2026-12-09,Documentation license unverified
+S2,Anthropic authoring best practices,https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices,Vendor guide,N/A,2026-12-09,Page reuse license unverified
+S3,Anthropic skills repository,https://github.com/anthropics/skills,Vendor collection,205.7k stars; 24.1k forks (rounded),2026-12-09,Mixed; inspect each skill
+S4,skill-creator SKILL.md,https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md,Vendor skill / prose workflow,455.0K installs on skills.sh,2026-12-09,Apache-2.0; S5
+S5,skill-creator license,https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/LICENSE.txt,Local license,N/A,2026-12-09,Apache-2.0
+S6,frontend-design SKILL.md,https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md,Vendor skill,1.2M installs on skills.sh,2026-12-09,Apache-2.0; S7
+S7,frontend-design license,https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/LICENSE.txt,Local license,N/A,2026-12-09,Apache-2.0
+S8,webapp-testing SKILL.md,https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md,Vendor skill,Individual installs unavailable in retrieved listing,2026-12-09,Apache-2.0; S9
+S9,webapp-testing license,https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/LICENSE.txt,Local license,N/A,2026-12-09,Apache-2.0
+S10,pdf SKILL.md,https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md,Vendor skill,Individual installs unavailable in retrieved listing,2026-12-09,Conflicting; restrictive local terms S11
+S11,pdf local license,https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/LICENSE.txt,Local license,N/A,2026-12-09,All rights reserved; copying/derivatives restricted
+S12,find-skills SKILL.md,https://raw.githubusercontent.com/vercel-labs/skills/main/skills/find-skills/SKILL.md,Vendor discovery skill,4.7M installs on skills.sh,2026-12-09,MIT; S13
+S13,Vercel skills license,https://raw.githubusercontent.com/vercel-labs/skills/main/LICENSE,Repository license,N/A,2026-12-09,MIT
+S14,skills.sh leaderboard,https://skills.sh,Marketplace / installation ranking,Displayed all-time installs; rounded,2026-12-09,Listing/content reuse license unverified
+S15,Superpowers repository,https://github.com/obra/superpowers,Community skill collection / workflow,335.2k stars; 29.9k forks (rounded),2026-12-09,"MIT, repository declaration"
+S16,subagent-driven-development,https://raw.githubusercontent.com/obra/superpowers/main/skills/subagent-driven-development/SKILL.md,Community coordinator skill,Individual installs unavailable in retrieved listing,2026-12-09,MIT via S15
+S17,Optimizing descriptions,https://agentskills.io/skill-creation/optimizing-descriptions,Official guide,N/A,2026-12-09,Documentation license unverified
+S18,Evaluating skill output quality,https://agentskills.io/skill-creation/evaluating-skills,Official guide,N/A,2026-12-09,Documentation license unverified
+S19,GitHub Actions workflow syntax,https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax,Vendor YAML reference,No global installs/stars for this format,2026-12-09,Example/page reuse license unverified
+S20,GitHub reusable workflow examples,https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows,Vendor published YAML examples,Example-specific popularity unavailable,2026-12-09,Example/page reuse license unverified
+S21,GitHub environment approval example,https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow,Vendor published YAML example,Example-specific popularity unavailable,2026-12-09,Example/page reuse license unverified
+S22,LangGraph workflows and agents,https://docs.langchain.com/oss/python/langgraph/workflows-agents,Vendor Python graph examples,Example-specific popularity unavailable,2026-12-09,Documentation snippets license unverified; engine MIT S23
+S23,LangGraph repository,https://github.com/langchain-ai/langgraph,Comparable orchestration engine,46.0k stars (rounded),2026-12-09,"MIT, repository declaration"
+S24,LangGraph fault tolerance,https://docs.langchain.com/oss/python/langgraph/fault-tolerance,Vendor runtime reference,N/A,2026-12-09,Documentation reuse license unverified
+S25,n8n error handling,https://docs.n8n.io/flow-logic/error-handling/,Vendor error-workflow example,Example-specific popularity unavailable,2026-12-09,Docs Apache-2.0 per S28; engine different
+S26,n8n export/import,https://docs.n8n.io/workflows/export-import/,Vendor format reference,N/A,2026-12-09,Docs Apache-2.0 per S28
+S27,n8n repository,https://github.com/n8n-io/n8n,Comparable workflow engine,213.5k stars (rounded),2026-12-09,Sustainable Use / Enterprise; S29
+S28,n8n docs license,https://github.com/n8n-io/n8n-docs/blob/main/LICENSE.md,Documentation license,N/A,2026-12-09,Apache-2.0
+S29,n8n engine license,https://github.com/n8n-io/n8n/blob/master/LICENSE.md,Software license,N/A,2026-12-09,Sustainable Use; exclusions and enterprise terms
+S30,AGENTS.md official site,https://agents.md,Comparable instruction format,Site claims 60k+ projects; not independently counted,2026-12-09,MIT repository S31; site terms separate
+S31,AGENTS.md repository,https://github.com/agentsmd/agents.md,Comparable format repository,25.9k stars (rounded),2026-12-09,MIT; license also verified at /blob/main/LICENSE
+S32,Cursor Rules,https://cursor.com/docs/rules,Vendor scoped instruction format,Comparable per-rule installs unavailable,2026-12-09,Page/example reuse license unverified
+S33,Anthropic plugin skill-development guide,https://github.com/anthropics/claude-plugins-official/blob/main/plugins/plugin-dev/skills/skill-development/SKILL.md,Vendor skill-authoring guide,Individual popularity unavailable,2026-12-09,File-specific license unverified
+S34,Adding skills support,https://agentskills.io/client-implementation/adding-skills-support,Official client implementation guide,N/A,2026-12-09,Documentation reuse license unverified

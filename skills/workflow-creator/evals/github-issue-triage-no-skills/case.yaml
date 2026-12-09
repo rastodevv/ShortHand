@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: github-issue-triage-no-skills
+expected_outcome: |
+  A workflow skill plus the missing sub-skills it needs (created or stubbed), with labelling and commenting treated as external effects requiring approval and never auto-retried.

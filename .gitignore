@@ -5,3 +5,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 db.sqlite3
+
+# Private notes, kept local only
+LINKEDIN_NOTES.md
+
+# Full transcript of a third-party YouTube video: copyrighted, not ours to publish
+docs/reference/design-method/video-transcript.md
