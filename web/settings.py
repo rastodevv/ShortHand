@@ -1,0 +1,23 @@
+"""Django settings for Shorthand's pages. Values come from environment variables."""
+
+import os
+from pathlib import Path
+
+# -------- Core: paths, secrets and debug mode --------
+BASE_DIR = Path(__file__).resolve().parent.parent
+DEBUG = os.environ.get("DEBUG", "true").lower() == "true"
+SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-insecure-key" if DEBUG else "")
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY must be set when DEBUG is false")
+
+ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(",")
+
+# -------- Pages: routes and templates --------
+ROOT_URLCONF = "web.urls"
+INSTALLED_APPS = []
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [BASE_DIR / "web" / "templates"],
+    }
+]
