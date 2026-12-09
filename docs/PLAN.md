@@ -22,7 +22,9 @@ _Done 2026-12-09: project in this repo (https://github.com/rastodevv/ShortHand);
 - `run.bat`: start the local server on a free port and print the address.
 - **Done when:** double-clicking `run.bat` shows a "hello" page, and `pytest` and `ruff` pass.
 
-## Phase 1: Validator and packaging (no AI yet) ☐
+## Phase 1: Validator and packaging (no AI yet) ☑
+
+_Done 2026-12-09: `api/validate/` (header rules SK01–SK11, plan rules WF1–WF7, field contracts WF8, rerun safety WF9, expectations EX1–EX3) and `api/package.py`. 87 tests, including adversarial ones (alias bombs, code tags, oversized files, path tricks, injected instructions) and real round-2 packages. It also caught a real generator mistake: a comma inside a `{...}` input split a description into a bogus key._
 **Goal:** the rules that judge every skill, as plain Python.
 - `api/validate/`:
   - header rules;

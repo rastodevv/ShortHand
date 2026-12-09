@@ -19,7 +19,7 @@ the server on a free port and prints the address.
 
 | Folder | What it holds |
 |---|---|
-| `api/` | FastAPI app (`main.py`) and, in later phases, the main packages |
+| `api/` | FastAPI app (`main.py`), `validate/` (all skill and workflow rules, plain Python) and `package.py` (`.md` / `.zip` delivery) |
 | `web/` | Django settings, page routes and templates |
 | `tests/` | pytest tests |
 | `skills/workflow-creator/` | Our workflow-writing skill: the agent's instructions for workflows, with its YAML spec and test cases |
