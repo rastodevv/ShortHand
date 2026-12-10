@@ -35,3 +35,18 @@ def test_unsafe_sub_skill_names_are_refused(bad):
 def test_unsafe_workflow_name_is_refused():
     with pytest.raises(ValueError):
         package_single(skill(name="../../etc"))
+
+
+# -------- Phase 7: only .md and .zip are ever stored --------
+@pytest.mark.parametrize("name", ["x.exe", "x.md.exe", "x", "x.html"])
+def test_storage_refuses_other_file_types(name):
+    from api.storage import content_type
+
+    with pytest.raises(ValueError):
+        content_type(name)
+
+
+def test_storage_types_for_our_files():
+    from api.storage import content_type
+
+    assert content_type("a.md") == "text/markdown" and content_type("a.zip") == "application/zip"

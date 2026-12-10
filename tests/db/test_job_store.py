@@ -84,3 +84,23 @@ def test_finish_and_flag_log(store):
         "select count(*) as n from public.flagged_requests where user_id = %s", (USER,)
     ).fetchone()["n"]
     assert count == 1
+
+
+# -------- Phase 7: roles, quota usage and saved work --------
+def test_roles_usage_and_generations(store):
+    assert store.is_admin(USER) is False
+    store.conn.execute("update public.profiles set role = 'admin' where id = %s", (USER,))
+    assert store.is_admin(USER) is True
+
+    store.record_usage(USER, "single", "delivered")
+    from datetime import UTC, datetime, timedelta
+
+    assert len(store.usage_since(USER, "single", datetime.now(UTC) - timedelta(days=1))) == 1
+    assert store.usage_since(USER, "workflow", datetime.now(UTC) - timedelta(days=3)) == []
+
+    job = new(store)
+    row = store.save_generation(USER, job["id"], "single", "weekly-report", f"{USER}/g/x.md")
+    assert store.get_generation(row["id"])["name"] == "weekly-report"
+    assert [g["id"] for g in store.list_generations(USER)] == [row["id"]]
+    assert row["id"] in [g["id"] for g in store.list_generations(None)]  # admin view
+    assert store.list_generations(str(uuid.uuid4())) == []

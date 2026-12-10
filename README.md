@@ -45,6 +45,11 @@ All endpoints need a Supabase login token (`Authorization: Bearer <token>`). Lon
 | `POST /api/jobs/{id}/resume` | Continue an interrupted job (max 3 attempts, expires after 15 min) |
 | `GET /api/jobs/{id}` | Status |
 | `GET /api/jobs/{id}/download` | The `.md` or `.zip` |
+| `GET /api/me` | Your role and what's left of your quota |
+| `GET /api/generations` | Your saved skills and workflows (`/{id}/download` for each) |
+| `GET /api/admin/generations`, `GET /api/admin/flagged` | Admins only: everyone's work and the blocked requests |
+
+Quotas: 1 skill a day and 1 workflow every 3 days. A 429 response says when the next one frees up. Sign-up settings and making yourself an admin: [`docs/AUTH_SETUP.md`](docs/AUTH_SETUP.md).
 
 ## RAG and evaluation
 

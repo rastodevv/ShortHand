@@ -60,6 +60,59 @@ class JobStore:
             (user_id, layer, reasons, flags, request[:300], documents),
         )
 
+    def list_flagged(self, limit: int = 100) -> list[dict]:
+        """For the admin review page: newest first."""
+        return self.conn.execute(
+            "select id, user_id, layer, reasons, hints, request_start, documents, created_at"
+            " from public.flagged_requests order by created_at desc limit %s",
+            (limit,),
+        ).fetchall()
+
+    # -------- Accounts: role and quota usage --------
+    def is_admin(self, user_id: str) -> bool:
+        row = self.conn.execute(
+            "select role from public.profiles where id = %s", (user_id,)
+        ).fetchone()
+        return bool(row) and row["role"] == "admin"
+
+    def usage_since(self, user_id: str, kind: str, since) -> list:
+        """Times of counted requests (delivered or blocked) of this kind since `since`."""
+        rows = self.conn.execute(
+            "select created_at from public.quota_usage"
+            " where user_id = %s and kind = %s and created_at > %s order by created_at",
+            (user_id, kind, since),
+        ).fetchall()
+        return [row["created_at"] for row in rows]
+
+    def record_usage(self, user_id: str, kind: str, outcome: str) -> None:
+        self.conn.execute(
+            "insert into public.quota_usage (user_id, kind, outcome) values (%s, %s, %s)",
+            (user_id, kind, outcome),
+        )
+
+    # -------- Saved work: one row per delivered skill or workflow --------
+    def save_generation(self, user_id, job_id, kind, name, storage_path) -> dict:
+        return self.conn.execute(
+            "insert into public.generations (user_id, job_id, kind, name, storage_path)"
+            " values (%s, %s, %s, %s, %s) returning id, kind, name, storage_path, created_at",
+            (user_id, job_id, kind, name, storage_path),
+        ).fetchone()
+
+    def list_generations(self, user_id: str | None) -> list[dict]:
+        """A user's own work, newest first; None lists everyone's (admin review)."""
+        return self.conn.execute(
+            "select id, user_id, kind, name, storage_path, created_at from public.generations"
+            " where %s::uuid is null or user_id = %s::uuid order by created_at desc limit 200",
+            (user_id, user_id),
+        ).fetchall()
+
+    def get_generation(self, generation_id: str) -> dict | None:
+        return self.conn.execute(
+            "select id, user_id, kind, name, storage_path, created_at from public.generations"
+            " where id = %s",
+            (generation_id,),
+        ).fetchone()
+
     # -------- TTL and crash recovery --------
     def expire_old(self) -> int:
         """Unfinished jobs past their TTL become 'expired' and are never retried."""

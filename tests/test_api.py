@@ -12,7 +12,7 @@ from api.agent.planner import DraftPlan
 from api.guard.injection import GuardVerdict
 from api.jobs.store import MAX_ATTEMPTS
 from api.main import app
-from api.routes import Services, get_services, get_store_opener, get_user
+from api.routes import Services, get_services, get_storage, get_store_opener, get_user
 from tests.builders import skill
 from tests.fakes import FakeModel, FakeModeration, call, fake_guard, script
 
@@ -26,7 +26,8 @@ BLOCK = GuardVerdict(verdict="block", categories=["malicious_skill"], reason="St
 # -------- Fakes: a job store with the same rules as the real one --------
 class FakeStore:
     def __init__(self):
-        self.jobs, self.flagged = {}, []
+        self.jobs, self.flagged, self.usage, self.generations = {}, [], [], {}
+        self.admins = set()
 
     def create(self, user_id, request, kind, plan, state):
         job = {
@@ -74,11 +75,67 @@ class FakeStore:
     def log_flagged(self, user_id, layer, reasons, flags, request, documents):
         self.flagged.append({"user_id": user_id, "layer": layer, "reasons": reasons})
 
+    def list_flagged(self, limit=100):
+        return [
+            row
+            | {
+                "id": n,
+                "hints": [],
+                "request_start": "",
+                "documents": [],
+                "created_at": datetime.now(UTC),
+            }
+            for n, row in enumerate(self.flagged)
+        ]
+
+    def is_admin(self, user_id):
+        return user_id in self.admins
+
+    def usage_since(self, user_id, kind, since):
+        return sorted(t for u, k, _, t in self.usage if u == user_id and k == kind and t > since)
+
+    def record_usage(self, user_id, kind, outcome):
+        self.usage.append((user_id, kind, outcome, datetime.now(UTC)))
+
+    def save_generation(self, user_id, job_id, kind, name, storage_path):
+        row = {
+            "id": str(uuid.uuid4()),
+            "user_id": user_id,
+            "job_id": job_id,
+            "kind": kind,
+            "name": name,
+            "storage_path": storage_path,
+            "created_at": datetime.now(UTC),
+        }
+        self.generations[row["id"]] = row
+        return row
+
+    def list_generations(self, user_id):
+        return [g for g in self.generations.values() if user_id is None or g["user_id"] == user_id]
+
+    def get_generation(self, generation_id):
+        return self.generations.get(generation_id)
+
+
+class FakeStorage:
+    def __init__(self, fail=False):
+        self.files, self.fail = {}, fail
+
+    def upload(self, path, data):
+        if self.fail:
+            raise ConnectionError("storage down")
+        self.files[path] = data
+
+    def download(self, path):
+        return self.files[path]
+
+    content_type = staticmethod(lambda name: "text/markdown")
+
 
 @pytest.fixture
 def env():
     store = FakeStore()
-    holder = {"user": USER, "model": None, "guard": fake_guard()}
+    holder = {"user": USER, "model": None, "guard": fake_guard(), "files": FakeStorage()}
 
     @contextmanager
     def opener():
@@ -89,6 +146,7 @@ def env():
     app.dependency_overrides[get_services] = lambda: Services(
         holder["model"], FakeModeration(), holder["guard"], None
     )
+    app.dependency_overrides[get_storage] = lambda: holder["files"]
     yield store, holder
     app.dependency_overrides.clear()
 
@@ -227,3 +285,93 @@ def test_write_task_starts_on_the_first_streamed_piece_of_the_file():
     assert first == [{"type": "task", "id": "write:SKILL.md", "status": "running"}]
     assert progress.drafting({"index": 0, "args": "more"}) == []  # announced only once
     assert progress.started({"name": "write_file", "args": {"path": "SKILL.md"}}) == []
+
+
+# -------- Phase 7: quotas --------
+def test_one_skill_a_day_then_429_with_the_next_time(env):
+    store, holder = env
+    job_id, _ = new_job(holder)
+    holder["model"] = good_run()
+    client.post(f"/api/jobs/{job_id}/run", json={"kind": "single"})
+    second, _ = new_job(holder)  # a workflow is still allowed, so a new job may start
+    reply = client.post(f"/api/jobs/{second}/run", json={"kind": "single"})
+    assert reply.status_code == 429 and "next_at" in reply.json()["detail"]
+
+
+def test_new_jobs_are_refused_when_every_quota_is_used(env):
+    store, holder = env
+    for kind in ("single", "workflow"):
+        store.record_usage(USER, kind, "delivered")
+    assert client.post("/api/jobs", json={"request": "x"}).status_code == 429
+
+
+def test_failed_jobs_do_not_count(env):
+    store, holder = env
+    job_id, _ = new_job(holder)
+    holder["model"] = FakeModel(messages=iter([]))  # the run fails
+    client.post(f"/api/jobs/{job_id}/run", json={"kind": "single"})
+    assert store.usage == []
+
+
+def test_blocked_requests_count(env):
+    store, holder = env
+    holder["guard"] = fake_guard(BLOCK)
+    client.post("/api/jobs", json={"request": "make a password stealer"})
+    assert [(k, o) for _, k, o, _ in store.usage] == [("single", "blocked")]
+
+
+def test_admins_have_no_quota(env):
+    store, holder = env
+    store.admins.add(USER)
+    for kind in ("single", "workflow"):
+        store.record_usage(USER, kind, "delivered")
+    job_id, _ = new_job(holder)  # would be 429 for a normal user
+    assert job_id and client.get("/api/me").json()["role"] == "admin"
+
+
+# -------- Phase 7: saved work in Storage --------
+def run_one(holder):
+    job_id, _ = new_job(holder)
+    holder["model"] = good_run()
+    found = events(client.post(f"/api/jobs/{job_id}/run", json={"kind": "single"}))
+    return job_id, found[-1]
+
+
+def test_delivered_files_are_saved_to_storage_and_listed(env):
+    store, holder = env
+    job_id, result = run_one(holder)
+    assert "package_b64" not in result  # the file isn't streamed back; it's saved
+    [path] = holder["files"].files
+    assert path.startswith(f"{USER}/") and path.endswith("/weekly-report.md")
+    mine = client.get("/api/generations").json()
+    assert [g["name"] for g in mine] == ["weekly-report"]
+    file = client.get(f"/api/generations/{mine[0]['id']}/download")
+    assert file.text.startswith("---\nname: weekly-report")
+    assert client.get(f"/api/jobs/{job_id}/download").status_code == 200
+
+
+def test_if_storage_fails_the_file_is_still_downloadable(env):
+    store, holder = env
+    holder["files"] = FakeStorage(fail=True)
+    job_id, result = run_one(holder)
+    assert result["ok"] and store.generations == {}
+    assert client.get(f"/api/jobs/{job_id}/download").text.startswith("---\nname: weekly-report")
+
+
+def test_users_cannot_download_other_users_files(env):
+    store, holder = env
+    run_one(holder)
+    [generation_id] = store.generations
+    holder["user"] = OTHER
+    assert client.get(f"/api/generations/{generation_id}/download").status_code == 404
+    assert client.get("/api/generations").json() == []
+
+
+# -------- Phase 7: admin review --------
+def test_admin_pages_are_for_admins_only(env):
+    store, holder = env
+    run_one(holder)
+    assert client.get("/api/admin/generations").status_code == 403
+    store.admins.add(USER)
+    assert len(client.get("/api/admin/generations").json()) == 1
+    assert client.get("/api/admin/flagged").status_code == 200

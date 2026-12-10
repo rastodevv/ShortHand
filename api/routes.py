@@ -7,6 +7,7 @@ Flow (SPEC.md): POST /api/jobs (safety + plan) -> POST /api/jobs/{id}/run (the u
 import asyncio
 import base64
 import json
+import uuid
 from contextlib import contextmanager
 from dataclasses import dataclass
 from functools import cache, partial
@@ -17,6 +18,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Response
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
+from api import storage
 from api.agent.planner import DraftPlan, draft_plan
 from api.agent.session import Session
 from api.auth import user_id_from_token
@@ -24,6 +26,7 @@ from api.config import supabase_db_url
 from api.flow.stream import stream_job
 from api.flow.tasks import before_plan, list_event, task_event
 from api.guard import check_input
+from api.jobs.quota import BLOCKED_KIND, quota, quotas
 from api.jobs.store import JobStore
 
 router = APIRouter(prefix="/api")
@@ -64,6 +67,24 @@ def get_store_opener():
     return open_store
 
 
+def get_storage():
+    return storage  # upload(path, data) and download(path): tests swap in a fake
+
+
+# -------- Quotas: checked before any model call, admins exempt --------
+def require_quota(store, user: str, kinds: list[str]) -> None:
+    """429 unless at least one of `kinds` has a request left."""
+    if store.is_admin(user):
+        return
+    limits = [quota(store, user, kind) for kind in kinds]
+    if all(q.left == 0 for q in limits):
+        next_at = min(q.next_at for q in limits)
+        raise HTTPException(
+            429,
+            {"message": "You've used your requests for now.", "next_at": next_at.isoformat()},
+        )
+
+
 @dataclass
 class Services:
     model: object  # main agent and planner (main key)
@@ -98,6 +119,9 @@ async def new_job(
     opener=Depends(get_store_opener),
     svc: Services = Depends(get_services),
 ):
+    with opener() as store:
+        require_quota(store, user, ["single", "workflow"])
+
     async def events():
         yield sse(list_event(before_plan()))
         yield sse(task_event("safety", "running"))
@@ -107,6 +131,8 @@ async def new_job(
                 check_input, body.request, body.pasted, svc.moderation, svc.guard_model, log
             )
         if not safety.allowed:
+            with opener() as store:  # blocked requests count, so the guard can't be probed free
+                store.record_usage(user, BLOCKED_KIND, "blocked")
             yield sse(task_event("safety", "failed"))
             yield sse({"type": "blocked", "layer": safety.layer, "reasons": safety.reasons})
             return
@@ -131,11 +157,28 @@ async def new_job(
 
 
 # -------- Step 2: the user's choice, then the agent (also used to resume) --------
-async def _run(job_id: str, user: str, kind: str, pasted: dict, opener, svc: Services):
+def _save(store, files, user: str, job_id: str, kind: str, result: dict) -> dict:
+    """Upload the delivered file to Storage, record it and count it. Returns the result to
+    keep on the job: without the file itself, unless the upload failed (then it's the backup)."""
+    store.record_usage(user, kind, "delivered")
+    generation_id = str(uuid.uuid4())
+    path = f"{user}/{generation_id}/{result['filename']}"
+    try:
+        files.upload(path, base64.b64decode(result["package_b64"]))
+    except Exception:  # keep the file on the job so the user can still download it
+        return result
+    store.save_generation(user, job_id, kind, result["filename"].rsplit(".", 1)[0], path)
+    return {k: v for k, v in result.items() if k != "package_b64"} | {"storage_path": path}
+
+
+async def _run(job_id: str, user: str, kind: str, pasted: dict, opener, svc: Services, files):
     with opener() as store:
         job = store.get(job_id, user)
         if job is None:
             raise HTTPException(404, "Job not found.")
+        if job["status"] not in ("planned", "failed"):  # before the quota: say why it can't run
+            raise HTTPException(409, f"This job is {job['status']} and can't run again.")
+        require_quota(store, user, [kind])
         known = job["state"].get("pasted", {})
         new = {name: text for name, text in pasted.items() if known.get(name) != text}
         if new:  # skills pasted after the plan haven't been safety-checked yet
@@ -166,6 +209,12 @@ async def _run(job_id: str, user: str, kind: str, pasted: dict, opener, svc: Ser
             async for event in stream_job(session, svc.model, svc.search):
                 if event["type"] == "result":
                     result = event
+                    if event["ok"]:
+                        with opener() as store:
+                            result = await asyncio.to_thread(
+                                _save, store, files, user, job_id, kind, event
+                            )
+                    event = {k: v for k, v in result.items() if k != "package_b64"}
                 yield sse(event)
         except ValueError as exc:  # a pasted skill must be fixed first (our own message)
             yield sse({"type": "error", "message": str(exc)})
@@ -174,8 +223,6 @@ async def _run(job_id: str, user: str, kind: str, pasted: dict, opener, svc: Ser
                 {"type": "error", "message": f"The job stopped ({type(exc).__name__}). Resume it."}
             )
         finally:
-            # shortcut: the package is kept in jobs.state (base64, a few KB); Phase 7 moves
-            # delivered files to Supabase Storage with a generations row.
             with opener() as store:
                 store.finish(job_id, result["ok"], result)
 
@@ -189,8 +236,9 @@ async def run_job(
     user: str = Depends(get_user),
     opener=Depends(get_store_opener),
     svc: Services = Depends(get_services),
+    files=Depends(get_storage),
 ):
-    return await _run(job_id, user, body.kind, body.pasted, opener, svc)
+    return await _run(job_id, user, body.kind, body.pasted, opener, svc, files)
 
 
 @router.post("/jobs/{job_id}/resume")
@@ -199,12 +247,13 @@ async def resume_job(
     user: str = Depends(get_user),
     opener=Depends(get_store_opener),
     svc: Services = Depends(get_services),
+    files=Depends(get_storage),
 ):
     with opener() as store:
         job = store.get(job_id, user)
     if job is None or "kind" not in job["state"]:
         raise HTTPException(404, "No run to resume for this job.")
-    return await _run(job_id, user, job["state"]["kind"], {}, opener, svc)
+    return await _run(job_id, user, job["state"]["kind"], {}, opener, svc, files)
 
 
 # -------- Status and download --------
@@ -227,16 +276,108 @@ def job_status(job_id: str, user: str = Depends(get_user), opener=Depends(get_st
     }
 
 
+def _file_response(filename: str, data: bytes) -> Response:
+    return Response(
+        data,
+        media_type=storage.content_type(filename),
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
 @router.get("/jobs/{job_id}/download")
-def download(job_id: str, user: str = Depends(get_user), opener=Depends(get_store_opener)):
+def download(
+    job_id: str,
+    user: str = Depends(get_user),
+    opener=Depends(get_store_opener),
+    files=Depends(get_storage),
+):
     with opener() as store:
         job = store.get(job_id, user)
     result = (job or {}).get("state", {}).get("result", {})
     if not result.get("ok"):
         raise HTTPException(404, "Nothing to download for this job.")
-    kind = "application/zip" if result["filename"].endswith(".zip") else "text/markdown"
-    return Response(
-        base64.b64decode(result["package_b64"]),
-        media_type=kind,
-        headers={"Content-Disposition": f'attachment; filename="{result["filename"]}"'},
-    )
+    if "storage_path" in result:
+        return _file_response(result["filename"], files.download(result["storage_path"]))
+    return _file_response(result["filename"], base64.b64decode(result["package_b64"]))
+
+
+# -------- Accounts: who am I, and what have I made? --------
+@router.get("/me")
+def me(user: str = Depends(get_user), opener=Depends(get_store_opener)):
+    with opener() as store:
+        admin = store.is_admin(user)
+        limits = quotas(store, user)
+    return {
+        "user_id": user,
+        "role": "admin" if admin else "user",
+        "quota": {
+            kind: {
+                "used": q.used,
+                "limit": q.limit,
+                "left": None if admin else q.left,
+                "next_at": q.next_at.isoformat() if q.next_at and not admin else None,
+            }
+            for kind, q in limits.items()
+        },
+    }
+
+
+def _generation_json(row: dict) -> dict:
+    return {
+        "id": str(row["id"]),
+        "kind": row["kind"],
+        "name": row["name"],
+        "created_at": row["created_at"].isoformat(),
+        "user_id": str(row["user_id"]),
+    }
+
+
+@router.get("/generations")
+def my_generations(user: str = Depends(get_user), opener=Depends(get_store_opener)):
+    with opener() as store:
+        return [_generation_json(row) for row in store.list_generations(user)]
+
+
+@router.get("/generations/{generation_id}/download")
+def download_generation(
+    generation_id: str,
+    user: str = Depends(get_user),
+    opener=Depends(get_store_opener),
+    files=Depends(get_storage),
+):
+    with opener() as store:
+        row = store.get_generation(generation_id)
+        allowed = row is not None and (str(row["user_id"]) == user or store.is_admin(user))
+    if not allowed:
+        raise HTTPException(404, "File not found.")
+    filename = row["storage_path"].rsplit("/", 1)[-1]
+    return _file_response(filename, files.download(row["storage_path"]))
+
+
+# -------- Admin review: everyone's saved work and the blocked requests --------
+def require_admin(store, user: str) -> None:
+    if not store.is_admin(user):
+        raise HTTPException(403, "Admins only.")
+
+
+@router.get("/admin/generations")
+def all_generations(user: str = Depends(get_user), opener=Depends(get_store_opener)):
+    with opener() as store:
+        require_admin(store, user)
+        return [_generation_json(row) for row in store.list_generations(None)]
+
+
+@router.get("/admin/flagged")
+def flagged_requests(user: str = Depends(get_user), opener=Depends(get_store_opener)):
+    with opener() as store:
+        require_admin(store, user)
+        rows = store.list_flagged()
+    return [
+        row
+        | {
+            "id": row["id"],
+            "user_id": str(row["user_id"]) if row["user_id"] else None,
+            "created_at": row["created_at"].isoformat(),
+        }
+        for row in rows
+    ]

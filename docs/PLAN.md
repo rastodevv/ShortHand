@@ -145,7 +145,15 @@ _Done 2026-12-10:_
   - every faked failure resumes or ends cleanly;
   - I've had the walkthrough.
 
-## Phase 7: Accounts, quotas and saved work ☐
+## Phase 7: Accounts, quotas and saved work ☑
+
+_Done 2026-12-10:_
+- _Quotas (`api/jobs/quota.py`): 1 skill a day and 1 workflow every 3 days. Blocked requests count, failed ones don't, and admins have no limit. A 429 response says when the next request frees up._
+- _Delivered files go to the private Supabase Storage bucket, with a `generations` row (`api/storage.py`). If an upload fails, the file stays downloadable from the job._
+- _Endpoints: `/api/me`, `/api/generations` (+ download), and the admin-only `/api/admin/generations` and `/api/admin/flagged`._
+- _`api/admin_cli.py` makes or removes an admin; `docs/AUTH_SETUP.md` covers the Supabase Auth settings._
+- _Real Storage check: users can only download their own files, and only `.md`/`.zip` are stored._
+- _The page designs (My skills, admin review, sign-up forms) are Phase 8._
 **Goal:** real users, with limits and history.
 - Supabase Auth flows (sign-up, verification email, password reset), on the Phase 4 tables.
 - Quotas: 1 skill per day, 1 workflow every 3 days. Revisit with real cost numbers.

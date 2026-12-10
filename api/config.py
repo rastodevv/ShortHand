@@ -46,3 +46,8 @@ def supabase_url() -> str:
 def supabase_anon_key() -> str:
     """Public key: safe in the browser, RLS decides what it can read."""
     return _key("SUPABASE_ANON_KEY")
+
+
+def supabase_service_key() -> str:
+    """Server only: bypasses RLS. Never send it to a browser."""
+    return _key("SUPABASE_SERVICE_ROLE_KEY")

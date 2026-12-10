@@ -177,7 +177,7 @@ Flagged requests are logged for my review in the admin view.
 
   All writes go through the server. Files live in a private Storage bucket, with per-user folder policies.
 - **Quotas (starting point):** 1 single skill per day, 1 workflow every 3 days, per account. Revisit after measuring the real cost per request.
-- **Failed requests don't count** toward the quota.
+- **Failed requests don't count** toward the quota. **Blocked requests count against the daily skill quota** (they have no kind yet). Admins have no limit.
 - **Saved copies:** every generated skill and workflow is stored (Supabase Postgres for metadata and files in Supabase Storage):
   - the user sees them on **My skills / My workflows**, with re-download;
   - I see all of them in an **admin review** view, together with flagged requests.
