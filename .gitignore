@@ -14,3 +14,6 @@ docs/reference/design-method/video-transcript.md
 
 # Agent command-line results
 out/
+
+# Safety log (until Phase 4 moves it to the flagged_requests table)
+logs/

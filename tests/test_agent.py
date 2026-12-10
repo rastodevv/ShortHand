@@ -118,7 +118,7 @@ def test_user_message_marks_data_and_lists_skills_to_create():
 # -------- Planner: one step means a single skill is recommended --------
 def test_planner_recommends_single_for_one_step():
     one = {"steps": [{"skill": "report"}], "final_output": "report", "summary": "Makes a report."}
-    model = FakeModel(messages=iter([]), plan=DraftPlan(**one))
+    model = FakeModel(messages=iter([]), structured=DraftPlan(**one))
     assert draft_plan(model, "make a report").recommended == "single"
 
 

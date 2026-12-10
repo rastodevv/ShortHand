@@ -14,7 +14,8 @@ from api.agent.tools import make_tools
 from api.package import package_single, package_workflow
 from api.validate import Issue, errors
 
-DATA_TAG_RE = re.compile(r"<(/?)(request|pasted_skill)", re.IGNORECASE)
+# Tags we wrap user text in, for the agent and the guard; user text may never contain them.
+DATA_TAG_RE = re.compile(r"<(/?)(request|pasted_skill|user_request|document)", re.IGNORECASE)
 STEP_LIMIT = 40  # graph steps per job: stops a looping model from burning the budget
 
 SYSTEM_PROMPT = """\

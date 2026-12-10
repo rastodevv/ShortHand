@@ -12,11 +12,22 @@ load_dotenv(BASE_DIR / ".env", override=True)
 
 # -------- Agent settings --------
 MODEL = os.environ.get("SHORTHAND_MODEL", "gpt-6-luna")
+MODERATION_MODEL = "omni-moderation-latest"
+
+
+def _key(name: str) -> str:
+    # strip(): a stray line break pasted with the key makes every request fail
+    key = os.environ.get(name, "").strip()
+    if not key:
+        raise RuntimeError(f"{name} is not set: copy .env.example to .env and add it")
+    return key
 
 
 def openai_api_key() -> str:
-    # strip(): a stray line break pasted with the key makes every request fail
-    key = os.environ.get("OPENAI_API_KEY", "").strip()
-    if not key:
-        raise RuntimeError("OPENAI_API_KEY is not set: copy .env.example to .env and add it")
-    return key
+    """Main agent key."""
+    return _key("OPENAI_API_KEY")
+
+
+def openai_guard_api_key() -> str:
+    """Safety key (moderation + guard agent), kept apart so its spending is tracked alone."""
+    return _key("OPENAI_GUARD_API_KEY")

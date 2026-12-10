@@ -9,13 +9,13 @@ from langchain_core.runnables import RunnableLambda
 
 # -------- Fake model: replays scripted replies, including tool calls --------
 class FakeModel(GenericFakeChatModel):
-    plan: object = None  # returned by with_structured_output (the planner)
+    structured: object = None  # returned by with_structured_output (planner, guard)
 
     def bind_tools(self, tools, **kwargs):
         return self
 
     def with_structured_output(self, schema, **kwargs):
-        return RunnableLambda(lambda _: self.plan)
+        return RunnableLambda(lambda _: self.structured)
 
 
 _ids = itertools.count()

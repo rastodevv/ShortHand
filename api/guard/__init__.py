@@ -1,0 +1,58 @@
+"""Safety check run on every request and upload, before the planner or agent see it.
+
+Order: rules (free) -> OpenAI moderation (free) -> guard agent (cheap). The first block wins.
+If a check can't run, the request is blocked: safety fails closed.
+"""
+
+from dataclasses import dataclass, field
+
+from langchain_core.callbacks import get_usage_metadata_callback
+
+from api.guard.injection import guard
+from api.guard.log import log_blocked
+from api.guard.moderation import ESCALATE, moderate
+from api.guard.precheck import precheck
+
+UNAVAILABLE = "the safety check is unavailable right now; please try again"
+
+
+# -------- Result: allowed or not, and which layer decided --------
+@dataclass
+class SafetyResult:
+    allowed: bool
+    layer: str = ""  # "precheck", "moderation" or "guard" when blocked
+    reasons: list[str] = field(default_factory=list)
+    flags: list[str] = field(default_factory=list)  # pre-check hints passed to the guard
+    usage: dict = field(default_factory=dict)  # guard tokens, for cost tracking
+
+
+# -------- Entry point --------
+def check_input(request: str, documents: dict[str, str], moderation_client, guard_model):
+    texts = [request, *documents.values()]
+
+    def blocked(layer: str, reasons: list[str], flags: list[str], usage=None) -> SafetyResult:
+        log_blocked(layer, reasons, flags, request, list(documents))
+        return SafetyResult(False, layer, reasons, flags, usage or {})
+
+    blocks, flags = precheck(texts)
+    if blocks:
+        return blocked("precheck", blocks, flags)
+
+    try:
+        categories = moderate(moderation_client, texts)
+    except Exception as exc:  # never print the error itself: it can include request headers
+        return blocked("moderation", [UNAVAILABLE, type(exc).__name__], flags)
+    hard = [c for c in categories if c.split("/")[0] not in ESCALATE]
+    if hard:
+        return blocked("moderation", [f"flagged as: {', '.join(hard)}"], flags)
+    flags += [f"moderation flagged as {c} (decide: defensive or harmful?)" for c in categories]
+
+    with get_usage_metadata_callback() as usage:
+        try:
+            verdict = guard(guard_model, request, documents, flags)
+        except Exception as exc:
+            return blocked("guard", [UNAVAILABLE, type(exc).__name__], flags)
+    tokens = dict(usage.usage_metadata)
+    if verdict.verdict == "block":
+        return blocked("guard", [verdict.reason, *verdict.categories], flags, tokens)
+    return SafetyResult(True, flags=flags, usage=tokens)

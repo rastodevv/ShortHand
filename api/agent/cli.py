@@ -12,12 +12,14 @@ from pathlib import Path
 
 from langchain_core.callbacks import get_usage_metadata_callback
 from langchain_openai import ChatOpenAI
+from openai import OpenAI
 
 from api.agent.cost import estimate_cost
 from api.agent.planner import draft_plan
 from api.agent.run import run_job
 from api.agent.session import Session, missing_pasted
-from api.config import BASE_DIR, MODEL, openai_api_key
+from api.config import BASE_DIR, MODEL, openai_api_key, openai_guard_api_key
+from api.guard import check_input
 
 CASES_DIR = BASE_DIR / "skills" / "workflow-creator" / "evals"
 
@@ -40,6 +42,13 @@ def build_model() -> ChatOpenAI:
     return ChatOpenAI(model=MODEL, api_key=openai_api_key(), max_retries=1, timeout=120)
 
 
+def build_guard() -> tuple[OpenAI, ChatOpenAI]:
+    """Moderation client and guard model, both on the separate safety key."""
+    key = openai_guard_api_key()
+    model = ChatOpenAI(model=MODEL, api_key=key, max_retries=1, timeout=60)
+    return OpenAI(api_key=key, max_retries=1, timeout=30), model
+
+
 # -------- Main: plan, approve, run, save --------
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run one Shorthand job (real model calls).")
@@ -59,6 +68,14 @@ def main() -> int:
     request = args.request or load_case(args.case)
     out = BASE_DIR / args.out
     out.mkdir(parents=True, exist_ok=True)  # before any paid call, so results are never lost
+    pasted = load_pasted(args.paste)
+
+    # Safety first: nothing reaches the planner or agent until it passes the checks.
+    safety = check_input(request, pasted, *build_guard())
+    if not safety.allowed:
+        print(f"\nBLOCKED by {safety.layer}: {'; '.join(safety.reasons)}")
+        return 4
+
     model = build_model()
     with get_usage_metadata_callback() as plan_usage:
         plan = draft_plan(model, request)
@@ -70,13 +87,12 @@ def main() -> int:
     if not args.yes and input("\nApprove and run? [y/N] ").strip().lower() != "y":
         return 1
 
-    session = Session(request, kind, plan=plan)
-    session.pasted = load_pasted(args.paste)
+    session = Session(request, kind, plan=plan, pasted=pasted)
     if missing := missing_pasted(session.plan, session.pasted):
         print(f"\nYou said you already have: {', '.join(missing)}. Add --paste NAME=PATH for each.")
         return 3
     result = run_job(session, model)
-    usage = {"plan": dict(plan_usage.usage_metadata), "agent": result.usage}
+    usage = {"guard": safety.usage, "plan": dict(plan_usage.usage_metadata), "agent": result.usage}
     costs = [estimate_cost(u) for u in usage.values()]
     cost = None if None in costs else round(sum(costs), 5)
 

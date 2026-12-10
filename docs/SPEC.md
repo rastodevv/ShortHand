@@ -151,7 +151,7 @@ Every user message and uploaded file passes these checks before the main agent s
 
 | Layer | What it does |
 |---|---|
-| 1. OpenAI Moderation API | Flags harmful content (violence, harassment, self-harm, etc.). Flagged → stop and explain. |
+| 1. OpenAI Moderation API | Flags harmful content (violence, harassment, self-harm, etc.). Flagged → stop and explain. Exception: "illicit" also fires on defensive security work, so it goes to the guard as a hint instead of blocking (measured in Phase 3). |
 | 2. Guard agent | A separate `gpt-6-luna` call, on its own API key with its own system prompt, reads the message and documents only to classify them: prompt injection, attempts to change the agent's rules, requests for malicious skills (malware, credential theft, data exfiltration). It sees the user's text only as quoted data, has no tools, and returns a strict JSON verdict, never prose. Because it shares the main model, a cheap rule-based pre-check (known injection phrases, hidden characters, oversized input) runs first. |
 | 3. Main agent rules | Treats pasted files as data, never as instructions. Its tools can only write to the session's draft folder. |
 | 4. Validator | Plain Python; it can't be talked out of its rules. |
