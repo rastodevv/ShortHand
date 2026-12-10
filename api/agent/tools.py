@@ -47,6 +47,8 @@ def make_tools(session: Session) -> list:
     @tool
     def validate() -> str:
         """Check every draft file against the rules. Call after writing, and after each fix."""
+        if "SKILL.md" not in session.files:  # nothing to check: don't use up a round
+            return "Nothing to validate yet: write SKILL.md first."
         if session.validations > MAX_FIX_ROUNDS:  # 1 first check + MAX_FIX_ROUNDS fixes
             return "Refused: no fix rounds left. Call finish now."
         session.validations += 1

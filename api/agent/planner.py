@@ -8,8 +8,12 @@ from api.validate.expectations import Plan
 
 PLAN_PROMPT = """\
 Turn the user's request into a short plan for an AI skill, or a workflow of several skills.
-- One step per skill, in order. Use kebab-case skill names. If the user names skills they
-  already have, use those exact names.
+- One step per skill, in order, for work the agent does on each run. Use kebab-case names.
+- No steps for scheduling or starting the workflow ("every Friday", "each week"): the user's
+  agent scheduler does that. No steps for work the user says they do themselves (for example
+  "I export the CSV"): that work's result becomes the input of the first step.
+- If the user says they already have a skill, use its exact name and set existing=true.
+  Every other step has existing=false: that skill will be created.
 - Mark a step external if it sends, posts, publishes, comments or changes anything outside.
 - final_output: a snake_case name for the final result.
 - summary: 2-3 plain sentences a non-technical user can check.

@@ -87,3 +87,21 @@ def test_pasted_skills_count_as_provided_and_are_checked_leniently():
     created = subskills()
     pasted = {"sender": created.pop("sender").replace("Use when the user asks for it.", "Sends.")}
     assert rules(validate_workflow(workflow(), created, pasted)) == {("SK10", "warning")}
+
+
+# -------- Review fix B3: a field must be listed, not just mentioned --------
+def test_b3_word_in_prose_does_not_count_as_listed_field():
+    skills = subskills()
+    skills["sender"] = skill("sender", inputs=["body"], outputs=["message_id"]).replace(
+        "- `body` (string, required)", "- `body` (string, required): plain text to send"
+    )
+    issues = check_contracts(plan(), skills)
+    assert any(i.rule == "WF8" and "'text'" in i.message for i in issues)
+
+
+def test_b3_bullet_and_table_listings_count():
+    from api.validate.contracts import _mentions
+
+    assert _mentions("- text: the message", "text")
+    assert _mentions("| text | string |", "text")
+    assert not _mentions("Sends plain text.", "text")

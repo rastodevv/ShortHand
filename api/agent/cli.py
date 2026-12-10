@@ -10,11 +10,13 @@ import json
 import sys
 from pathlib import Path
 
+from langchain_core.callbacks import get_usage_metadata_callback
 from langchain_openai import ChatOpenAI
 
+from api.agent.cost import estimate_cost
 from api.agent.planner import draft_plan
 from api.agent.run import run_job
-from api.agent.session import Session
+from api.agent.session import Session, missing_pasted
 from api.config import BASE_DIR, MODEL, openai_api_key
 
 CASES_DIR = BASE_DIR / "skills" / "workflow-creator" / "evals"
@@ -58,29 +60,38 @@ def main() -> int:
     out = BASE_DIR / args.out
     out.mkdir(parents=True, exist_ok=True)  # before any paid call, so results are never lost
     model = build_model()
-    plan = draft_plan(model, request)
+    with get_usage_metadata_callback() as plan_usage:
+        plan = draft_plan(model, request)
     kind = args.kind or plan.recommended
     print(f"\nPLAN ({kind}, recommended: {plan.recommended})\n{plan.summary}")
     for n, step in enumerate(plan.steps, 1):
-        print(f"  {n}. {step.skill}{' [external]' if step.external else ''}: {step.purpose}")
+        tags = "".join(f" [{t}]" for t in ("external", "existing") if getattr(step, t))
+        print(f"  {n}. {step.skill}{tags}: {step.purpose}")
     if not args.yes and input("\nApprove and run? [y/N] ").strip().lower() != "y":
         return 1
 
-    session = Session(request, kind, plan=plan if kind == "workflow" else None)
+    session = Session(request, kind, plan=plan)
     session.pasted = load_pasted(args.paste)
+    if missing := missing_pasted(session.plan, session.pasted):
+        print(f"\nYou said you already have: {', '.join(missing)}. Add --paste NAME=PATH for each.")
+        return 3
     result = run_job(session, model)
+    usage = {"plan": dict(plan_usage.usage_metadata), "agent": result.usage}
+    costs = [estimate_cost(u) for u in usage.values()]
+    cost = None if None in costs else round(sum(costs), 5)
 
     report = {
         "plan": plan.model_dump(),
         "kind": kind,
         "seconds": round(result.seconds, 1),
-        "usage": result.usage,
+        "usage": usage,
+        "estimated_cost_usd": cost,
         "stopped": result.stopped,
         "issues": [vars(i) for i in result.issues],
         "delivered": result.filename,
     }
     (out / "report.json").write_text(json.dumps(report, indent=2), "utf-8")
-    print(f"\nTime: {result.seconds:.1f}s  Tokens: {result.usage}  {result.stopped}")
+    print(f"\nTime: {result.seconds:.1f}s  Estimated cost: ${cost}  {result.stopped}")
     for issue in result.issues:
         print(f"  [{issue.rule}] ({issue.severity}) {issue.where}: {issue.message}")
     if result.ok:

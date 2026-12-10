@@ -23,7 +23,14 @@ def section(body: str, name: str) -> str | None:
 
 
 def _mentions(text: str, field: str) -> bool:
-    return re.search(rf"\b{re.escape(field)}\b", text) is not None
+    """True if the field is listed: `field` in backticks, or as a bullet or table cell.
+
+    A plain word match isn't enough: a field called `text` would "pass" because the
+    section says "plain text" somewhere.
+    """
+    f = re.escape(field)
+    listed = rf"`{f}`|^\s*[-*]\s+\**{f}\b|^\s*\|\s*{f}\s*\|"
+    return re.search(listed, text, re.MULTILINE) is not None
 
 
 def _body(text: str) -> str:

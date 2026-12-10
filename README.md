@@ -8,6 +8,17 @@ Built in phases from a researched spec. Start with [`docs/SPEC.md`](docs/SPEC.md
 Double-click `run.bat`. The first run creates `.venv` and installs the packages; it then starts
 the server on a free port and prints the address.
 
+## Run the agent from the command line
+
+Phases 2–5 have no UI yet. This runs one job with **real, billed model calls** (it needs `.env`, see `.env.example`):
+
+```powershell
+.venv\Scripts\python -m api.agent.cli --case shopify-sales-to-slack
+.venv\Scripts\python -m api.agent.cli --request "Turn my meeting notes into a weekly report" --kind single
+```
+
+It shows the plan and asks before running. Results, plus a `report.json` with time, tokens and estimated cost, are saved in `out/` (git-ignored).
+
 ## Checks
 
 ```powershell
@@ -19,7 +30,11 @@ the server on a free port and prints the address.
 
 | Folder | What it holds |
 |---|---|
-| `api/` | FastAPI app (`main.py`), `validate/` (all skill and workflow rules, plain Python) and `package.py` (`.md` / `.zip` delivery) |
+| `api/main.py` | FastAPI app; Django serves the pages from the same server |
+| `api/config.py` | Settings from `.env` |
+| `api/agent/` | The LangChain agent: planner, tools, session limits, runner, cost estimate, command-line runner |
+| `api/validate/` | All skill and workflow rules, in plain Python (listed in [`docs/RULES.md`](docs/RULES.md)) |
+| `api/package.py` | Delivery: `.md` for a single skill, `.zip` for a workflow |
 | `web/` | Django settings, page routes and templates |
 | `tests/` | pytest tests |
 | `skills/workflow-creator/` | Our workflow-writing skill: the agent's instructions for workflows, with its YAML spec and test cases |

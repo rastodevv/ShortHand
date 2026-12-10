@@ -146,3 +146,18 @@ def test_wf7_empty_done_when():
     p = plan()
     p["steps"][0]["done_when"] = "  "
     assert ("WF7", "error") in rules(p)
+
+
+# -------- Review fixes (2026-12-10) --------
+def test_b1_needs_as_text_gives_one_clear_error():
+    p = plan()
+    p["steps"][1]["needs"] = "clean"
+    body = parse_skill(workflow(p))[1]
+    issues = check_plan(body)[1]
+    assert [i.rule for i in issues] == ["WF1"] and "list" in issues[0].message
+
+
+def test_b2_max_attempts_true_is_rejected():
+    p = plan()
+    p["steps"][0].update(on_error="retry", max_attempts=True)
+    assert ("WF5", "error") in rules(p)

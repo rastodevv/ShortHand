@@ -118,6 +118,9 @@ def _check_step_fields(step: dict, where: str) -> list[Issue]:
     ]
     if not isinstance(step.get("with", {}), dict):
         issues.append(Issue("WF1", "'with' must be a map of input names", where=where))
+    needs = step.get("needs", [])
+    if not (isinstance(needs, list) and all(isinstance(n, str) for n in needs)):
+        issues.append(Issue("WF1", "'needs' must be a list of step ids, e.g. [clean]", where=where))
     if step.get("effect") is not None and step.get("effect") not in EFFECTS:
         issues.append(Issue("WF1", f"effect must be one of {sorted(EFFECTS)}", where=where))
     on_error = step.get("on_error", "stop")
@@ -131,7 +134,9 @@ def _check_step_fields(step: dict, where: str) -> list[Issue]:
                 Issue("WF4", "external step must not retry (it could act twice)", where=where)
             )
     attempts = step.get("max_attempts")
-    if attempts is not None and (on_error != "retry" or attempts not in (1, 2, 3)):
+    # type() check: in Python True == 1, so `max_attempts: true` would otherwise pass
+    valid_attempts = type(attempts) is int and attempts in (1, 2, 3)
+    if attempts is not None and (on_error != "retry" or not valid_attempts):
         issues.append(
             Issue("WF5", "max_attempts must be 1-3 and only with on_error: retry", where=where)
         )
@@ -186,7 +191,8 @@ def _check_order(plan: dict) -> list[Issue]:
         when = step.get("when")
         if when is not None:
             _check_condition(when, where, issues)
-        for need in step.get("needs") or []:
+        needs = step.get("needs")
+        for need in needs if isinstance(needs, list) else []:  # wrong types: reported as WF1
             check_dependency(str(need), where, when, f"needs '{need}'")
         for ref in refs_in(step.get("with", {}), where, issues) + refs_in(when, where, issues):
             check_ref(ref, where, when)

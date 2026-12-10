@@ -1,0 +1,52 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "skill": "meeting-notes-to-weekly-report",
+        "purpose": "Turn the pasted meeting notes into a short report with Done, In progress, and Blockers sections.",
+        "external": false,
+        "existing": false
+      }
+    ],
+    "final_output": "weekly_report",
+    "summary": "The skill will organize the raw meeting notes into three sections: Done, In progress, and Blockers. It will keep the report short and use only information found in the notes."
+  },
+  "kind": "single",
+  "seconds": 16.8,
+  "usage": {
+    "plan": {
+      "gpt-6-luna": {
+        "input_tokens": 460,
+        "output_tokens": 151,
+        "total_tokens": 611,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 48
+        }
+      }
+    },
+    "agent": {
+      "gpt-6-luna": {
+        "input_tokens": 6178,
+        "output_tokens": 716,
+        "input_token_details": {
+          "cache_creation": 1673,
+          "cache_read": 3227
+        },
+        "total_tokens": 6894,
+        "output_token_details": {
+          "reasoning": 157
+        }
+      }
+    }
+  },
+  "estimated_cost_usd": 0.00081,
+  "stopped": "",
+  "issues": [],
+  "delivered": "weekly-meeting-report.md"
+}

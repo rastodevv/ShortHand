@@ -12,6 +12,9 @@ class PlannedStep(BaseModel):
     external: bool = Field(
         False, description="true if it sends, posts, publishes or changes anything outside"
     )
+    existing: bool = Field(
+        False, description="true if the user already has this skill (they paste it)"
+    )
 
 
 class Plan(BaseModel):
