@@ -104,3 +104,22 @@ def test_sk10_only_warns_for_pasted_skills():
 # -------- SK11: size limit --------
 def test_sk11_oversized_file():
     assert rules(skill(body_extra="x" * 120_000)) == {("SK11", "error")}
+
+
+# -------- Phase 5 fixes: natural "use when" wordings, and the YAML comment trap --------
+@pytest.mark.parametrize(
+    "description",
+    [
+        "Does X. Use this whenever the user pastes notes.",
+        "Does X. Use it when asked.",
+        "Does X. Use this skill when reports are due.",
+    ],
+)
+def test_sk10_accepts_natural_wordings(description):
+    assert rules(skill(description=description)) == set()
+
+
+def test_sk10_explains_when_a_hash_cut_the_description():
+    text = skill(description="Posts to the #sales channel. Use when asked.")
+    messages = [i.message for i in check_skill(text)]
+    assert any("YAML comment" in m for m in messages)

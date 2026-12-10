@@ -1,0 +1,71 @@
+[
+  {
+    "task": "shopify",
+    "shorthand_errors": 0,
+    "shorthand_subskills": 6,
+    "claude-default": {
+      "meaning": 0.82,
+      "sections": 0.0,
+      "fields": 0.667,
+      "errors": 2,
+      "subskills": 0
+    },
+    "claude-with-method": {
+      "meaning": 0.924,
+      "sections": 1.0,
+      "fields": 1.0,
+      "errors": 0,
+      "subskills": 4
+    }
+  },
+  {
+    "task": "blog",
+    "shorthand_errors": 0,
+    "shorthand_subskills": 4,
+    "claude-default": {
+      "meaning": 0.842,
+      "sections": 0.0,
+      "fields": 0.667,
+      "errors": 1,
+      "subskills": 0
+    },
+    "claude-with-method": {
+      "meaning": 0.93,
+      "sections": 1.0,
+      "fields": 1.0,
+      "errors": 5,
+      "subskills": 3
+    }
+  },
+  {
+    "task": "github",
+    "shorthand_errors": 0,
+    "shorthand_subskills": 5,
+    "claude-default": {
+      "meaning": 0.848,
+      "sections": 0.0,
+      "fields": 0.667,
+      "errors": 1,
+      "subskills": 0
+    },
+    "claude-with-method": {
+      "meaning": 0.951,
+      "sections": 1.0,
+      "fields": 1.0,
+      "errors": 0,
+      "subskills": 5
+    }
+  },
+  {
+    "task": "single",
+    "shorthand_errors": 0,
+    "shorthand_subskills": 0,
+    "claude-default": {
+      "meaning": 0.892,
+      "sections": 0.1,
+      "fields": 1.0,
+      "errors": 0,
+      "subskills": 0
+    }
+  }
+]

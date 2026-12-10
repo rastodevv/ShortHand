@@ -2,8 +2,9 @@
 
 from langchain_core.tools import tool
 
+from api.agent.data_tags import as_data
 from api.agent.guides import guide_for
-from api.agent.session import MAX_FIX_ROUNDS, Session
+from api.agent.session import MAX_FIX_ROUNDS, MAX_SEARCHES, Session
 from api.validate import errors
 
 MAX_FILE_CHARS = 60_000  # a SKILL.md should be far smaller; stops runaway output
@@ -24,8 +25,21 @@ def _report(session: Session) -> str:
     )
 
 
+# -------- Knowledge: search results, marked as data --------
+def _format_results(results: list[dict]) -> str:
+    if not results:
+        return "No relevant knowledge found. Continue with the guide."
+    return "\n\n".join(
+        f'<knowledge source="{as_data(r["source"])}" score="{r["score"]}">\n'
+        f"{as_data(r['content'])}\n</knowledge>"
+        for r in results
+    )
+
+
 # -------- Tools: built per session so they can't touch another job --------
-def make_tools(session: Session) -> list:
+def make_tools(session: Session, search=None) -> list:
+    """`search(query) -> [{source, content, score}]` adds search_knowledge; None leaves it out."""
+
     @tool
     def get_guide() -> str:
         """Return the writing rules and templates for this job. Read it before writing."""
@@ -60,4 +74,14 @@ def make_tools(session: Session) -> list:
         session.finished = True
         return "Finished. Stop now and reply with the summary."
 
-    return [get_guide, write_file, validate, finish]
+    @tool
+    def search_knowledge(query: str) -> str:
+        """Search the knowledge base (research, rules, approved example skills) for examples
+        and rules relevant to the skill you're writing. Limited uses per job."""
+        if session.searches >= MAX_SEARCHES:
+            return f"Refused: the {MAX_SEARCHES} searches for this job are used up."
+        session.searches += 1
+        return _format_results(search(query))
+
+    tools = [get_guide, write_file, validate, finish]
+    return tools + [search_knowledge] if search else tools

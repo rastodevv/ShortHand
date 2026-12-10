@@ -22,7 +22,7 @@ Sources:
 | SK07 | Claude only (optional): no "anthropic" or "claude" in names, no XML tags | error, when switched on | Anthropic guide |
 | SK08 | Body under 500 lines | warning | Spec |
 | SK09 | Safe YAML only: no duplicate keys, no aliases (`*name`), no code tags | error | Report |
-| SK10 | The description says when to use the skill ("Use when …") | error for created skills, warning for pasted ones | Ours |
+| SK10 | The description says when to use the skill ("Use when …", "Use this whenever …"); a hint explains when a ` #` cut it short | error for created skills, warning for pasted ones | Ours |
 | SK11 | File under 100 KB | error | Ours |
 
 ## Workflow plans (`skillflow.py`, `contracts.py`)

@@ -7,6 +7,7 @@ from api.validate import Issue, Plan, validate_single, validate_workflow
 from api.validate.frontmatter import check_skill
 
 MAX_FIX_ROUNDS = 2  # decided rule: after the first validation, at most 2 rounds of fixes
+MAX_SEARCHES = 3  # knowledge searches per job: keeps cost and prompt size small
 SKILL_NAME_RE = re.compile(r"^name:\s*([\w-]+)\s*$", re.MULTILINE)
 SUBSKILL_PATH_RE = re.compile(r"^skills/([a-z0-9]+(?:-[a-z0-9]+)*)/SKILL\.md$")
 
@@ -20,6 +21,7 @@ class Session:
     pasted: dict[str, str] = field(default_factory=dict)  # skills the user already has
     files: dict[str, str] = field(default_factory=dict)  # draft files: path -> text
     validations: int = 0
+    searches: int = 0
     finished: bool = False
 
     def __post_init__(self):

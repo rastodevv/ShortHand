@@ -20,6 +20,11 @@ MAX_BYTES = 100_000  # ours: refuse oversized input before parsing it
 KNOWN_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 FRONTMATTER_RE = re.compile(r"\A---\n(.*?)\n---[ \t]*(?:\n|\Z)", re.DOTALL)
 XML_TAG_RE = re.compile(r"<[^>]+>")
+# "Use when", "use this whenever", "use it when"...: natural wordings all count (Phase 5 found the
+# literal check rejecting Claude's "Use this whenever the user pastes...").
+USE_WHEN_RE = re.compile(r"\buse\b[^.]{0,30}?\bwhen(ever)?\b", re.IGNORECASE)
+# A " #" inside a plain YAML value starts a comment and silently cuts the rest of the text.
+COMMENT_CUT_RE = re.compile(r"^description:[^\n'\">|]*\s#", re.MULTILINE)
 
 
 # -------- Parsing: split a SKILL.md into its header and body --------
@@ -73,7 +78,7 @@ def _check_description(header: dict, strict: bool) -> list[Issue]:
     if len(description) > DESCRIPTION_MAX:
         issues.append(Issue("SK04", f"description is over {DESCRIPTION_MAX} characters"))
     # Ours: the description is the trigger, so it must say when to use the skill.
-    if "use when" not in description.lower():
+    if not USE_WHEN_RE.search(description):
         severity = "error" if strict else "warning"
         message = "description should say when to use the skill ('Use when ...')"
         issues.append(Issue("SK10", message, severity=severity))
@@ -128,6 +133,15 @@ def check_skill(
         return [Issue(exc.rule, str(exc), where=folder or "")]
 
     issues = _check_name(header, folder) + _check_description(header, strict)
+    raw_header = FRONTMATTER_RE.match(text.lstrip("\ufeff").replace("\r\n", "\n")).group(1)
+    if COMMENT_CUT_RE.search(raw_header):
+        hint = (
+            " (a ' #' in the description starts a YAML comment and cut the text short:"
+            " put the description in quotes or use 'description: >-')"
+        )
+        issues = [
+            Issue(i.rule, i.message + hint, i.severity) if i.rule == "SK10" else i for i in issues
+        ]
     issues += _check_optional_fields(header)
     if claude_profile:
         issues += _check_claude_profile(header)

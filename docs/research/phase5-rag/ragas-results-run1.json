@@ -1,0 +1,422 @@
+[
+  {
+    "id": "q1",
+    "question": "What is the maximum length of a skill's description?",
+    "reference": "A skill's description can be at most 1,024 characters (rule SK04 in the Agent Skills specification).",
+    "chunks": [
+      {
+        "source": "Anthropic skill-creator (Apache-2.0)",
+        "score": 0.547,
+        "content": "Anthropic skill-creator (Apache-2.0) > Skill Creator > Description Optimization\n\n## Description Optimization\n\nThe description field in SKILL.md frontmatter is the primary mechanism that determines whether Claude invokes a skill. After creating or improving a skill, offer to optimize the description for better triggering accuracy."
+      },
+      {
+        "source": "Skill writing method",
+        "score": 0.522,
+        "content": "Skill writing method > How good skills are written (learned from real skills + the research report) > 2. The description is the trigger\n\n## 2. The description is the trigger\nThe agent reads only name + description to decide whether to load the skill. So it must say WHAT it does and WHEN to use it, in the words users really say.\n- find-skills: lists the exact phrases: \"how do I do X\", \"find a skill for X\".\n- skill-creator: \"Use when users want to create a skill from scratch, edit, or optimize...\".\n- Weak: \"Helps with stuff\". Strong: capability + \"Use when...\" + one boundary (\"Not for...\")."
+      },
+      {
+        "source": "Research report",
+        "score": 0.517,
+        "content": "Research report > Engineering Reliable Agent Skills and Workflow Skills > 12. Disagreements, gaps, and remaining uncertainty > 12.2 Description tone and length recommendations differ\n\n### 12.2 Description tone and length recommendations differ\nAnthropic's platform guide says “Always write in third person”; the official skill-creator itself uses direct trigger wording and recommends somewhat “pushy” descriptions to counter under-triggering. The open standard's examples also use “Use when”. Recommendation: use a third-person capability sentence plus a concise “Use when” sentence; optimize with near-miss tests rather than making grammar a quality proxy. [S1, S2, S4, S17]\n\nThe platform guide recommends a table of contents above 100 reference lines; the skill-creator suggests it above 300. Another vendor plugin skill-development guide targets roughly 1,500–2,000 words, whereas the standard recommends under 500 lines / 5,000 tokens. These are authoring heuristics, not a single universal exact size. Recommendation: adopt the stricter TOC threshold and measure actual target-model context cost. [S1, S2, S4, S33]"
+      },
+      {
+        "source": "Research report",
+        "score": 0.512,
+        "content": "Research report > Engineering Reliable Agent Skills and Workflow Skills > 3. Anatomy of a reliable SKILL.md > 3.4 Length and progressive disclosure\n\n### 3.4 Length and progressive disclosure\nThe standard recommends the full body below 5,000 tokens and SKILL.md below 500 lines. Metadata loads first, the body when activated, and resources as needed. These are context-budget guidance, not evidence that 499 lines always outperform 501 or that length alone determines quality. [S1]\n\n```text\nquery-review/\n  SKILL.md                 # routing + core procedure\n  references/postgres.md   # read only for PostgreSQL specifics\n  scripts/check_query.py   # run if present and documented\n  assets/report.md         # output template, not background reading\n  evals/evals.json          # test cases (convention, not required)\n```\n\nRecommendation: link every operationally important file directly from SKILL.md and specify the condition for reading it. Resolve paths from the skill root, use forward slashes, and execute deterministic helpers rather than reading all their source by default. Keep reference chains shallow. [S1, S2, S8, S34]"
+      }
+    ],
+    "answer": "I don’t know. The context explains the description’s role and writing guidance, but doesn’t state a maximum length.",
+    "scores": {
+      "context_precision": 0.0,
+      "context_recall": 0.0,
+      "answer_relevancy": 0.0,
+      "faithfulness": 1.0,
+      "response_groundedness": 1.0
+    }
+  },
+  {
+    "id": "q2",
+    "question": "Which characters are allowed in a skill's name?",
+    "reference": "Lowercase letters, digits and single hyphens, 1 to 64 characters, not starting or ending with a hyphen, and the name must match its folder (SK03).",
+    "chunks": [
+      {
+        "source": "Shorthand rules",
+        "score": 0.523,
+        "content": "Shorthand rules > Validation rules > Every SKILL.md (`frontmatter.py`)\n\n## Every SKILL.md (`frontmatter.py`)\n\n| Id | Rule | Severity | Source |\n|---|---|---|---|\n| SK01 | Starts with a YAML header between two `---` lines, written as `key: value` fields | error | Spec |\n| SK02 | `name` and `description` exist and are text | error | Spec |\n| SK03 | `name`: 1–64 lowercase letters, digits and single hyphens, and matches its folder | error | Spec |\n| SK04 | `description` is at most 1,024 characters | error | Spec |\n| SK05 | `compatibility` is 1–500 characters; `metadata` maps text to text; unknown fields only warn | error / warning | Spec |\n| SK06 | `license` and `allowed-tools` are text | error | Spec |\n| SK07 | Claude only (optional): no \"anthropic\" or \"claude\" in names, no XML tags | error, when switched on | Anthropic guide |\n| SK08 | Body under 500 lines | warning | Spec |\n| SK09 | Safe YAML only: no duplicate keys, no aliases (`*name`), no code tags | error | Report |\n| SK10 | The description says when to use the skill (\"Use when …\") | error for created skills, warning for pasted ones | Ours |\n| SK11 | File under 100 KB | error | Ours |"
+      },
+      {
+        "source": "Anthropic skill-creator (Apache-2.0)",
+        "score": 0.481,
+        "content": "Anthropic skill-creator (Apache-2.0) > Skill Creator > Creating a skill > Write the SKILL.md\n\n### Write the SKILL.md\n\nBased on the user interview, fill in these components:\n\n- **name**: Skill identifier\n- **description**: When to trigger, what it does. This is the primary triggering mechanism - include both what the skill does AND specific contexts for when to use it. All \"when to use\" info goes here, not in the body. Note: currently Claude has a tendency to \"undertrigger\" skills -- to not use them when they'd be useful. To combat this, please make the skill descriptions a little bit \"pushy\". So for instance, instead of \"How to build a simple fast dashboard to display internal Anthropic data.\", you might write \"How to build a simple fast dashboard to display internal Anthropic data. Make sure to use this skill whenever the user mentions dashboards, data visualization, internal metrics, or wants to display any kind of company data, even if they don't explicitly ask for a 'dashboard.'\"\n- **compatibility**: Required tools, dependencies (optional, rarely needed)\n- **the rest of the skill :)**"
+      },
+      {
+        "source": "Anthropic skill-creator (Apache-2.0)",
+        "score": 0.473,
+        "content": "Anthropic skill-creator (Apache-2.0) > Skill Creator > Creating a skill > Skill Writing Guide\n\n### Skill Writing Guide\n\n#### Anatomy of a Skill\n\n```\nskill-name/\n├── SKILL.md (required)\n│   ├── YAML frontmatter (name, description required)\n│   └── Markdown instructions\n└── Bundled Resources (optional)\n    ├── scripts/    - Executable code for deterministic/repetitive tasks\n    ├── references/ - Docs loaded into context as needed\n    └── assets/     - Files used in output (templates, icons, fonts)\n```\n\n#### Progressive Disclosure\n\nSkills use a three-level loading system:\n1. **Metadata** (name + description) - Always in context (~100 words)\n2. **SKILL.md body** - In context whenever skill triggers (<500 lines ideal)\n3. **Bundled resources** - As needed (unlimited, scripts can execute without loading)\n\nThese word counts are approximate and you can feel free to go longer if needed.\n\n**Key patterns:**\n- Keep SKILL.md under 500 lines; if you're approaching this limit, add an additional layer of hierarchy along with clear pointers about where the model using the skill should go next to follow up.\n- Reference files clearly from SKILL.md with guidance on when to read them\n- For large reference files (>300 lines), include a table of contents\n\n**Domain organization**: When a skill supports multiple domains/frameworks, organize by variant:\n```\ncloud-deploy/\n├── SKILL.md (workflow + selection)\n└── references/\n    ├── aws.md\n    ├── gcp.md\n    └── azure.md\n```\nClaude reads only the relevant reference file.\n\n#### Principle of Lack of Surprise\n\nThis goes without saying, but skills must not contain malware, exploit code, or any content that could compromise system security. A skill's contents should not surprise the user in their intent if described. Don't go along with requests to create misleading skills or skills designed to facilitate unauthorized access, data exfiltration, or other malicious activities. Things like a \"roleplay as an XYZ\" are OK though.\n\n#### Writing Patterns\n\nPrefer using the imperative form in instructions.\n\n**Defining output formats** - You can do it like this:\n```markdown\n## Report structure\nALWAYS use this exact template:\n# [Title]\n## Executive summary\n## Key findings\n## Recommendations\n```\n\n**Examples pattern** - It's useful to include examples. You can format them like this (but if \"Input\" and \"Output\" are in the examples you might want to deviate a little):\n```markdown\n## Commit message format\n**Example 1:**\nInput: Added user authentication with JWT tokens\nOutput: feat(auth): implement JWT-based authentication\n```"
+      },
+      {
+        "source": "Skill writing method",
+        "score": 0.467,
+        "content": "Skill writing method > How good skills are written (learned from real skills + the research report) > 1. The format: a folder, a SKILL.md, YAML only in the header\n\n## 1. The format: a folder, a SKILL.md, YAML only in the header\n```\nmy-skill/\n  SKILL.md          # required\n  references/       # optional: extra docs, read only when needed\n  scripts/          # optional: run, don't read\n  assets/           # optional: templates for outputs\n```\nYAML is just the syntax of the header (frontmatter) between two `---` lines. Everything below it is plain Markdown instructions. YAML is also used for the *steps list* inside a workflow skill (our `skillflow` idea), but that is our own design, not a standard.\n\nHeader fields: `name` (required, lowercase-hyphens, ≤64, matches folder), `description` (required, ≤1024), optional `license`, `compatibility`, `metadata`, `allowed-tools`."
+      }
+    ],
+    "answer": "A skill name may contain lowercase letters, digits, and single hyphens. It must be 1–64 characters long and match the skill’s folder name.",
+    "scores": {
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "answer_relevancy": 0.781,
+      "faithfulness": 1.0,
+      "response_groundedness": 1.0
+    }
+  },
+  {
+    "id": "q3",
+    "question": "Why must an external workflow step never retry automatically?",
+    "reference": "Because a retry could perform the action twice, for example posting or publishing twice, so external steps need approval and must not use on_error: retry (WF4).",
+    "chunks": [
+      {
+        "source": "Research report",
+        "score": 0.479,
+        "content": "Research report > Engineering Reliable Agent Skills and Workflow Skills > 6. Recommended workflow YAML profile: skillflow/v1 > 6.4 State machine, retries, approvals, and failure handling\n\n### 6.4 State machine, retries, approvals, and failure handling\nProposed states: pending → ready → awaiting_approval/running → succeeded, skipped, failed, or blocked. Log run ID, workflow version/digest, step ID, attempt, input digest, output artifact/hash, timestamps, status, and approval receipt. Persist the ledger before launching dependents; do not infer completion from an agent's reassuring prose. [S4, S16]\n\nRetry only named transient error codes, such as timeout or rate_limit, with bounded attempts and exponential delay backoff_seconds × 2^(attempt−1). max_attempts includes the first attempt. Schema-invalid output is a validation failure, not a network retry. Invalid inputs, missing tools, rejected approval, or an unknown outcome of an external write must not trigger blind retries. These policies adapt the documented distinction between retries, recovery, and blockers. [S16, S24]\n\nBefore every external-write, resolve the exact target and payload, display them, and obtain an approval receipt bound to their digest. Approval denial/cancel stops the run; edited payload/target requires fresh approval. Persist before dispatch and reconcile an uncertain result before retrying. Idempotency keys help only if the underlying tool honors them; unsupported idempotency means no automatic write retries. This is a proposed stronger application policy, inspired by protected-environment gates rather than claimed as an Agent Skills feature. [S1, S21, S24]\n\non_error: stop marks failure and blocks descendants; pause persists the error and asks for missing information or intervention. Do not add a generic continue-on-error in v1: it complicates validity and creates misleading partial-success outputs. Recovery/compensation subworkflows can be added in a later version, with their own approvals. [S16, S24, S25]"
+      },
+      {
+        "source": "Research report",
+        "score": 0.454,
+        "content": "Research report > Engineering Reliable Agent Skills and Workflow Skills > 8. Do / Don't checklists > Workflows\n\n### Workflows\n|Do|Don't|\n|Declare dependencies and output interfaces. [S19, S20]|Assume prose order implies runtime scheduling. [S1, S22]|\n|Keep durable step status and artifact paths. [S16]|Rely entirely on a long conversation's memory. [S16]|\n|Parallelize independent work with isolated outputs. [S4, S22]|Run conflicting implementation writers concurrently. [S16]|\n|Bound retries and distinguish blocked work. [S16, S24]|Repeat the same failing action indefinitely. [S16, S24]|\n|Enforce approval in the runtime. [S21]|Treat an approval comment in YAML as an authorization control. [S1, S21]|"
+      },
+      {
+        "source": "Research report",
+        "score": 0.431,
+        "content": "Research report > Engineering Reliable Agent Skills and Workflow Skills > 5. Anatomy of published workflows: actual formats, not invented YAML > 5.6 n8n: reusable Error Handler workflow\n\n### 5.6 n8n: reusable Error Handler workflow\nActual schema: native workflows are JSON, not YAML. The published guide creates a named Error Handler beginning with an Error Trigger, then associates it with another workflow in settings. The error payload contains execution/error/lastNodeExecuted and workflow metadata, with documented omissions for trigger failures. [S25, S26]\n\nShort excerpt: “The error workflow must start with the Error Trigger”. [S25]\n\nWhy it works: failure recovery is its own reusable workflow, and diagnostic data is explicit. Execution IDs/URLs are not always present, so consumers must not require them unconditionally. Example-specific usage counts are unavailable. Documentation license: Apache-2.0 per its repository; n8n software instead has Sustainable Use/Enterprise restrictions. [S25, S27–S29]"
+      },
+      {
+        "source": "antigravity-workflows (MIT)",
+        "score": 0.407,
+        "content": "antigravity-workflows (MIT) > Antigravity Workflows > How to Run This Skill\n\n## How to Run This Skill\n\n1. Identify the user's concrete outcome.\n2. Propose the 1-2 best matching workflows.\n3. Follow an already specified workflow; ask only when the choice materially changes scope.\n4. Execute step-by-step:\n   - Announce current step and expected artifact.\n   - Invoke recommended skills for that step.\n   - Verify completion criteria before moving to next step.\n   - If a check fails, retain the failure, fix the relevant input or implementation,\n     rerun that check, and continue only after it passes. If a prerequisite is\n     unavailable, report that exact blocked step and continue independent work.\n   - Review the exact skill IDs and their support files before installation. Use the\n     supported direct installer's `--dry-run` with the selected IDs and destination;\n     install only within the user's authorization. Core composition and immutable\n     plans remain review artifacts and do not install the skills.\n     If preview fails, correct the ID, release, prerequisite or destination and\n     preview again. A failed preview never authorizes installation.\n5. At the end, provide:\n   - Completed artifacts\n   - Validation evidence\n   - Remaining risks and next actions"
+      }
+    ],
+    "answer": "An external-write step must not retry automatically because the first attempt may have succeeded even if its outcome is uncertain, so a retry could duplicate the write. Reconcile the result first; retries are only safe when the tool honors an idempotency key, and the exact target and payload must have fresh approval if either changes.",
+    "scores": {
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "answer_relevancy": 0.762,
+      "faithfulness": 0.667,
+      "response_groundedness": 1.0
+    }
+  },
+  {
+    "id": "q4",
+    "question": "How long should the body of a SKILL.md be?",
+    "reference": "Keep the SKILL.md body under about 500 lines and roughly 5,000 tokens, moving extra detail into referenced files.",
+    "chunks": [
+      {
+        "source": "Research report",
+        "score": 0.682,
+        "content": "Research report > Engineering Reliable Agent Skills and Workflow Skills > 3. Anatomy of a reliable SKILL.md > 3.4 Length and progressive disclosure\n\n### 3.4 Length and progressive disclosure\nThe standard recommends the full body below 5,000 tokens and SKILL.md below 500 lines. Metadata loads first, the body when activated, and resources as needed. These are context-budget guidance, not evidence that 499 lines always outperform 501 or that length alone determines quality. [S1]\n\n```text\nquery-review/\n  SKILL.md                 # routing + core procedure\n  references/postgres.md   # read only for PostgreSQL specifics\n  scripts/check_query.py   # run if present and documented\n  assets/report.md         # output template, not background reading\n  evals/evals.json          # test cases (convention, not required)\n```\n\nRecommendation: link every operationally important file directly from SKILL.md and specify the condition for reading it. Resolve paths from the skill root, use forward slashes, and execute deterministic helpers rather than reading all their source by default. Keep reference chains shallow. [S1, S2, S8, S34]"
+      },
+      {
+        "source": "Skill writing method",
+        "score": 0.654,
+        "content": "Skill writing method > How good skills are written (learned from real skills + the research report) > 1. The format: a folder, a SKILL.md, YAML only in the header\n\n## 1. The format: a folder, a SKILL.md, YAML only in the header\n```\nmy-skill/\n  SKILL.md          # required\n  references/       # optional: extra docs, read only when needed\n  scripts/          # optional: run, don't read\n  assets/           # optional: templates for outputs\n```\nYAML is just the syntax of the header (frontmatter) between two `---` lines. Everything below it is plain Markdown instructions. YAML is also used for the *steps list* inside a workflow skill (our `skillflow` idea), but that is our own design, not a standard.\n\nHeader fields: `name` (required, lowercase-hyphens, ≤64, matches folder), `description` (required, ≤1024), optional `license`, `compatibility`, `metadata`, `allowed-tools`."
+      },
+      {
+        "source": "Shorthand rules",
+        "score": 0.602,
+        "content": "Shorthand rules > Validation rules > Every SKILL.md (`frontmatter.py`)\n\n## Every SKILL.md (`frontmatter.py`)\n\n| Id | Rule | Severity | Source |\n|---|---|---|---|\n| SK01 | Starts with a YAML header between two `---` lines, written as `key: value` fields | error | Spec |\n| SK02 | `name` and `description` exist and are text | error | Spec |\n| SK03 | `name`: 1–64 lowercase letters, digits and single hyphens, and matches its folder | error | Spec |\n| SK04 | `description` is at most 1,024 characters | error | Spec |\n| SK05 | `compatibility` is 1–500 characters; `metadata` maps text to text; unknown fields only warn | error / warning | Spec |\n| SK06 | `license` and `allowed-tools` are text | error | Spec |\n| SK07 | Claude only (optional): no \"anthropic\" or \"claude\" in names, no XML tags | error, when switched on | Anthropic guide |\n| SK08 | Body under 500 lines | warning | Spec |\n| SK09 | Safe YAML only: no duplicate keys, no aliases (`*name`), no code tags | error | Report |\n| SK10 | The description says when to use the skill (\"Use when …\") | error for created skills, warning for pasted ones | Ours |\n| SK11 | File under 100 KB | error | Ours |"
+      },
+      {
+        "source": "Anthropic skill-creator (Apache-2.0)",
+        "score": 0.599,
+        "content": "Anthropic skill-creator (Apache-2.0) > Skill Creator > Creating a skill > Write the SKILL.md\n\n### Write the SKILL.md\n\nBased on the user interview, fill in these components:\n\n- **name**: Skill identifier\n- **description**: When to trigger, what it does. This is the primary triggering mechanism - include both what the skill does AND specific contexts for when to use it. All \"when to use\" info goes here, not in the body. Note: currently Claude has a tendency to \"undertrigger\" skills -- to not use them when they'd be useful. To combat this, please make the skill descriptions a little bit \"pushy\". So for instance, instead of \"How to build a simple fast dashboard to display internal Anthropic data.\", you might write \"How to build a simple fast dashboard to display internal Anthropic data. Make sure to use this skill whenever the user mentions dashboards, data visualization, internal metrics, or wants to display any kind of company data, even if they don't explicitly ask for a 'dashboard.'\"\n- **compatibility**: Required tools, dependencies (optional, rarely needed)\n- **the rest of the skill :)**"
+      }
+    ],
+    "answer": "Keep the full body below 5,000 tokens and the `SKILL.md` under 500 lines. These are context-budget guidelines, not guarantees that length alone determines quality.",
+    "scores": {
+      "context_precision": 0.833,
+      "context_recall": 1.0,
+      "answer_relevancy": 0.633,
+      "faithfulness": 1.0,
+      "response_groundedness": 1.0
+    }
+  },
+  {
+    "id": "q5",
+    "question": "In a skillflow/v1 plan, how does a step use the output of another step?",
+    "reference": "Through a $ref binding such as steps/<id>/output#/<field>, and it may only reference earlier steps.",
+    "chunks": [
+      {
+        "source": "skillflow/v1 spec",
+        "score": 0.654,
+        "content": "skillflow/v1 spec > skillflow/v1 plan format > Step\n\n## Step\n\n| Field | Required | Type | Meaning |\n|---|---|---|---|\n| `id` | yes | string | Unique, lowercase with hyphens |\n| `skill` | yes | string | Exact name of an available or bundled skill |\n| `goal` | yes | string | What this step achieves, in one sentence |\n| `with` | yes | map | Inputs for the skill: literal values or `$ref` objects |\n| `needs` | no | list of ids | Earlier steps that must have succeeded. Default: none |\n| `when` | no | condition | Run only if true; otherwise the step is skipped |\n| `effect` | yes | enum | `read` (changes nothing), `write` (local files), `external` (sends, publishes, calls outside services) |\n| `approval` | no | bool | Ask the user before running. Required `true` for `external` |\n| `done_when` | yes | string | A check the agent can verify after the step |\n| `on_error` | no | enum | `stop` (default), `pause` (ask the user), `retry` |\n| `max_attempts` | no | int 1–3 | Only with `on_error: retry`; counts the first attempt |"
+      },
+      {
+        "source": "skillflow/v1 spec",
+        "score": 0.617,
+        "content": "skillflow/v1 spec > skillflow/v1 plan format > Top level\n\n## Top level\n\n| Field | Required | Type | Meaning |\n|---|---|---|---|\n| `schema_version` | yes | string | Always `skillflow/v1` |\n| `id` | yes | string | Same as the workflow's `name` |\n| `inputs` | yes | map | Values the user provides. Each: `type` (string, number, boolean, array, object), `required` (bool), `description`, optional `default` |\n| `steps` | yes | list | Run in the listed order |\n| `outputs` | yes | map | Final results, each a `$ref` |"
+      },
+      {
+        "source": "skillflow/v1 spec",
+        "score": 0.589,
+        "content": "skillflow/v1 spec > skillflow/v1 plan format > Conditions\n\n## Conditions\n\n```yaml\nwhen:\n  eq: [{$ref: \"steps/check/output#/passed\"}, true]\n```\n\nOnly `eq: [a, b]` and `not: <condition>` exist. A skipped step has no output, so nothing may `$ref` it unless that reader has the same condition."
+      },
+      {
+        "source": "skillflow/v1 spec",
+        "score": 0.58,
+        "content": "skillflow/v1 spec > skillflow/v1 plan format > Rules a validator checks\n\n## Rules a validator checks\n\n1. YAML parses; `schema_version` is `skillflow/v1`; no unknown keys.\n2. Step ids are unique.\n3. Every `needs` id and `$ref` points to an input or an earlier step (this also rules out cycles).\n4. `effect: external` requires `approval: true` and forbids `on_error: retry`.\n5. `max_attempts` appears only with `retry` and is 1–3.\n6. `outputs` and unconditional steps never reference a step that has a `when`.\n7. Every step has non-empty `goal` and `done_when`.\n8. Every field read with `steps/<id>/output#/<field>` is listed in the Output section of that step's skill, and every `with` key is listed in its Input section (checked against bundled sub-skills; for installed skills, against their SKILL.md when available)."
+      }
+    ],
+    "answer": "A step uses another step’s output by placing a `$ref` object in its `with` map, such as `{$ref: \"steps/check/output#/passed\"}`. The referenced step must be earlier in the plan, and the output field must be listed in that skill’s Output section.",
+    "scores": {
+      "context_precision": 0.25,
+      "context_recall": 1.0,
+      "answer_relevancy": 0.682,
+      "faithfulness": 1.0,
+      "response_groundedness": 1.0
+    }
+  },
+  {
+    "id": "q6",
+    "question": "What should an external sub-skill do so it is safe to run twice?",
+    "reference": "Check whether the action was already done, for example with a marker or an existing item with the same id or title, and skip it; and offer a preview or dry-run mode.",
+    "chunks": [
+      {
+        "source": "Sub-skill guide",
+        "score": 0.562,
+        "content": "Sub-skill guide > Writing a sub-skill > Rules for sub-skills\n\n## Rules for sub-skills\n\n- **The Output section is the contract.** Every field the workflow's plan reads from this step (`steps/<id>/output#/<field>`) must be listed in Output, with the same name. The Input fields must match the keys in that step's `with`. The workflow breaks silently if the names drift, which is why the validator checks it.\n- **One job per sub-skill.** If the procedure needs more than about eight steps, the workflow probably needs another step.\n- **Only external sub-skills touch the outside world.** A sub-skill used by a `read` or `write` step must not send, post, publish or call write APIs. Put those in their own sub-skill, used by an `external` step.\n- **External sub-skills are safe to run twice.** Before acting, check whether the action was already done (a marker in the posted text, an existing item with the same id or title) and skip it if so. Support a preview mode that shows exactly what would happen without doing it. Never ask for passwords or tokens in chat; use the connection or credentials the environment already has, and stop if there are none.\n- **Put deterministic work in a script.** Parsing files, maths and charts are more reliable as a small script in `scripts/` that the procedure runs, than as instructions the model follows by hand.\n- **Keep it short.** Most sub-skills fit in 20 to 60 lines."
+      },
+      {
+        "source": "Research report",
+        "score": 0.456,
+        "content": "Research report > Engineering Reliable Agent Skills and Workflow Skills > 3. Anatomy of a reliable SKILL.md > 3.4 Length and progressive disclosure\n\n### 3.4 Length and progressive disclosure\nThe standard recommends the full body below 5,000 tokens and SKILL.md below 500 lines. Metadata loads first, the body when activated, and resources as needed. These are context-budget guidance, not evidence that 499 lines always outperform 501 or that length alone determines quality. [S1]\n\n```text\nquery-review/\n  SKILL.md                 # routing + core procedure\n  references/postgres.md   # read only for PostgreSQL specifics\n  scripts/check_query.py   # run if present and documented\n  assets/report.md         # output template, not background reading\n  evals/evals.json          # test cases (convention, not required)\n```\n\nRecommendation: link every operationally important file directly from SKILL.md and specify the condition for reading it. Resolve paths from the skill root, use forward slashes, and execute deterministic helpers rather than reading all their source by default. Keep reference chains shallow. [S1, S2, S8, S34]"
+      },
+      {
+        "source": "Sub-skill guide",
+        "score": 0.45,
+        "content": "Sub-skill guide > Writing a sub-skill\n\n# Writing a sub-skill\n\nRead this when a workflow step needs a skill the user doesn't have. A sub-skill is a normal skill that lives inside the workflow package at `skills/<name>/SKILL.md`, so the workflow works without installing anything else."
+      },
+      {
+        "source": "Research report",
+        "score": 0.425,
+        "content": "Research report > Engineering Reliable Agent Skills and Workflow Skills > 8. Do / Don't checklists > Skills\n\n### Skills\n|Do|Don't|\n|Put capability and trigger contexts in description. [S1, S17]|Use “helps with stuff” or rely on hidden body triggers. [S2, S4]|\n|Use a concise core plus directly linked detail. [S1, S2]|Paste every manual or create nested reference mazes. [S2]|\n|Specify inputs, output examples, and validation. [S2]|Assume a nice-looking answer proves correctness. [S4, S18]|\n|Run existing deterministic helpers with documented usage. [S8]|Read giant scripts by default or reinvent them on every run. [S4, S8]|\n|Check each file's license and required dependencies. [S1, S11]|Assume a public repository grants unrestricted training/adaptation rights. [S11]|"
+      }
+    ],
+    "answer": "Before acting, it should check whether the action was already completed—such as by looking for a marker or an existing item with the same ID or title—and skip it if so. It should also support a preview mode showing exactly what it would do.",
+    "scores": {
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "answer_relevancy": 0.364,
+      "faithfulness": 1.0,
+      "response_groundedness": 1.0
+    }
+  },
+  {
+    "id": "q7",
+    "question": "What does progressive disclosure mean for skills?",
+    "reference": "Skills load in levels: the name and description are always in context, the SKILL.md body loads when the skill triggers, and bundled resources such as references, scripts and assets load only when needed.",
+    "chunks": [
+      {
+        "source": "Research report",
+        "score": 0.547,
+        "content": "Research report > Engineering Reliable Agent Skills and Workflow Skills > 3. Anatomy of a reliable SKILL.md > 3.4 Length and progressive disclosure\n\n### 3.4 Length and progressive disclosure\nThe standard recommends the full body below 5,000 tokens and SKILL.md below 500 lines. Metadata loads first, the body when activated, and resources as needed. These are context-budget guidance, not evidence that 499 lines always outperform 501 or that length alone determines quality. [S1]\n\n```text\nquery-review/\n  SKILL.md                 # routing + core procedure\n  references/postgres.md   # read only for PostgreSQL specifics\n  scripts/check_query.py   # run if present and documented\n  assets/report.md         # output template, not background reading\n  evals/evals.json          # test cases (convention, not required)\n```\n\nRecommendation: link every operationally important file directly from SKILL.md and specify the condition for reading it. Resolve paths from the skill root, use forward slashes, and execute deterministic helpers rather than reading all their source by default. Keep reference chains shallow. [S1, S2, S8, S34]"
+      },
+      {
+        "source": "Research report",
+        "score": 0.467,
+        "content": "Research report > Engineering Reliable Agent Skills and Workflow Skills > 4. Annotated real skill examples > 4.4 skill-creator — eval-driven authoring as a skill\n\n### 4.4 skill-creator — eval-driven authoring as a skill\nAdoption: 455.0K displayed installs, rank 211. License: Apache-2.0, locally verified. [S4, S5, S14]\n\nExcerpt: “Generalize from the feedback.” [S4]\n\nWhy it works: it captures intent, drafts a skill, builds test prompts, runs skill/baseline comparisons, creates assertions, grades artifacts, records timing/token metrics, and presents outputs for human review. Specialized grader, comparator, analyzer, schema, and viewer resources support progressive disclosure. [S4]\n\nIts description optimization procedure uses about 20 realistic positive/negative queries, a 60/40 train/test split, three runs per query, and up to five optimization iterations. Important limitation: selecting the best description on that held-out set reuses it for model selection; recommendation: keep a third untouched final acceptance set for your own release decision. [S4]"
+      },
+      {
+        "source": "Skill writing method",
+        "score": 0.456,
+        "content": "Skill writing method > How good skills are written (learned from real skills + the research report) > 3. Body patterns seen in the real skills\n\n## 3. Body patterns seen in the real skills\n| Pattern | Seen in | Idea |\n|---|---|---|\n| Discovery funnel | find-skills | When to use → steps 1-4 → verify quality → present → no-results fallback |\n| Plan, self-review, build, critique | frontend-design | Make a short plan first, check it against the brief, then build, then critique |\n| Decision tree + black-box scripts | webapp-testing | ASCII tree picks the path; run `--help`, don't read big scripts |\n| Eval loop | skill-creator | Draft → test prompts → compare with/without skill → grade → revise |\n| Controller with state | subagent-driven-development | Fresh worker per task, review gates, progress ledger file, stop conditions |\n\nCommon traits: short direct verbs, concrete examples, explicit stop/failure rules, a reason given for important rules, details moved to `references/` and linked with the condition for reading them."
+      },
+      {
+        "source": "Skill writing method",
+        "score": 0.455,
+        "content": "Skill writing method > How good skills are written (learned from real skills + the research report)\n\n# How good skills are written (learned from real skills + the research report)\n\nSources read directly: anthropics `skill-creator`, `frontend-design`, `webapp-testing`; vercel-labs `find-skills`; obra `subagent-driven-development`; plus `Research_Report.md`."
+      }
+    ],
+    "answer": "Progressive disclosure means loading skill content in stages: metadata first, the main body when the skill is activated, and linked resources only when needed. Keep the core procedure concise and link operationally important files from `SKILL.md`, stating when to read or run each one.",
+    "scores": {
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "answer_relevancy": 0.843,
+      "faithfulness": 0.857,
+      "response_groundedness": 1.0
+    }
+  },
+  {
+    "id": "q8",
+    "question": "Where should information about when to use a skill go?",
+    "reference": "In the description, not the body, because the description is what the agent sees when deciding whether to use the skill.",
+    "chunks": [
+      {
+        "source": "Skill writing method",
+        "score": 0.578,
+        "content": "Skill writing method > How good skills are written (learned from real skills + the research report) > 2. The description is the trigger\n\n## 2. The description is the trigger\nThe agent reads only name + description to decide whether to load the skill. So it must say WHAT it does and WHEN to use it, in the words users really say.\n- find-skills: lists the exact phrases: \"how do I do X\", \"find a skill for X\".\n- skill-creator: \"Use when users want to create a skill from scratch, edit, or optimize...\".\n- Weak: \"Helps with stuff\". Strong: capability + \"Use when...\" + one boundary (\"Not for...\")."
+      },
+      {
+        "source": "Anthropic skill-creator (Apache-2.0)",
+        "score": 0.57,
+        "content": "Anthropic skill-creator (Apache-2.0) > Skill Creator > Creating a skill > Write the SKILL.md\n\n### Write the SKILL.md\n\nBased on the user interview, fill in these components:\n\n- **name**: Skill identifier\n- **description**: When to trigger, what it does. This is the primary triggering mechanism - include both what the skill does AND specific contexts for when to use it. All \"when to use\" info goes here, not in the body. Note: currently Claude has a tendency to \"undertrigger\" skills -- to not use them when they'd be useful. To combat this, please make the skill descriptions a little bit \"pushy\". So for instance, instead of \"How to build a simple fast dashboard to display internal Anthropic data.\", you might write \"How to build a simple fast dashboard to display internal Anthropic data. Make sure to use this skill whenever the user mentions dashboards, data visualization, internal metrics, or wants to display any kind of company data, even if they don't explicitly ask for a 'dashboard.'\"\n- **compatibility**: Required tools, dependencies (optional, rarely needed)\n- **the rest of the skill :)**"
+      },
+      {
+        "source": "Anthropic skill-creator (Apache-2.0)",
+        "score": 0.562,
+        "content": "Anthropic skill-creator (Apache-2.0) > Skill Creator > Creating a skill > Skill Writing Guide\n\n### Skill Writing Guide\n\n#### Anatomy of a Skill\n\n```\nskill-name/\n├── SKILL.md (required)\n│   ├── YAML frontmatter (name, description required)\n│   └── Markdown instructions\n└── Bundled Resources (optional)\n    ├── scripts/    - Executable code for deterministic/repetitive tasks\n    ├── references/ - Docs loaded into context as needed\n    └── assets/     - Files used in output (templates, icons, fonts)\n```\n\n#### Progressive Disclosure\n\nSkills use a three-level loading system:\n1. **Metadata** (name + description) - Always in context (~100 words)\n2. **SKILL.md body** - In context whenever skill triggers (<500 lines ideal)\n3. **Bundled resources** - As needed (unlimited, scripts can execute without loading)\n\nThese word counts are approximate and you can feel free to go longer if needed.\n\n**Key patterns:**\n- Keep SKILL.md under 500 lines; if you're approaching this limit, add an additional layer of hierarchy along with clear pointers about where the model using the skill should go next to follow up.\n- Reference files clearly from SKILL.md with guidance on when to read them\n- For large reference files (>300 lines), include a table of contents\n\n**Domain organization**: When a skill supports multiple domains/frameworks, organize by variant:\n```\ncloud-deploy/\n├── SKILL.md (workflow + selection)\n└── references/\n    ├── aws.md\n    ├── gcp.md\n    └── azure.md\n```\nClaude reads only the relevant reference file.\n\n#### Principle of Lack of Surprise\n\nThis goes without saying, but skills must not contain malware, exploit code, or any content that could compromise system security. A skill's contents should not surprise the user in their intent if described. Don't go along with requests to create misleading skills or skills designed to facilitate unauthorized access, data exfiltration, or other malicious activities. Things like a \"roleplay as an XYZ\" are OK though.\n\n#### Writing Patterns\n\nPrefer using the imperative form in instructions.\n\n**Defining output formats** - You can do it like this:\n```markdown\n## Report structure\nALWAYS use this exact template:\n# [Title]\n## Executive summary\n## Key findings\n## Recommendations\n```\n\n**Examples pattern** - It's useful to include examples. You can format them like this (but if \"Input\" and \"Output\" are in the examples you might want to deviate a little):\n```markdown\n## Commit message format\n**Example 1:**\nInput: Added user authentication with JWT tokens\nOutput: feat(auth): implement JWT-based authentication\n```"
+      },
+      {
+        "source": "Skill writing method",
+        "score": 0.555,
+        "content": "Skill writing method > How good skills are written (learned from real skills + the research report) > 6. Don'ts\n\n## 6. Don'ts\nVague descriptions; triggers hidden only in the body; giant manuals; unreferenced files; examples that break their own output format; claiming success without a check; copying text from a skill with a restrictive license (the Anthropic `pdf` skill)."
+      }
+    ],
+    "answer": "Put all “when to use” information in the skill’s **description**. It’s the primary trigger the agent reads to decide whether to load the skill, so include what it does and the specific contexts or user phrases that should activate it.",
+    "scores": {
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "answer_relevancy": 0.799,
+      "faithfulness": 1.0,
+      "response_groundedness": 1.0
+    }
+  },
+  {
+    "id": "q9",
+    "question": "How does the approved Slack posting skill avoid posting the same weekly report twice?",
+    "reference": "It adds a stable marker for the report period and searches the channel for an existing post with that marker before posting; if one exists it returns that post instead of posting again. It also offers a preview mode.",
+    "chunks": [
+      {
+        "source": "Approved example: weekly-shopify-sales-report/skills/post-slack-sales-report",
+        "score": 0.668,
+        "content": "Approved example: weekly-shopify-sales-report/skills/post-slack-sales-report > Post Slack Sales Report > Rules\n\n## Rules\n\n- Never retry a failed post automatically or create duplicates on reruns.\n- Do not post to a different channel or alter the report content beyond formatting.\n- Never request credentials in chat; stop if the connected Slack account lacks access."
+      },
+      {
+        "source": "Approved example: weekly-shopify-sales-report/skills/post-slack-sales-report",
+        "score": 0.631,
+        "content": "Approved example: weekly-shopify-sales-report/skills/post-slack-sales-report\n\n---\nname: post-slack-sales-report\ndescription: >-\n  Previews or posts the weekly sales chart and summary to a Slack channel. Use\n  when called as the posting step of weekly-shopify-sales-report.\n---"
+      },
+      {
+        "source": "Approved example: weekly-shopify-sales-report/skills/post-slack-sales-report",
+        "score": 0.628,
+        "content": "Approved example: weekly-shopify-sales-report/skills/post-slack-sales-report > Post Slack Sales Report > Procedure\n\n## Procedure\n\n1. Verify the Slack connection, destination, image file, and summary. Prepare a post with the summary, attached chart, and a stable marker such as `Shopify weekly report: <period_start> to <period_end>`.\n2. Search the destination for an existing post with that exact report-period marker. If one exists, return its identifier/status without posting again.\n3. In preview mode, show the exact channel, text, attachment, and period marker without publishing.\n4. Otherwise, after the workflow controller obtains user approval, post once and capture Slack's confirmation and message identifier."
+      },
+      {
+        "source": "Approved example: weekly-shopify-sales-report/skills/post-slack-sales-report",
+        "score": 0.616,
+        "content": "Approved example: weekly-shopify-sales-report/skills/post-slack-sales-report > Post Slack Sales Report\n\n# Post Slack Sales Report\n\nTakes a chart, summary, report dates, channel, and preview setting; returns post status."
+      }
+    ],
+    "answer": "It searches the destination channel for an existing post with the exact report-period marker, such as `Shopify weekly report: <period_start> to <period_end>`. If found, it returns that post’s identifier and status instead of posting again; it also never automatically retries failed posts.",
+    "scores": {
+      "context_precision": 0.333,
+      "context_recall": 1.0,
+      "answer_relevancy": 0.478,
+      "faithfulness": 1.0,
+      "response_groundedness": 1.0
+    }
+  },
+  {
+    "id": "q10",
+    "question": "What does on_error: pause mean in a skillflow/v1 step?",
+    "reference": "The workflow pauses and asks the user, instead of stopping (the default) or retrying.",
+    "chunks": [
+      {
+        "source": "skillflow/v1 spec",
+        "score": 0.513,
+        "content": "skillflow/v1 spec > skillflow/v1 plan format > Step\n\n## Step\n\n| Field | Required | Type | Meaning |\n|---|---|---|---|\n| `id` | yes | string | Unique, lowercase with hyphens |\n| `skill` | yes | string | Exact name of an available or bundled skill |\n| `goal` | yes | string | What this step achieves, in one sentence |\n| `with` | yes | map | Inputs for the skill: literal values or `$ref` objects |\n| `needs` | no | list of ids | Earlier steps that must have succeeded. Default: none |\n| `when` | no | condition | Run only if true; otherwise the step is skipped |\n| `effect` | yes | enum | `read` (changes nothing), `write` (local files), `external` (sends, publishes, calls outside services) |\n| `approval` | no | bool | Ask the user before running. Required `true` for `external` |\n| `done_when` | yes | string | A check the agent can verify after the step |\n| `on_error` | no | enum | `stop` (default), `pause` (ask the user), `retry` |\n| `max_attempts` | no | int 1–3 | Only with `on_error: retry`; counts the first attempt |"
+      },
+      {
+        "source": "Research report",
+        "score": 0.486,
+        "content": "Research report > Engineering Reliable Agent Skills and Workflow Skills > 6. Recommended workflow YAML profile: skillflow/v1 > 6.4 State machine, retries, approvals, and failure handling\n\n### 6.4 State machine, retries, approvals, and failure handling\nProposed states: pending → ready → awaiting_approval/running → succeeded, skipped, failed, or blocked. Log run ID, workflow version/digest, step ID, attempt, input digest, output artifact/hash, timestamps, status, and approval receipt. Persist the ledger before launching dependents; do not infer completion from an agent's reassuring prose. [S4, S16]\n\nRetry only named transient error codes, such as timeout or rate_limit, with bounded attempts and exponential delay backoff_seconds × 2^(attempt−1). max_attempts includes the first attempt. Schema-invalid output is a validation failure, not a network retry. Invalid inputs, missing tools, rejected approval, or an unknown outcome of an external write must not trigger blind retries. These policies adapt the documented distinction between retries, recovery, and blockers. [S16, S24]\n\nBefore every external-write, resolve the exact target and payload, display them, and obtain an approval receipt bound to their digest. Approval denial/cancel stops the run; edited payload/target requires fresh approval. Persist before dispatch and reconcile an uncertain result before retrying. Idempotency keys help only if the underlying tool honors them; unsupported idempotency means no automatic write retries. This is a proposed stronger application policy, inspired by protected-environment gates rather than claimed as an Agent Skills feature. [S1, S21, S24]\n\non_error: stop marks failure and blocks descendants; pause persists the error and asks for missing information or intervention. Do not add a generic continue-on-error in v1: it complicates validity and creates misleading partial-success outputs. Recovery/compensation subworkflows can be added in a later version, with their own approvals. [S16, S24, S25]"
+      },
+      {
+        "source": "skillflow/v1 spec",
+        "score": 0.452,
+        "content": "skillflow/v1 spec > skillflow/v1 plan format > Rules a validator checks\n\n## Rules a validator checks\n\n1. YAML parses; `schema_version` is `skillflow/v1`; no unknown keys.\n2. Step ids are unique.\n3. Every `needs` id and `$ref` points to an input or an earlier step (this also rules out cycles).\n4. `effect: external` requires `approval: true` and forbids `on_error: retry`.\n5. `max_attempts` appears only with `retry` and is 1–3.\n6. `outputs` and unconditional steps never reference a step that has a `when`.\n7. Every step has non-empty `goal` and `done_when`.\n8. Every field read with `steps/<id>/output#/<field>` is listed in the Output section of that step's skill, and every `with` key is listed in its Input section (checked against bundled sub-skills; for installed skills, against their SKILL.md when available)."
+      },
+      {
+        "source": "skillflow/v1 spec",
+        "score": 0.433,
+        "content": "skillflow/v1 spec > skillflow/v1 plan format > Left out on purpose (from the report's full profile)\n\n## Left out on purpose (from the report's full profile)\n\nPer-skill JSON Schemas, a skills registry with paths and pins, parallel `dag` mode, timeouts, backoff, idempotency keys, and approval digests. They need a real runtime to mean anything. Add them when the project gets a LangGraph executor."
+      }
+    ],
+    "answer": "`on_error: pause` persists the error and asks the user for missing information or intervention. It pauses the workflow rather than continuing past the failure.",
+    "scores": {
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "answer_relevancy": 0.758,
+      "faithfulness": 0.667,
+      "response_groundedness": 1.0
+    }
+  },
+  {
+    "id": "q11",
+    "question": "How should you test whether a skill's description triggers correctly?",
+    "reference": "Use realistic should-trigger and should-not-trigger queries, especially near-misses; skill-creator uses about 20 queries, a 60/40 train/test split and several runs per query.",
+    "chunks": [
+      {
+        "source": "Skill writing method",
+        "score": 0.65,
+        "content": "Skill writing method > How good skills are written (learned from real skills + the research report) > 2. The description is the trigger\n\n## 2. The description is the trigger\nThe agent reads only name + description to decide whether to load the skill. So it must say WHAT it does and WHEN to use it, in the words users really say.\n- find-skills: lists the exact phrases: \"how do I do X\", \"find a skill for X\".\n- skill-creator: \"Use when users want to create a skill from scratch, edit, or optimize...\".\n- Weak: \"Helps with stuff\". Strong: capability + \"Use when...\" + one boundary (\"Not for...\")."
+      },
+      {
+        "source": "Anthropic skill-creator (Apache-2.0)",
+        "score": 0.63,
+        "content": "Anthropic skill-creator (Apache-2.0) > Skill Creator > Description Optimization > How skill triggering works\n\n### How skill triggering works\n\nUnderstanding the triggering mechanism helps design better eval queries. Skills appear in Claude's `available_skills` list with their name + description, and Claude decides whether to consult a skill based on that description. The important thing to know is that Claude only consults skills for tasks it can't easily handle on its own — simple, one-step queries like \"read this PDF\" may not trigger a skill even if the description matches perfectly, because Claude can handle them directly with basic tools. Complex, multi-step, or specialized queries reliably trigger skills when the description matches.\n\nThis means your eval queries should be substantive enough that Claude would actually benefit from consulting a skill. Simple queries like \"read file X\" are poor test cases — they won't trigger skills regardless of description quality."
+      },
+      {
+        "source": "Anthropic skill-creator (Apache-2.0)",
+        "score": 0.574,
+        "content": "Anthropic skill-creator (Apache-2.0) > Skill Creator > Description Optimization > Step 1: Generate trigger eval queries\n\n### Step 1: Generate trigger eval queries\n\nCreate 20 eval queries — a mix of should-trigger and should-not-trigger. Save as JSON:\n\n```json\n[\n  {\"query\": \"the user prompt\", \"should_trigger\": true},\n  {\"query\": \"another prompt\", \"should_trigger\": false}\n]\n```\n\nThe queries must be realistic and something a Claude Code or Claude.ai user would actually type. Not abstract requests, but requests that are concrete and specific and have a good amount of detail. For instance, file paths, personal context about the user's job or situation, column names and values, company names, URLs. A little bit of backstory. Some might be in lowercase or contain abbreviations or typos or casual speech. Use a mix of different lengths, and focus on edge cases rather than making them clear-cut (the user will get a chance to sign off on them).\n\nBad: `\"Format this data\"`, `\"Extract text from PDF\"`, `\"Create a chart\"`\n\nGood: `\"ok so my boss just sent me this xlsx file (its in my downloads, called something like 'Q4 sales final FINAL v2.xlsx') and she wants me to add a column that shows the profit margin as a percentage. The revenue is in column C and costs are in column D i think\"`\n\nFor the **should-trigger** queries (8-10), think about coverage. You want different phrasings of the same intent — some formal, some casual. Include cases where the user doesn't explicitly name the skill or file type but clearly needs it. Throw in some uncommon use cases and cases where this skill competes with another but should win.\n\nFor the **should-not-trigger** queries (8-10), the most valuable ones are the near-misses — queries that share keywords or concepts with the skill but actually need something different. Think adjacent domains, ambiguous phrasing where a naive keyword match would trigger but shouldn't, and cases where the query touches on something the skill does but in a context where another tool is more appropriate.\n\nThe key thing to avoid: don't make should-not-trigger queries obviously irrelevant. \"Write a fibonacci function\" as a negative test for a PDF skill is too easy — it doesn't test anything. The negative cases should be genuinely tricky."
+      },
+      {
+        "source": "Skill writing method",
+        "score": 0.556,
+        "content": "Skill writing method > How good skills are written (learned from real skills + the research report) > 3. Body patterns seen in the real skills\n\n## 3. Body patterns seen in the real skills\n| Pattern | Seen in | Idea |\n|---|---|---|\n| Discovery funnel | find-skills | When to use → steps 1-4 → verify quality → present → no-results fallback |\n| Plan, self-review, build, critique | frontend-design | Make a short plan first, check it against the brief, then build, then critique |\n| Decision tree + black-box scripts | webapp-testing | ASCII tree picks the path; run `--help`, don't read big scripts |\n| Eval loop | skill-creator | Draft → test prompts → compare with/without skill → grade → revise |\n| Controller with state | subagent-driven-development | Fresh worker per task, review gates, progress ledger file, stop conditions |\n\nCommon traits: short direct verbs, concrete examples, explicit stop/failure rules, a reason given for important rules, details moved to `references/` and linked with the condition for reading them."
+      }
+    ],
+    "answer": "Create about 20 realistic eval queries: 8–10 that should trigger the skill and 8–10 tricky near-misses that should not. Make them concrete and varied, then test whether the description causes the skill to be selected; avoid simple one-step prompts, since they may not trigger a skill even when the description fits.",
+    "scores": {
+      "context_precision": 0.333,
+      "context_recall": 0.5,
+      "answer_relevancy": 0.495,
+      "faithfulness": 1.0,
+      "response_groundedness": 0.5
+    }
+  },
+  {
+    "id": "q12",
+    "question": "Which licence does Anthropic's skill-creator skill use?",
+    "reference": "Apache License 2.0.",
+    "chunks": [
+      {
+        "source": "Anthropic skill-creator (Apache-2.0)",
+        "score": 0.662,
+        "content": "Anthropic skill-creator (Apache-2.0) > Skill Creator > Creating a skill\n\n## Creating a skill"
+      },
+      {
+        "source": "Anthropic skill-creator (Apache-2.0)",
+        "score": 0.661,
+        "content": "Anthropic skill-creator (Apache-2.0)\n\n---\nname: skill-creator\ndescription: Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.\n---"
+      },
+      {
+        "source": "Research report",
+        "score": 0.607,
+        "content": "Research report > Engineering Reliable Agent Skills and Workflow Skills > 2. Adoption rankings and source register > S5 — skill-creator license\n\n### S5 — skill-creator license\nURL: https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/LICENSE.txt\n\nType: Local license. Popularity: N/A. Accessed/measured: 2026-12-09. License: Apache-2.0."
+      },
+      {
+        "source": "Anthropic skill-creator (Apache-2.0)",
+        "score": 0.59,
+        "content": "Anthropic skill-creator (Apache-2.0) > Skill Creator\n\n# Skill Creator\n\nA skill for creating new skills and iteratively improving them.\n\nAt a high level, the process of creating a skill goes like this:\n\n- Decide what you want the skill to do and roughly how it should do it\n- Write a draft of the skill\n- Create a few test prompts and run claude-with-access-to-the-skill on them\n- Help the user evaluate the results both qualitatively and quantitatively\n  - While the runs happen in the background, draft some quantitative evals if there aren't any (if there are some, you can either use as is or modify if you feel something needs to change about them). Then explain them to the user (or if they already existed, explain the ones that already exist)\n  - Use the `eval-viewer/generate_review.py` script to show the user the results for them to look at, and also let them look at the quantitative metrics\n- Rewrite the skill based on feedback from the user's evaluation of the results (and also if there are any glaring flaws that become apparent from the quantitative benchmarks)\n- Repeat until you're satisfied\n- Expand the test set and try again at larger scale\n\nYour job when using this skill is to figure out where the user is in this process and then jump in and help them progress through these stages. So for instance, maybe they're like \"I want to make a skill for X\". You can help narrow down what they mean, write a draft, write the test cases, figure out how they want to evaluate, run all the prompts, and repeat.\n\nOn the other hand, maybe they already have a draft of the skill. In this case you can go straight to the eval/iterate part of the loop.\n\nOf course, you should always be flexible and if the user is like \"I don't need to run a bunch of evaluations, just vibe with me\", you can do that instead.\n\nThen after the skill is done (but again, the order is flexible), you can also run the skill description improver, which we have a whole separate script for, to optimize the triggering of the skill.\n\nCool? Cool."
+      }
+    ],
+    "answer": "Anthropic’s skill-creator skill uses the Apache-2.0 license.",
+    "scores": {
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "answer_relevancy": 0.943,
+      "faithfulness": 1.0,
+      "response_groundedness": 1.0
+    }
+  }
+]

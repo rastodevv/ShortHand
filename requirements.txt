@@ -6,3 +6,4 @@ pydantic>=2.14,<3
 langchain>=1.5,<2
 langchain-openai>=1.8,<2
 python-dotenv>=1.2,<2
+psycopg[binary]>=3.3,<3.4

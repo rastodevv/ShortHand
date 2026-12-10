@@ -1,0 +1,62 @@
+[
+  {
+    "id": "q1",
+    "question": "What is the maximum length of a skill's description?",
+    "reference": "A skill's description can be at most 1,024 characters (rule SK04 in the Agent Skills specification)."
+  },
+  {
+    "id": "q2",
+    "question": "Which characters are allowed in a skill's name?",
+    "reference": "Lowercase letters, digits and single hyphens, 1 to 64 characters, not starting or ending with a hyphen, and the name must match its folder (SK03)."
+  },
+  {
+    "id": "q3",
+    "question": "Why must an external workflow step never retry automatically?",
+    "reference": "Because a retry could perform the action twice, for example posting or publishing twice, so external steps need approval and must not use on_error: retry (WF4)."
+  },
+  {
+    "id": "q4",
+    "question": "How long should the body of a SKILL.md be?",
+    "reference": "Keep the SKILL.md body under about 500 lines and roughly 5,000 tokens, moving extra detail into referenced files."
+  },
+  {
+    "id": "q5",
+    "question": "In a skillflow/v1 plan, how does a step use the output of another step?",
+    "reference": "Through a $ref binding such as steps/<id>/output#/<field>, and it may only reference earlier steps."
+  },
+  {
+    "id": "q6",
+    "question": "What should an external sub-skill do so it is safe to run twice?",
+    "reference": "Check whether the action was already done, for example with a marker or an existing item with the same id or title, and skip it; and offer a preview or dry-run mode."
+  },
+  {
+    "id": "q7",
+    "question": "What does progressive disclosure mean for skills?",
+    "reference": "Skills load in levels: the name and description are always in context, the SKILL.md body loads when the skill triggers, and bundled resources such as references, scripts and assets load only when needed."
+  },
+  {
+    "id": "q8",
+    "question": "Where should information about when to use a skill go?",
+    "reference": "In the description, not the body, because the description is what the agent sees when deciding whether to use the skill."
+  },
+  {
+    "id": "q9",
+    "question": "How does the approved Slack posting skill avoid posting the same weekly report twice?",
+    "reference": "It adds a stable marker for the report period and searches the channel for an existing post with that marker before posting; if one exists it returns that post instead of posting again. It also offers a preview mode."
+  },
+  {
+    "id": "q10",
+    "question": "What does on_error: pause mean in a skillflow/v1 step?",
+    "reference": "The workflow pauses and asks the user, instead of stopping (the default) or retrying."
+  },
+  {
+    "id": "q11",
+    "question": "How should you test whether a skill's description triggers correctly?",
+    "reference": "Use realistic should-trigger and should-not-trigger queries, especially near-misses; skill-creator uses about 20 queries, a 60/40 train/test split and several runs per query."
+  },
+  {
+    "id": "q12",
+    "question": "Which licence does Anthropic's skill-creator skill use?",
+    "reference": "Apache License 2.0."
+  }
+]

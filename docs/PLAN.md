@@ -101,7 +101,13 @@ Django reads these tables through unmanaged models and keeps its own built-in ta
   - No AI calls: $0.
 - **Done when:** the migrations apply cleanly to an empty project, and the RLS tests pass.
 
-## Phase 5: RAG and RAGAS evaluation ☐
+## Phase 5: RAG and RAGAS evaluation ☑
+
+_Done 2026-12-10:_
+- _`api/rag/`: knowledge from 23 openly licensed sources in 356 chunks (one per table row), stored in pgvector; hybrid search (meaning, plus keywords for exact terms); a GPT-6 Luna reranker; a `search_knowledge` tool for the agent, limited to 3 searches per job._
+- _RAGAS over 5 runs: Context Precision 73% → 97%, Context Recall 88% → 92%, Answer Relevancy 63% → 76%, Faithfulness 93% → 94%, Groundedness 96% → 100% (`docs/research/phase5-rag/`)._
+- _Comparisons: Shorthand's output is 93% similar in meaning to Claude using our method (84% to Claude's default) and passes all 4 rule checks. It has all 8 workflow features, against 1 of 8 (plus 4 partly) for `antigravity-workflows` (`docs/research/phase5-compare/`)._
+- _Total spent: about $0.10._
 **Goal:** the agent writes from retrieved, citable knowledge, and we can measure it.
 - Chunk and embed the knowledge (research report, rules, writing method, skillflow spec, approved example skills) into Supabase pgvector.
 - `search_knowledge` tool for the agent.
@@ -118,7 +124,18 @@ Django reads these tables through unmanaged models and keeps its own built-in ta
 - Fixed task lists per scenario (the table in `SPEC.md`).
 - `run_job(job_id)` inside the streaming request, with sub-skills written as parallel async calls; the `jobs` table with TTL expiry, priority and `/resume`.
 - The button steps as API actions.
-- **Done when:** a test client shows tokens and ticked tasks arriving live.
+- **Durable execution:** a job survives a closed tab, a logout, an API failure or a server restart.
+  - Save progress after every step: LangGraph's Postgres checkpointer for the agent loop, and each draft file saved to the job as soon as it is written.
+  - Retry from the last saved step: short waits between tries, a limit on attempts, and `expires_at` (TTL) so a broken job can't retry forever. After the limit, the job is marked `failed`, and it doesn't count against the quota.
+  - Deliver, then notify: save to Storage and `generations` first, then tell the user. A user who logged out finds the result on My skills (optionally by email).
+  - No double work: finished steps are never re-run, so no tokens are spent twice and the quota is counted once, on delivery.
+  - Recovery: unfinished jobs that haven't expired resume after a restart or at login, in priority order.
+  - Tests that fake each failure: a dropped connection, an API timeout mid-agent, a server restart and an expired job.
+- **Explain it to me:** at the end of the phase, the AI explains the logic of durable execution and how it was built. It walks through the code: checkpointing, the retry path, deliver-then-notify and recovery, with the key code shown and explained.
+- **Done when:**
+  - a test client shows tokens and ticked tasks arriving live;
+  - every faked failure resumes or ends cleanly;
+  - I've had the walkthrough.
 
 ## Phase 7: Accounts, quotas and saved work ☐
 **Goal:** real users, with limits and history.

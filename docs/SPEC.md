@@ -195,6 +195,12 @@ A public page that explains why Shorthand skills are good:
 
 **What's retrieved:** the knowledge the agent writes from: the research report, our rules, `SKILL_WRITING_METHOD.md`, the skillflow spec, and approved example skills. Split into chunks and stored in **Supabase pgvector**. The agent gets a `search_knowledge(query)` tool and cites what it used.
 
+**As built (Phase 5):**
+- chunks follow headings, and every table row is its own chunk;
+- search is hybrid: vector, plus keywords for exact terms only;
+- a GPT-6 Luna reranker keeps the best 4 of 15 candidates;
+- the agent can search at most 3 times per job.
+
 **RAGAS evaluation** in its own file (`api/eval/ragas_eval.py`):
 
 | Metric | Measures |

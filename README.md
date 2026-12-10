@@ -34,6 +34,17 @@ Row-level security tests run against that database, inside transactions that are
 $env:RUN_DB_TESTS = "1"; .venv\Scripts\python -m pytest tests/db
 ```
 
+## RAG and evaluation
+
+```powershell
+.venv\Scripts\python -m api.rag.cli ingest                       # load the knowledge base (re-runs skip unchanged files)
+.venv\Scripts\python -m api.rag.cli search "how do skills post safely?"
+.venv\Scripts\python -m api.eval.ragas_eval run6 --rerank         # RAGAS (real calls, ~$0.02)
+.venv\Scripts\python -m api.eval.compare                          # similarity to Claude's skills
+```
+
+The evaluation tools need `requirements-eval.txt` (it explains a two-step install). Results are in `docs/research/phase5-rag/` and `docs/research/phase5-compare/`.
+
 ## Checks
 
 ```powershell
@@ -50,6 +61,8 @@ $env:RUN_DB_TESTS = "1"; .venv\Scripts\python -m pytest tests/db
 | `api/agent/` | The LangChain agent: planner, tools, session limits, runner, cost estimate, command-line runner |
 | `api/validate/` | All skill and workflow rules, in plain Python (listed in [`docs/RULES.md`](docs/RULES.md)) |
 | `api/package.py` | Delivery: `.md` for a single skill, `.zip` for a workflow |
+| `api/rag/` | Knowledge base: chunking, pgvector storage, hybrid search, reranker |
+| `api/eval/` | RAGAS evaluation and the comparison with Claude's skills |
 | `web/` | Django settings, page routes and templates |
 | `supabase/` | SQL migrations (tables, RLS, Storage) and the Supabase CLI config |
 | `tests/` | pytest tests (`tests/db/` runs against the database, opt-in) |

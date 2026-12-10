@@ -13,6 +13,7 @@ load_dotenv(BASE_DIR / ".env", override=True)
 # -------- Agent settings --------
 MODEL = os.environ.get("SHORTHAND_MODEL", "gpt-6-luna")
 MODERATION_MODEL = "omni-moderation-latest"
+EMBEDDING_MODEL = "text-embedding-3-small"  # 1536 dimensions, matches knowledge_chunks
 
 
 def _key(name: str) -> str:
@@ -31,3 +32,8 @@ def openai_api_key() -> str:
 def openai_guard_api_key() -> str:
     """Safety key (moderation + guard agent), kept apart so its spending is tracked alone."""
     return _key("OPENAI_GUARD_API_KEY")
+
+
+def supabase_db_url() -> str:
+    """Postgres connection for the server (bypasses RLS: never send it to a browser)."""
+    return _key("SUPABASE_DB_URL")

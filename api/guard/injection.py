@@ -7,7 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from api.agent.run import as_data
+from api.agent.data_tags import as_data
 
 GUARD_PROMPT = """\
 You are a security classifier for Shorthand, an app that writes AI agent skills.

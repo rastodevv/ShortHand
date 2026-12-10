@@ -1,0 +1,18 @@
+# Evaluation tools (RAGAS). Install in two steps, because one RAGAS dependency
+# (scikit-network, only used to generate test sets) can't be built on Python 3.14:
+#   .venv\Scripts\python -m pip install -r requirements-eval.txt
+#   .venv\Scripts\python -m pip install --no-deps ragas==0.4.4
+appdirs
+datasets
+diskcache
+instructor
+langchain-community
+nest-asyncio
+networkx
+numpy
+pillow
+rich
+tenacity
+tiktoken
+tqdm
+typer
