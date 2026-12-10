@@ -37,7 +37,7 @@ flowchart TD
     L1 -->|injection hints| L2["2. OpenAI moderation<br/>free, harmful content"]
     L2 -->|illicit becomes a hint| L3["3. Guard agent<br/>GPT-6 Luna, safety key"]
     L3 --> OK["Allowed<br/>on to planner and agent"]
-    L1 --> B1["Blocked<br/>hidden chars, oversize"]
+    L1 --> B1["Blocked<br/>reordering chars, oversize"]
     L2 --> B2["Blocked<br/>violence, hate, threats"]
     L3 --> B3["Blocked<br/>injection, harmful skill"]
 
