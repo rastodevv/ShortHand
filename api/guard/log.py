@@ -5,7 +5,8 @@ from datetime import UTC, datetime
 
 from api.config import BASE_DIR
 
-# shortcut: a local JSON-lines file; Phase 4 replaces it with the flagged_requests table.
+# shortcut: a local JSON-lines file; Phase 6 writes to the flagged_requests table instead,
+# once the server talks to the database.
 LOG_FILE = BASE_DIR / "logs" / "flagged.jsonl"
 
 

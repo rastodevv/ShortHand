@@ -19,6 +19,21 @@ Phases 2–5 have no UI yet. This runs one job with **real, billed model calls**
 
 It shows the plan and asks before running. Results, plus a `report.json` with time, tokens and estimated cost, are saved in `out/` (git-ignored).
 
+## Database (Supabase)
+
+Migrations live in `supabase/migrations/`. Apply them to the project in `SUPABASE_DB_URL` (see `.env.example`):
+
+```powershell
+npx supabase db push --dry-run "--remote=$env:SUPABASE_DB_URL"
+npx supabase db push "--remote=$env:SUPABASE_DB_URL"
+```
+
+Row-level security tests run against that database, inside transactions that are rolled back:
+
+```powershell
+$env:RUN_DB_TESTS = "1"; .venv\Scripts\python -m pytest tests/db
+```
+
 ## Checks
 
 ```powershell
@@ -36,7 +51,8 @@ It shows the plan and asks before running. Results, plus a `report.json` with ti
 | `api/validate/` | All skill and workflow rules, in plain Python (listed in [`docs/RULES.md`](docs/RULES.md)) |
 | `api/package.py` | Delivery: `.md` for a single skill, `.zip` for a workflow |
 | `web/` | Django settings, page routes and templates |
-| `tests/` | pytest tests |
+| `supabase/` | SQL migrations (tables, RLS, Storage) and the Supabase CLI config |
+| `tests/` | pytest tests (`tests/db/` runs against the database, opt-in) |
 | `skills/workflow-creator/` | Our workflow-writing skill: the agent's instructions for workflows, with its YAML spec and test cases |
 | `docs/` | Spec, plan, design brief and requirements |
 | `docs/research/` | The deep-research report our rules come from, and the workflow-creator test results |

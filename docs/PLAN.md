@@ -67,7 +67,9 @@ It's wired in before planning. 143 tests on fakes. Real evaluation on 23 labelle
 - Adversarial tests: injection inside a pasted SKILL.md, "ignore your rules" messages, requests for malicious skills.
 - **Done when:** the adversarial test set is blocked, and normal requests still pass.
 
-## Phase 4: Database schema and security ☐
+## Phase 4: Database schema and security ☑
+
+_Done 2026-12-10, without Docker: migrations in `supabase/migrations/` are applied to the Supabase development project with `npx supabase db push --remote=<SUPABASE_DB_URL>`. The 18 RLS tests (`tests/db/`, opt-in with `RUN_DB_TESTS=1`) all passed against it, and each rolls back, so the database stays empty. Writing blocked requests to `flagged_requests` instead of `logs/flagged.jsonl` happens in Phase 6, when the server writes to the database._
 **Goal:** every table the app needs, built from SQL migrations, with row-level security (RLS) tested.
 
 **Decided:** Supabase owns the database:
@@ -93,11 +95,11 @@ Django reads these tables through unmanaged models and keeps its own built-in ta
 - Keys: the service-role key is used by the server only and never sent to the browser.
 - Indexes: jobs by status, priority and `expires_at`; a vector index on `knowledge_chunks`.
 - Tests:
-  - run against the local Supabase (`supabase start`, needs Docker);
+  - run against the Supabase development project (Docker isn't needed), each inside a rolled-back transaction;
   - two test users prove user A can't read user B's rows or files;
   - an admin can read everything.
   - No AI calls: $0.
-- **Done when:** `supabase db reset` rebuilds the whole schema from migrations, and the RLS tests pass.
+- **Done when:** the migrations apply cleanly to an empty project, and the RLS tests pass.
 
 ## Phase 5: RAG and RAGAS evaluation ☐
 **Goal:** the agent writes from retrieved, citable knowledge, and we can measure it.
