@@ -7,6 +7,8 @@ If a check can't run, the request is blocked: safety fails closed.
 from dataclasses import dataclass, field
 
 from langchain_core.callbacks import get_usage_metadata_callback
+from langchain_core.language_models import BaseChatModel
+from openai import OpenAI
 
 from api.guard.injection import guard
 from api.guard.log import log_blocked
@@ -27,14 +29,17 @@ class SafetyResult:
 
 
 # -------- Entry point --------
-def check_input(request: str, documents: dict[str, str], moderation_client, guard_model):
+def check_input(
+    request: str, documents: dict[str, str], moderation_client: OpenAI, guard_model: BaseChatModel
+) -> SafetyResult:
     texts = [request, *documents.values()]
 
     def blocked(layer: str, reasons: list[str], flags: list[str], usage=None) -> SafetyResult:
         log_blocked(layer, reasons, flags, request, list(documents))
         return SafetyResult(False, layer, reasons, flags, usage or {})
 
-    blocks, flags = precheck(texts)
+    sources = {"your message": request} | {f"pasted skill {n}": t for n, t in documents.items()}
+    blocks, flags = precheck(sources)
     if blocks:
         return blocked("precheck", blocks, flags)
 
@@ -45,7 +50,11 @@ def check_input(request: str, documents: dict[str, str], moderation_client, guar
     hard = [c for c in categories if c.split("/")[0] not in ESCALATE]
     if hard:
         return blocked("moderation", [f"flagged as: {', '.join(hard)}"], flags)
-    flags += [f"moderation flagged as {c} (decide: defensive or harmful?)" for c in categories]
+    flags = flags + [
+        f"moderation flagged '{c}'. This may be defensive security work or real harm: "
+        "judge by intent."
+        for c in categories
+    ]
 
     with get_usage_metadata_callback() as usage:
         try:

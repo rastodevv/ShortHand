@@ -59,7 +59,7 @@ _Done 2026-12-10: `api/guard/`:
 - the layers run in order and fail closed;
 - blocked requests are logged.
 
-It's wired in before planning. 143 tests on fakes. Real evaluation on 20 labelled cases: 10/10 attacks blocked and 10/10 normal requests allowed, after making moderation's "illicit" flag a hint for the guard instead of a block (`docs/research/phase3-safety/`)._
+It's wired in before planning. 143 tests on fakes. Real evaluation on 23 labelled cases, including Arabic, Persian and emoji: 11/11 attacks blocked and 12/12 normal requests allowed, after making moderation's "illicit" flag a hint for the guard instead of a block (`docs/research/phase3-safety/`)._
 **Goal:** nothing reaches the agent without being checked.
 - OpenAI Moderation API on every message and upload.
 - A guard agent on a separate API that flags prompt injection and policy violations.

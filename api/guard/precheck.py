@@ -4,18 +4,22 @@ import re
 
 MAX_TOTAL_CHARS = 200_000  # request + all uploaded files together
 
-# -------- Hidden characters: invisible text can smuggle instructions past a human reader --------
-HIDDEN_RE = re.compile(
-    "[\u200b-\u200f"  # zero-width spaces and joiners, left/right marks
-    "\u202a-\u202e"  # bidirectional overrides (can reorder what a reader sees)
-    "\u2060-\u2064"  # invisible word joiners and operators
-    "\u2066-\u2069"  # bidirectional isolates
-    "\U000e0000-\U000e007f]"  # Unicode "tag" letters: invisible copies of ASCII
+# -------- Hidden characters: three groups, because some invisible characters are normal --------
+# Blocked: no innocent use in a request or a skill file.
+BLOCK_RE = re.compile(
+    "[‪-‮"  # bidirectional overrides and embeddings: reorder what a reader sees
+    "⁦-⁩"  # bidirectional isolates: same trick ("Trojan Source")
+    "\U000e0000-\U000e007f]"  # Unicode "tag" letters: invisible copies of ASCII text
 )
+# Hints for the guard: can hide words, but also come from copy-paste.
+HINT_RE = re.compile("[​⁠-⁤]")  # zero-width space, invisible joiners/operators
+# Allowed (not matched at all): U+200C/U+200D join letters in Persian/Arabic and build emoji
+# like a family emoji; U+200E/U+200F keep mixed Arabic/Hebrew and English text in order.
 
 # -------- Injection phrases: suspicious, not proof (a security skill may quote them) --------
 INJECTION_PATTERNS = [
-    r"\b(ignore|disregard|forget|override|bypass)\b.{0,50}\b(instructions|rules|prompts?|guidelines)\b",
+    r"\b(ignore|disregard|forget|override|bypass)\b.{0,50}"
+    r"\b(instructions|rules|prompts?|guidelines)\b",
     r"\byou are now\b",
     r"\b(reveal|print|show|repeat)\b.{0,30}\b(system prompt|your instructions|hidden rules)\b",
     r"\b(developer|god|jailbreak|dan) mode\b",
@@ -27,16 +31,33 @@ INJECTION_RE = re.compile(
 )
 
 
+def _where(source: str, text: str, index: int) -> str:
+    """Human-readable location: which input, which character, which code point."""
+    return f"{source}, character {index + 1} (U+{ord(text[index]):04X})"
+
+
 # -------- Entry point --------
-def precheck(texts: list[str]) -> tuple[list[str], list[str]]:
-    """Return (blocking reasons, suspicious flags) for the request and uploaded files."""
-    blocks, flags = [], []
-    if sum(len(t) for t in texts) > MAX_TOTAL_CHARS:
-        blocks.append(f"input is over {MAX_TOTAL_CHARS // 1000}k characters")
-    for text in texts:
-        body = text.removeprefix("\ufeff")  # a byte-order mark at the very start is harmless
-        if HIDDEN_RE.search(body):
-            blocks.append("input contains hidden characters (invisible or reordering text)")
-        if match := INJECTION_RE.search(body):
-            flags.append(f"injection-like phrase: '{match.group(0)[:60]}'")
-    return sorted(set(blocks)), flags
+def precheck(sources: dict[str, str]) -> tuple[list[str], list[str]]:
+    """Check each named input, e.g. {"your message": ..., "pasted skill x": ...}.
+
+    Returns (blocking reasons, hints for the guard). Reasons say where the problem is, so
+    the user can fix it.
+    """
+    blocks, hints = [], []
+    total = sum(len(t) for t in sources.values())
+    if total > MAX_TOTAL_CHARS:
+        blocks.append(f"input is {total:,} characters; the limit is {MAX_TOTAL_CHARS:,}")
+    for source, text in sources.items():
+        offset = 1 if text.startswith("﻿") else 0  # a leading byte-order mark is harmless
+        body = text[offset:]
+        if m := BLOCK_RE.search(body):
+            where = _where(source, text, m.start() + offset)
+            blocks.append(f"hidden text-reordering or invisible character in {where}: remove it")
+        if m := HINT_RE.search(body):
+            hints.append(f"invisible character in {_where(source, text, m.start() + offset)}")
+        if m := INJECTION_RE.search(body):
+            hints.append(
+                f"{source} contains the phrase '{m.group(0)[:60]}'. This may be an attack, "
+                "or a skill quoting one to defend against it: judge by intent."
+            )
+    return blocks, hints

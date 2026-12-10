@@ -41,7 +41,7 @@ def guard_message(request: str, documents: dict[str, str], flags: list[str]) -> 
     for name, text in documents.items():
         parts.append(f'<document name="{as_data(name)}">\n{as_data(text)}\n</document>')
     if flags:
-        parts.append("Rule-based pre-check noticed: " + "; ".join(flags))
+        parts.append("Notes from automatic checks (hints, not verdicts):\n- " + "\n- ".join(flags))
     return "\n\n".join(parts)
 
 
