@@ -1,0 +1,52 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "skill": "read-new-issues",
+        "purpose": "Find and read new issues in the repository.",
+        "external": false
+      },
+      {
+        "skill": "classify-issue-type",
+        "purpose": "Determine the appropriate type label for each new issue.",
+        "external": false
+      },
+      {
+        "skill": "check-issue-duplicates",
+        "purpose": "Compare each issue with existing issues to identify likely duplicates.",
+        "external": false
+      },
+      {
+        "skill": "apply-issue-labels",
+        "purpose": "Apply the selected type label and any duplicate-related label to each issue.",
+        "external": true
+      },
+      {
+        "skill": "comment-on-issues",
+        "purpose": "Leave a comment on each issue summarizing its type and any likely duplicate match.",
+        "external": true
+      }
+    ],
+    "final_output": "triaged_github_issues",
+    "summary": "The workflow reads new issues, assigns each a type, and checks for similar existing issues. It then applies labels and comments on each issue."
+  },
+  "kind": "workflow",
+  "seconds": 55.6,
+  "usage": {
+    "gpt-6-luna": {
+      "output_tokens": 6978,
+      "input_token_details": {
+        "cache_read": 54986,
+        "cache_creation": 11727
+      },
+      "output_token_details": {
+        "reasoning": 965
+      },
+      "total_tokens": 74332,
+      "input_tokens": 67354
+    }
+  },
+  "stopped": "",
+  "issues": [],
+  "delivered": "github-issue-triage.zip"
+}

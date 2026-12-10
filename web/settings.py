@@ -6,7 +6,8 @@ from pathlib import Path
 # -------- Core: paths, secrets and debug mode --------
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = os.environ.get("DEBUG", "true").lower() == "true"
-SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-insecure-key" if DEBUG else "")
+# "or": an empty SECRET_KEY= line in .env counts as not set
+SECRET_KEY = os.environ.get("SECRET_KEY") or ("dev-only-insecure-key" if DEBUG else "")
 if not SECRET_KEY:
     raise RuntimeError("SECRET_KEY must be set when DEBUG is false")
 

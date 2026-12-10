@@ -36,7 +36,9 @@ _Done 2026-12-09: `api/validate/` (header rules SK01–SK11, plan rules WF1–WF
 - Adversarial tests: broken YAML, huge files, path tricks in file names, duplicate keys.
 - **Done when:** every rule has a passing and a failing test.
 
-## Phase 2: The agent ☐
+## Phase 2: The agent ☑
+
+_Done 2026-12-10: `api/agent/` (LangChain `create_agent` with get_guide, write_file, validate and finish; fix limit and step cap enforced in code; planner; command-line runner) plus `.env.example`. 103 tests on a fake model. Real runs on `gpt-6-luna`: all 3 cases delivered valid packages with 0 warnings, in 47–87 s, for about $0.02 in total (`docs/research/phase2-runs/`)._
 **Goal:** a request goes in, and a validated skill or workflow comes out (from the command line, no UI).
 - LangChain tool-calling agent with `get_guide`, `write_file`, `validate`, `finish`.
 - The fixed decisions in code:
@@ -56,7 +58,39 @@ _Done 2026-12-09: `api/validate/` (header rules SK01–SK11, plan rules WF1–WF
 - Adversarial tests: injection inside a pasted SKILL.md, "ignore your rules" messages, requests for malicious skills.
 - **Done when:** the adversarial test set is blocked, and normal requests still pass.
 
-## Phase 4: RAG and RAGAS evaluation ☐
+## Phase 4: Database schema and security ☐
+**Goal:** every table the app needs, built from SQL migrations, with row-level security (RLS) tested.
+
+**Decided:** Supabase owns the database:
+- SQL migrations in `supabase/migrations/`;
+- Supabase Auth for accounts;
+- real RLS policies.
+
+Django reads these tables through unmanaged models and keeps its own built-in tables out of the way. Both servers verify the user's Supabase login token on every request.
+
+- Tables:
+  - `profiles` (role: user or admin);
+  - `jobs` (step, status, priority, `expires_at`, attempts);
+  - `generations` (each delivered skill or workflow, plus its Storage path);
+  - `quota_usage`;
+  - `flagged_requests`;
+  - `knowledge_chunks` (pgvector).
+- RLS:
+  - users read only their own `jobs` and `generations`;
+  - admins read everything;
+  - `quota_usage`, `flagged_requests` and `knowledge_chunks` are server-only;
+  - all writes go through the server.
+- Storage: a private bucket for the `.md` and `.zip` files, with per-user folder policies.
+- Keys: the service-role key is used by the server only and never sent to the browser.
+- Indexes: jobs by status, priority and `expires_at`; a vector index on `knowledge_chunks`.
+- Tests:
+  - run against the local Supabase (`supabase start`, needs Docker);
+  - two test users prove user A can't read user B's rows or files;
+  - an admin can read everything.
+  - No AI calls: $0.
+- **Done when:** `supabase db reset` rebuilds the whole schema from migrations, and the RLS tests pass.
+
+## Phase 5: RAG and RAGAS evaluation ☐
 **Goal:** the agent writes from retrieved, citable knowledge, and we can measure it.
 - Chunk and embed the knowledge (research report, rules, writing method, skillflow spec, approved example skills) into Supabase pgvector.
 - `search_knowledge` tool for the agent.
@@ -67,7 +101,7 @@ _Done 2026-12-09: `api/validate/` (header rules SK01–SK11, plan rules WF1–WF
 - Benchmark: one of our generated workflows against a hand-written one (made in a later chat) or a well-known open-source workflow.
 - **Done when:** the RAGAS report and the benchmark comparison exist as files.
 
-## Phase 5: Streaming API and live task list ☐
+## Phase 6: Streaming API and live task list ☐
 **Goal:** the experience the user sees, served over the API.
 - An endpoint that streams tokens (delta events) and task-list updates.
 - Fixed task lists per scenario (the table in `SPEC.md`).
@@ -75,14 +109,14 @@ _Done 2026-12-09: `api/validate/` (header rules SK01–SK11, plan rules WF1–WF
 - The button steps as API actions.
 - **Done when:** a test client shows tokens and ticked tasks arriving live.
 
-## Phase 6: Accounts, quotas and saved work ☐
+## Phase 7: Accounts, quotas and saved work ☐
 **Goal:** real users, with limits and history.
-- Supabase Auth: sign-up, verification email, password reset.
+- Supabase Auth flows (sign-up, verification email, password reset), on the Phase 4 tables.
 - Quotas: 1 skill per day, 1 workflow every 3 days. Revisit with real cost numbers.
 - Saved copies: "My skills / My workflows" for the user, and an admin review page for me, together with flagged requests.
 - **Done when:** a test user hits the quota correctly, and I can see their saved skills.
 
-## Phase 7: Frontend ☐
+## Phase 8: Frontend ☐
 **Goal:** the site, designed on purpose and never built blind.
 - Follow `reference/design-method/`:
   - brief (`DESIGN.md`) and references;
@@ -95,21 +129,21 @@ _Done 2026-12-09: `api/validate/` (header rules SK01–SK11, plan rules WF1–WF
 - Frontend tests with npm, if a framework is used.
 - **Done when:** every page works on desktop and phone, in both themes, and passes the XSS scan.
 
-## Phase 8: Standards page and research paper ☐
+## Phase 9: Standards page and research paper ☐
 **Goal:** show why Shorthand skills are good.
 - Turn the research report into a readable paper.
 - Standards page: the rules with their sources, scores as percentages (validation pass rates, RAGAS, the benchmark), and why the skills work in other AI tools.
 - A small gallery of ready-made skills (for example, token-efficient prompting for Claude).
 - **Done when:** the page is live, and every number on it links to a file that produced it.
 
-## Phase 9: Operations and deployment ☐
+## Phase 10: Operations and deployment ☐
 **Goal:** run safely in public.
 - TTL-based fallback: jobs and requests expire after their TTL (no infinite loops), and crash recovery resumes in priority order.
 - Deploy: Vercel, and wherever Phase 0 put the workers.
 - Spending caps on every API key, rate limits per IP, error monitoring.
 - **Done when:** the live site survives a simulated model outage by serving cached pages.
 
-## Phase 10: Share it ☐
+## Phase 11: Share it ☐
 **Goal:** turn the project into CV and LinkedIn material.
 - Write the LinkedIn post from `LINKEDIN_NOTES.md`.
 - Update the CV and portfolio:

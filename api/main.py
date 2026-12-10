@@ -2,6 +2,8 @@
 
 import os
 
+import api.config  # noqa: E402, F401  (loads .env before Django reads its settings)
+
 # -------- Django setup: must run before Django's ASGI app is created --------
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "web.settings")
 

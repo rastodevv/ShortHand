@@ -1,0 +1,47 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "skill": "deep-research",
+        "purpose": "Research the topic and gather reliable facts and sources for the blog post.",
+        "external": false
+      },
+      {
+        "skill": "seo-content-writer",
+        "purpose": "Write a blog post using the research and SEO best practices.",
+        "external": false
+      },
+      {
+        "skill": "seo-audit",
+        "purpose": "Audit the draft and provide pass or fail results with notes.",
+        "external": false
+      },
+      {
+        "skill": "wordpress",
+        "purpose": "Only if the audit passes, format and publish the post to WordPress; if it fails, stop and return the audit notes without publishing.",
+        "external": true
+      }
+    ],
+    "final_output": "audited_published_blog_post_or_audit_notes",
+    "summary": "The workflow researches a topic, writes a blog post, and checks it with an SEO audit. If it passes, the post is formatted and published to WordPress; if it fails, publishing stops and the audit notes are returned."
+  },
+  "kind": "workflow",
+  "seconds": 86.6,
+  "usage": {
+    "gpt-6-luna": {
+      "output_tokens": 8967,
+      "total_tokens": 137194,
+      "input_token_details": {
+        "cache_creation": 13886,
+        "cache_read": 113686
+      },
+      "output_token_details": {
+        "reasoning": 3390
+      },
+      "input_tokens": 128227
+    }
+  },
+  "stopped": "",
+  "issues": [],
+  "delivered": "research-write-audit-publish.zip"
+}

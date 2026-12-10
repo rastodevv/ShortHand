@@ -1,0 +1,57 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "skill": "friday-schedule",
+        "purpose": "Start the workflow every Friday.",
+        "external": true
+      },
+      {
+        "skill": "export-shopify-orders",
+        "purpose": "Export the relevant Shopify orders as a CSV for the reporting period.",
+        "external": false
+      },
+      {
+        "skill": "rank-products-by-revenue",
+        "purpose": "Calculate product revenue from the CSV and select the top 10 products.",
+        "external": false
+      },
+      {
+        "skill": "create-revenue-bar-chart",
+        "purpose": "Make a bar chart showing revenue for the top 10 products.",
+        "external": false
+      },
+      {
+        "skill": "write-sales-summary",
+        "purpose": "Write a short summary of the results and key takeaways.",
+        "external": false
+      },
+      {
+        "skill": "post-slack-sales-report",
+        "purpose": "Post the chart and summary to the #sales Slack channel.",
+        "external": true
+      }
+    ],
+    "final_output": "weekly_sales_report",
+    "summary": "Every Friday, the workflow exports Shopify orders, ranks products by revenue, and creates a chart of the top 10. It adds a short summary and posts the report to #sales on Slack."
+  },
+  "kind": "workflow",
+  "seconds": 47.2,
+  "usage": {
+    "gpt-6-luna": {
+      "output_tokens": 5669,
+      "output_token_details": {
+        "reasoning": 1068
+      },
+      "input_token_details": {
+        "cache_creation": 10429,
+        "cache_read": 25244
+      },
+      "input_tokens": 36354,
+      "total_tokens": 42023
+    }
+  },
+  "stopped": "",
+  "issues": [],
+  "delivered": "weekly-shopify-sales-report.zip"
+}

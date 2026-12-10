@@ -164,6 +164,18 @@ Flagged requests are logged for my review in the admin view.
 ## Accounts, limits and saved work
 
 - **Accounts:** Supabase Auth (email sign-up, verification and password reset emails).
+- **Database:** Postgres tables built from SQL migrations, with row-level security:
+
+  | Table | Holds | Who can read |
+  |---|---|---|
+  | `profiles` | role (user/admin) | own row; admins all |
+  | `jobs` | step, status, priority, `expires_at`, attempts | owner; admins |
+  | `generations` | each delivered skill or workflow, plus its Storage path | owner; admins |
+  | `quota_usage` | counted requests per user per day | server only |
+  | `flagged_requests` | what the safety check blocked, and why | admins only |
+  | `knowledge_chunks` | RAG text and embeddings (pgvector) | server only |
+
+  All writes go through the server. Files live in a private Storage bucket, with per-user folder policies.
 - **Quotas (starting point):** 1 single skill per day, 1 workflow every 3 days, per account. Revisit after measuring the real cost per request.
 - **Failed requests don't count** toward the quota.
 - **Saved copies:** every generated skill and workflow is stored (Supabase Postgres for metadata and files in Supabase Storage):
@@ -241,12 +253,13 @@ Check exact LangChain and RAGAS function names against the installed versions; t
 | Similarity to Claude | **Show, as a percentage, how close our skills are to Claude's:** Anthropic's published skills and skills made by Claude's `skill-creator` for the same tasks (see RAG and evaluation). |
 | Name | **Shorthand.** Shorthand packs long speech into a few strokes that expand back into the full meaning; a skill does the same for AI instructions. A craft name, not AI marketing. |
 | Project location | **A new, clean folder `shorthand/`** with git. This folder stays as the research archive. |
+| Database ownership | **Supabase owns the schema:** SQL migrations in `supabase/migrations/`, Supabase Auth, and real RLS policies. Django uses unmanaged models; both servers verify the Supabase login token. Built in PLAN.md Phase 4. |
 | Budget | **$8 total AI spending cap.** Tests use fake (mocked) model responses by default; real calls only for small, pre-estimated eval runs. |
 | Where background workers run | **No separate workers in V1 (decided 2026-12-09).** The streaming request runs the job (`run_job(job_id)`); independent sub-skills and the guard check run as parallel async calls inside it. A Supabase `jobs` table stores step, status, priority, `expires_at` and attempts after every step: this enforces the TTL rules, and `/resume` continues a crashed job from its last saved step. If Phase 2 shows jobs near Vercel's per-request time limit, the same `run_job` moves to a worker host reading the same table. |
 
 ## Points to decide before building
 
-None open. To verify before Phase 5: Vercel's current per-request time limit on the free plan, and whether Supabase's free tier pauses idle projects.
+None open. To verify before Phase 6: Vercel's current per-request time limit on the free plan (Phase 2 jobs took 47–87 s), and whether Supabase's free tier pauses idle projects.
 
 ## Built so far (before the app)
 

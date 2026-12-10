@@ -1,19 +1,22 @@
 """Expectations: the delivered workflow must do what the approved plan promised (EX1-EX3)."""
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from api.validate.issues import Issue
 
 
 # -------- Plan: what the user approved in step 2 of the flow --------
 class PlannedStep(BaseModel):
-    skill: str
-    external: bool = False  # acts on the outside world (send, publish, comment...)
+    skill: str = Field(description="kebab-case skill name, e.g. 'notes-cleaner'")
+    purpose: str = Field("", description="one plain sentence: what this step does")
+    external: bool = Field(
+        False, description="true if it sends, posts, publishes or changes anything outside"
+    )
 
 
 class Plan(BaseModel):
     steps: list[PlannedStep]
-    final_output: str
+    final_output: str = Field(description="snake_case name of the final result")
 
 
 # -------- Entry point: compare the approved plan with the workflow's YAML plan --------
