@@ -34,6 +34,18 @@ Row-level security tests run against that database, inside transactions that are
 $env:RUN_DB_TESTS = "1"; .venv\Scripts\python -m pytest tests/db
 ```
 
+## API
+
+All endpoints need a Supabase login token (`Authorization: Bearer <token>`). Long steps stream Server-Sent Events: `tasks` (the list), `task` (one tick), `token` (live model output), `plan`, `blocked`, `result` and `error`.
+
+| Endpoint | Does |
+|---|---|
+| `POST /api/jobs` `{request, pasted}` | Safety check, then the plan |
+| `POST /api/jobs/{id}/run` `{kind, pasted}` | The user's Single/Workflow choice, then the agent |
+| `POST /api/jobs/{id}/resume` | Continue an interrupted job (max 3 attempts, expires after 15 min) |
+| `GET /api/jobs/{id}` | Status |
+| `GET /api/jobs/{id}/download` | The `.md` or `.zip` |
+
 ## RAG and evaluation
 
 ```powershell
@@ -60,6 +72,8 @@ The evaluation tools need `requirements-eval.txt` (it explains a two-step instal
 | `api/config.py` | Settings from `.env` |
 | `api/agent/` | The LangChain agent: planner, tools, session limits, runner, cost estimate, command-line runner |
 | `api/validate/` | All skill and workflow rules, in plain Python (listed in [`docs/RULES.md`](docs/RULES.md)) |
+| `api/routes.py`, `api/auth.py` | The job API (streaming) and the Supabase sign-in check |
+| `api/flow/`, `api/jobs/` | Live task lists and streaming; jobs in Supabase (TTL, attempts, resume) |
 | `api/package.py` | Delivery: `.md` for a single skill, `.zip` for a workflow |
 | `api/rag/` | Knowledge base: chunking, pgvector storage, hybrid search, reranker |
 | `api/eval/` | RAGAS evaluation and the comparison with Claude's skills |

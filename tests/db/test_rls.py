@@ -182,3 +182,30 @@ def test_unsafe_skill_names_are_rejected_by_the_database(cur):
             " values (%s, 'single', '../etc', 'x')",
             (A,),
         )
+
+
+# -------- Review I1: every table in public must have RLS on --------
+def test_every_public_table_has_rls(cur):
+    # New tables get full access for anon and authenticated by default; RLS is what blocks it.
+    cur.execute(
+        "select relname from pg_class"
+        " where relnamespace = 'public'::regnamespace and relkind = 'r' and not relrowsecurity"
+    )
+    assert cur.fetchall() == []
+
+
+# -------- Review I2: old blocked requests are deleted, recent ones kept --------
+def test_old_flagged_requests_are_deleted(cur):
+    cur.execute(
+        "insert into public.flagged_requests (user_id, layer, reasons, request_start, created_at)"
+        " values (%s, 'guard', '{old}', 'x', now() - interval '100 days')",
+        (A,),
+    )
+    cur.execute("select public.delete_old_flagged_requests(90)")
+    assert cur.fetchone()[0] >= 1
+    assert count(cur, "select count(*) from public.flagged_requests where user_id = %s", (B,)) == 1
+
+
+def test_users_cannot_run_the_retention_function(cur):
+    as_user(cur, A)
+    assert denied(cur, "select public.delete_old_flagged_requests(0)")

@@ -229,7 +229,7 @@ Compare them on the same validation rules and the same test requests.
 
 ## Operations
 
-- **Background work:** the streaming request runs the job itself; independent steps (sub-skills, the guard check) run as parallel async calls. Progress is saved to the Supabase `jobs` table after every step (see Decisions log).
+- **Background work:** the streaming request runs the job itself. The safety check and the plan run **one after the other, on purpose**: the planner must never see text the safety check blocks. Sub-skills are written in parallel when the model sends several tool calls at once (LangGraph runs them together); the app doesn't force it. Progress is saved to the Supabase `jobs` table after every step (see Decisions log).
 - **TTL-based fallback:** every job and every request carries a time-to-live:
   - a job past its TTL is stopped and marked expired, so outdated requests can't loop or retry forever;
   - after a crash or restart, the queue drops expired jobs and resumes the rest in priority order, oldest paid-for (counted) work first.
@@ -262,7 +262,7 @@ Check exact LangChain and RAGAS function names against the installed versions; t
 | Development database | **The Supabase cloud project is the development database (no Docker).** Migrations are applied with `npx supabase db push`, and RLS tests run in rolled-back transactions. A separate project is used for the public launch. |
 | Database ownership | **Supabase owns the schema:** SQL migrations in `supabase/migrations/`, Supabase Auth, and real RLS policies. Django uses unmanaged models; both servers verify the Supabase login token. Built in PLAN.md Phase 4. |
 | Budget | **$8 total AI spending cap.** Tests use fake (mocked) model responses by default; real calls only for small, pre-estimated eval runs. |
-| Where background workers run | **No separate workers in V1 (decided 2026-12-09).** The streaming request runs the job (`run_job(job_id)`); independent sub-skills and the guard check run as parallel async calls inside it. A Supabase `jobs` table stores step, status, priority, `expires_at` and attempts after every step: this enforces the TTL rules, and `/resume` continues a crashed job from its last saved step. If Phase 2 shows jobs near Vercel's per-request time limit, the same `run_job` moves to a worker host reading the same table. |
+| Where background workers run | **No separate workers in V1 (decided 2026-12-09).** The streaming request runs the job (`stream_job`), with the safety check first, then the plan, then the agent; sub-skills run in parallel when the model batches its tool calls. A Supabase `jobs` table stores step, status, priority, `expires_at` and attempts after every step: this enforces the TTL rules, and `/resume` continues a crashed job from its last saved step. If Phase 2 shows jobs near Vercel's per-request time limit, the same `run_job` moves to a worker host reading the same table. |
 
 ## Points to decide before building
 

@@ -37,3 +37,12 @@ def openai_guard_api_key() -> str:
 def supabase_db_url() -> str:
     """Postgres connection for the server (bypasses RLS: never send it to a browser)."""
     return _key("SUPABASE_DB_URL")
+
+
+def supabase_url() -> str:
+    return _key("SUPABASE_URL").rstrip("/")
+
+
+def supabase_anon_key() -> str:
+    """Public key: safe in the browser, RLS decides what it can read."""
+    return _key("SUPABASE_ANON_KEY")

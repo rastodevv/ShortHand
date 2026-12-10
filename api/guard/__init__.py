@@ -30,12 +30,18 @@ class SafetyResult:
 
 # -------- Entry point --------
 def check_input(
-    request: str, documents: dict[str, str], moderation_client: OpenAI, guard_model: BaseChatModel
+    request: str,
+    documents: dict[str, str],
+    moderation_client: OpenAI,
+    guard_model: BaseChatModel,
+    log=log_blocked,
 ) -> SafetyResult:
+    """`log(layer, reasons, flags, request, document_names)` records a block; the API passes
+    one that writes to the flagged_requests table, the command line uses a local file."""
     texts = [request, *documents.values()]
 
     def blocked(layer: str, reasons: list[str], flags: list[str], usage=None) -> SafetyResult:
-        log_blocked(layer, reasons, flags, request, list(documents))
+        log(layer, reasons, flags, request, list(documents))
         return SafetyResult(False, layer, reasons, flags, usage or {})
 
     sources = {"your message": request} | {f"pasted skill {n}": t for n, t in documents.items()}

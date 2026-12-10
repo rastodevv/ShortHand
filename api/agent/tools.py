@@ -81,7 +81,11 @@ def make_tools(session: Session, search=None) -> list:
         if session.searches >= MAX_SEARCHES:
             return f"Refused: the {MAX_SEARCHES} searches for this job are used up."
         session.searches += 1
-        return _format_results(search(query))
+        try:
+            results = search(query)
+        except Exception:  # search is an extra: never let it end the job (review B1)
+            return "Knowledge search is unavailable right now. Continue with the guide."
+        return _format_results(results)
 
     tools = [get_guide, write_file, validate, finish]
     return tools + [search_knowledge] if search else tools

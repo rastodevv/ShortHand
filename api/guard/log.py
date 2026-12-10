@@ -5,8 +5,8 @@ from datetime import UTC, datetime
 
 from api.config import BASE_DIR
 
-# shortcut: a local JSON-lines file; Phase 6 writes to the flagged_requests table instead,
-# once the server talks to the database.
+# Used by the command line. The API writes to the flagged_requests table instead
+# (JobStore.log_flagged).
 LOG_FILE = BASE_DIR / "logs" / "flagged.jsonl"
 
 

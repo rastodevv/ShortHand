@@ -66,26 +66,36 @@ def _package(session: Session) -> tuple[str, bytes]:
     return package_workflow(main, session.created())
 
 
-# -------- Entry point --------
-def run_job(session: Session, model, search=None) -> Result:
-    """Raises ValueError before any model call if the user must paste or fix a skill first."""
+# -------- Shared by run_job (command line) and stream_job (API) --------
+def prepare(session: Session, model, search=None):
+    """Check pasted skills, then build the agent and its first message.
+
+    Raises ValueError before any model call if the user must paste or fix a skill first.
+    """
     if missing := missing_pasted(session.plan, session.pasted):
         raise ValueError(f"paste the skills you already have: {', '.join(missing)}")
     if bad := check_pasted(session.pasted):
         raise ValueError("; ".join(f"{i.where}: {i.message}" for i in bad))
-
     agent = create_agent(model, make_tools(session, search), system_prompt=SYSTEM_PROMPT)
-    message = {"role": "user", "content": user_message(session)}
-    stopped, start = "", time.monotonic()
-    with get_usage_metadata_callback() as usage:
-        try:
-            agent.invoke({"messages": [message]}, {"recursion_limit": STEP_LIMIT})
-        except GraphRecursionError:
-            stopped = f"step limit ({STEP_LIMIT}) reached"
+    return agent, {"messages": [{"role": "user", "content": user_message(session)}]}
 
-    issues = session.issues()  # final check by the app, whatever the agent claimed
-    result = Result(dict(session.files), issues, seconds=time.monotonic() - start)
-    result.usage, result.stopped = dict(usage.usage_metadata), stopped
+
+def finish(session: Session, seconds: float, usage: dict, stopped: str) -> Result:
+    """Final check by the app, whatever the agent claimed; only valid output is packaged."""
+    issues = session.issues()
+    result = Result(dict(session.files), issues, seconds=seconds, usage=usage, stopped=stopped)
     if not errors(issues):
         result.filename, result.package = _package(session)
     return result
+
+
+# -------- Entry point (command line) --------
+def run_job(session: Session, model, search=None) -> Result:
+    agent, start_input = prepare(session, model, search)
+    stopped, start = "", time.monotonic()
+    with get_usage_metadata_callback() as usage:
+        try:
+            agent.invoke(start_input, {"recursion_limit": STEP_LIMIT})
+        except GraphRecursionError:
+            stopped = f"step limit ({STEP_LIMIT}) reached"
+    return finish(session, time.monotonic() - start, dict(usage.usage_metadata), stopped)

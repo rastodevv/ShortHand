@@ -25,13 +25,29 @@ def build_search(conn=None, reranker=None):
     With a reranker model, CANDIDATES chunks are fetched and the reranker keeps the best 4.
     """
     try:
-        conn = conn or psycopg.connect(supabase_db_url(), autocommit=True)
+        url = supabase_db_url()
     except RuntimeError:
         return None
     embed = build_embeddings().embed_query
+    holder = {"conn": conn}
+
+    def find(query: str, k: int) -> list[dict]:
+        # Reopen the connection when the server has dropped it (review B2): a long-lived
+        # connection goes stale when idle, and every later search would fail.
+        for attempt in (1, 2):
+            current = holder["conn"]
+            if current is None or current.closed or current.broken:
+                holder["conn"] = current = psycopg.connect(url, autocommit=True)
+            try:
+                return search(current, embed, query, k=k)
+            except psycopg.OperationalError:
+                holder["conn"] = None
+                if attempt == 2:
+                    raise
+
     if reranker is None:
-        return lambda query: search(conn, embed, query)
-    return lambda query: rerank(reranker, query, search(conn, embed, query, k=CANDIDATES))
+        return lambda query: find(query, 4)
+    return lambda query: rerank(reranker, query, find(query, CANDIDATES))
 
 
 def main() -> int:

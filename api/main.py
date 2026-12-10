@@ -7,13 +7,31 @@ import api.config  # noqa: E402, F401  (loads .env before Django reads its setti
 # -------- Django setup: must run before Django's ASGI app is created --------
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "web.settings")
 
+from contextlib import asynccontextmanager  # noqa: E402
+
 from django.core.asgi import get_asgi_application  # noqa: E402
 from fastapi import FastAPI  # noqa: E402
 
+from api.routes import open_store, router  # noqa: E402
+
 django_app = get_asgi_application()
 
+
+# -------- Startup: recover jobs a crash left running (TTL + priority rules) --------
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
+        with open_store() as store:
+            interrupted = store.recover_after_crash()
+        print(f"Recovered {len(interrupted)} interrupted job(s); they can be resumed.")
+    except RuntimeError:  # no database configured (e.g. a fresh checkout): nothing to recover
+        pass
+    yield
+
+
 # -------- API routes: everything under /api --------
-app = FastAPI(title="Shorthand API")
+app = FastAPI(title="Shorthand API", lifespan=lifespan)
+app.include_router(router)
 
 
 @app.get("/api/health")

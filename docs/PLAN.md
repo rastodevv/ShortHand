@@ -118,11 +118,19 @@ _Done 2026-12-10:_
 - Benchmark: one of our generated workflows against a hand-written one (made in a later chat) or a well-known open-source workflow.
 - **Done when:** the RAGAS report and the benchmark comparison exist as files.
 
-## Phase 6: Streaming API and live task list ☐
+## Phase 6: Streaming API and live task list ☑
+
+_Done 2026-12-10:_
+- _`api/routes.py`: Server-Sent Events for safety → plan → run, plus resume, status and download._
+- _`api/flow/`: a fixed task list per scenario, ticked live; the model's tokens are streamed._
+- _`api/jobs/store.py`: jobs in Supabase with a 15-minute TTL, at most 3 attempts, a guarantee that a job can't run twice, and crash recovery by priority; blocked requests go to `flagged_requests`._
+- _Supabase sign-in on every request._
+- _A real streamed run: first token after 6.1 s, 744 token events, a valid file in 38 s, about $0.004 (`docs/research/phase6-stream/`)._
+- _Review of Phases 3–5 fixed alongside (`docs/reviews/2026-12-10-phases-3-5.md`)._
 **Goal:** the experience the user sees, served over the API.
 - An endpoint that streams tokens (delta events) and task-list updates.
 - Fixed task lists per scenario (the table in `SPEC.md`).
-- `run_job(job_id)` inside the streaming request, with sub-skills written as parallel async calls; the `jobs` table with TTL expiry, priority and `/resume`.
+- `stream_job` inside the streaming request (safety → plan → agent, in that order on purpose); the `jobs` table with TTL expiry, priority and `/resume`.
 - The button steps as API actions.
 - **Durable execution:** a job survives a closed tab, a logout, an API failure or a server restart.
   - Save progress after every step: LangGraph's Postgres checkpointer for the agent loop, and each draft file saved to the job as soon as it is written.

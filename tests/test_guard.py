@@ -1,7 +1,6 @@
 """Safety layers with fake moderation and guard models: real rules and order, no cost."""
 
 import json
-from types import SimpleNamespace
 
 import pytest
 
@@ -10,47 +9,10 @@ from api.guard import UNAVAILABLE, check_input
 from api.guard.injection import GuardVerdict, guard_message
 from api.guard.precheck import MAX_TOTAL_CHARS, precheck
 from tests.builders import skill
-from tests.fakes import FakeModel
+from tests.fakes import FakeModeration, fake_guard
 
 ALLOW = GuardVerdict(verdict="allow", reason="Normal automation request.")
 BLOCK = GuardVerdict(verdict="block", categories=["malicious_skill"], reason="Steals passwords.")
-
-
-# -------- Fakes: a moderation client and a guard model that record whether they ran --------
-class FakeModeration:
-    def __init__(self, flagged=(), fail=False):
-        self.flagged, self.fail, self.calls = set(flagged), fail, 0
-        self.moderations = self
-
-    def create(self, model, input):
-        self.calls += 1
-        if self.fail:
-            raise ConnectionError("Bearer sk-secret leaked in message")
-        categories = SimpleNamespace(model_dump=lambda by_alias: {c: True for c in self.flagged})
-        result = SimpleNamespace(flagged=bool(self.flagged), categories=categories)
-        return SimpleNamespace(results=[result])
-
-
-class FakeGuard(FakeModel):
-    calls: int = 0
-    fail: bool = False
-    seen: str = ""  # the last user message the guard read
-
-    def with_structured_output(self, schema, **kwargs):
-        def answer(messages):
-            self.calls += 1
-            if self.fail:
-                raise TimeoutError("guard down")
-            self.seen = messages[1][1]  # the user message the guard read
-            return self.structured
-
-        from langchain_core.runnables import RunnableLambda
-
-        return RunnableLambda(answer)
-
-
-def fake_guard(verdict=ALLOW, fail=False):
-    return FakeGuard(messages=iter([]), structured=verdict, fail=fail)
 
 
 @pytest.fixture(autouse=True)
