@@ -14,12 +14,16 @@
 .wf-label {
   position: absolute;
   transform: translateY(-50%);
+  font-family: var(--mono);
   font-size: 11px;
   line-height: 14px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--fg);
+}
+.wf-writing {
+  color: var(--signal);
 }
 .wf-yours {
   color: var(--muted);

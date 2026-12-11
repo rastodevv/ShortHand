@@ -3,7 +3,8 @@
   position: sticky;
   top: 0;
   z-index: 2;
-  background: var(--bg);
+  background: var(--panel);
+  backdrop-filter: blur(6px);
   height: var(--strip-h);
   display: flex;
   align-items: center;
@@ -19,9 +20,17 @@
   align-items: center;
   min-height: 44px;
 }
+.strip-name {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 22px;
+}
 .strip-nav {
   display: flex;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  font-family: var(--mono);
+  font-size: 13px;
 }
 .strip-nav a {
   color: var(--muted);

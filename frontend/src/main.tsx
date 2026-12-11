@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { Cursor } from './components/Cursor'
 import { ScrollRail, SmoothScroll } from './components/Scroll'
+import { Starfield } from './components/Starfield'
 import { Strip } from './components/Strip'
 import { SessionProvider, useSession } from './lib/session'
 import { Admin } from './pages/Admin'
@@ -19,6 +20,7 @@ import './styles.css'
 function Layout() {
   return (
     <>
+      <Starfield />
       <SmoothScroll />
       <Cursor />
       <ScrollRail />

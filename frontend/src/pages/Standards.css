@@ -15,6 +15,9 @@
   gap: 16px;
 }
 .std-result {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 26px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }

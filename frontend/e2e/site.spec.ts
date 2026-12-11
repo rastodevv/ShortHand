@@ -1,18 +1,22 @@
 import { expect, test } from '@playwright/test'
 
 // -------- Home --------
-test('home writes the example skill and marks every rule', async ({ page }) => {
+test('home: the planet, and a request sent from it is planned straight away', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Get a skill your agent can follow')
-  await expect(page.getByRole('list', { name: 'Rule check' }).getByRole('listitem')).toHaveCount(10, { timeout: 15_000 })
-  await page.getByRole('link', { name: 'Start writing' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Teach your agent something new')
+  await expect(page.locator('canvas.home-planet')).toBeVisible()
+  await page.getByLabel('What should your agent learn to do?').fill('Turn my commits into a changelog')
+  await page.getByRole('button', { name: 'Send: plan it' }).click()
   await expect(page).toHaveURL(/\/create$/)
+  await expect(page.getByRole('region', { name: 'Step 2: Plan' })).toBeVisible({ timeout: 10_000 })
+  await expect(page.getByText('Turn my commits into a changelog')).toBeVisible()
 })
 
-test('with reduced motion the example appears at once', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.goto('/')
-  await expect(page.locator('.sheet pre')).toContainText('## Output', { timeout: 2_000 })
+test('the starfield sits behind every page, and goes in the light theme', async ({ page }) => {
+  await page.goto('/standards')
+  await expect(page.locator('canvas.starfield')).toBeVisible()
+  await page.getByRole('button', { name: 'Switch to light theme' }).click()
+  await expect(page.locator('canvas.starfield')).toBeHidden()
 })
 
 // -------- Create --------
@@ -32,15 +36,20 @@ test('a single skill: plan, write, rule marks, download', async ({ page }) => {
   expect(file.suggestedFilename()).toBe('weekly-git-changelog.md')
 })
 
-test('a workflow: the orbit, per-step choices, one tab per file', async ({ page }) => {
+test('a workflow: the orbit, per-step choices, one tab per file', async ({ page, isMobile }) => {
   await ask(page, 'Combine my commits and closed tickets into one update')
   await expect(page.locator('.wf-orbit canvas')).toBeVisible()
   await page.getByRole('button', { name: 'Write the workflow' }).click()
   await expect(page.getByRole('alert')).toContainText('Paste the SKILL.md for weekly-git-changelog')
   await page.getByRole('group', { name: /weekly-git-changelog/ }).getByRole('button', { name: 'Write it' }).click()
   await page.getByRole('button', { name: 'Write the workflow' }).click()
+  // While a sub-skill is written, its name in the orbit turns to the signal colour.
+  // (Phones show numbers instead of names in the orbit.)
+  if (!isMobile) await expect(page.locator('.wf-writing')).toHaveCount(1, { timeout: 10_000 })
   await expect(page.getByRole('button', { name: 'Download weekly-team-update.zip' })).toBeVisible({ timeout: 30_000 })
   await expect(page.getByRole('tab')).toHaveCount(4)
+  // Every step it wrote is ticked in the orbit.
+  if (!isMobile) await expect(page.locator('.wf-label', { hasText: '✓' })).toHaveCount(3)
   // The long workflow file scrolls inside the paper: the button sits below it, never on it.
   const text = await page.locator('.sheet').boundingBox()
   const button = await page.getByRole('button', { name: 'Download weekly-team-update.zip' }).boundingBox()

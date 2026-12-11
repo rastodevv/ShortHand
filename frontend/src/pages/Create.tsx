@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { marksFor } from '../components/marks'
 import { Sheet } from '../components/Sheet'
 import { Tasks } from '../components/Tasks'
@@ -52,7 +53,10 @@ export function Create() {
   const { refreshMe } = useSession()
   const [downloadError, setDownloadError] = useState('')
   const [job, setJob] = useState<JobState>(initialJob)
-  const [request, setRequest] = useState('')
+  const location = useLocation()
+  const navigate = useNavigate()
+  const fromHome = (location.state as { request?: string } | null)?.request ?? ''
+  const [request, setRequest] = useState(fromHome)
   const [pasted, setPasted] = useState<Record<string, string>>({})
   const [pasteText, setPasteText] = useState('')
   const [pasteOpen, setPasteOpen] = useState(false)
@@ -69,6 +73,10 @@ export function Create() {
   const paths = Object.keys(files)
   const current = shown ?? job.writing ?? (paths.includes('SKILL.md') ? 'SKILL.md' : paths.at(-1)) ?? null
   const steps = job.plan?.steps ?? []
+  // The orbit lights each sub-skill as it's written: skills/<name>/SKILL.md.
+  const skillOf = (path: string | null) => (path?.startsWith('skills/') && path.endsWith('/SKILL.md') ? path.split('/')[1] : null)
+  const writingSkill = job.phase === 'running' ? skillOf(job.writing) : null
+  const written = new Set(paths.map(skillOf).filter((s): s is string => !!s && s !== writingSkill))
 
   // -------- Streaming: fold each event into the job; turn failures into a stopped job --------
   const listen = (e: ApiEvent) => {
@@ -102,6 +110,17 @@ export function Create() {
       refreshMe()
     }
   }
+
+  // A request sent from the home page is planned straight away, once; then it leaves the
+  // history entry, so reloading the page doesn't plan it again.
+  const askedFromHome = useRef(false)
+  useEffect(() => {
+    if (!fromHome || askedFromHome.current) return
+    askedFromHome.current = true
+    navigate('/create', { replace: true, state: null })
+    streamInto('planning', () => api.newJob(fromHome, {}, listen))
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per request from home
+  }, [fromHome])
 
   const submit = (event: FormEvent) => {
     event.preventDefault()
@@ -295,7 +314,7 @@ export function Create() {
               </div>
               {kind === 'workflow' && (
                 <>
-                  <WorkflowMap name={job.plan.final_output.replaceAll('_', '-')} steps={steps} have={have} />
+                  <WorkflowMap name={job.plan.final_output.replaceAll('_', '-')} steps={steps} have={have} writing={writingSkill} written={written} />
                   <ol className="wf-steps">
                     {steps.map((s) => {
                       const owned = have.has(s.skill)

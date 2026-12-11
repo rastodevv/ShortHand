@@ -36,10 +36,12 @@
   align-items: baseline;
 }
 .step-head h2 {
-  font-size: 14px;
+  font-size: 17px;
+  font-weight: 500;
   color: var(--fg);
 }
 .step-n {
+  font-family: var(--mono);
   color: var(--muted);
 }
 .step-active .step-n {

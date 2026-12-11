@@ -43,12 +43,14 @@
 }
 .sheet pre {
   margin: 0;
-  font: 16px/24px var(--font);
+  font: 14px/24px var(--mono);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   max-width: 72ch;
 }
 .sheet-headline {
+  font-family: var(--display);
+  font-weight: 900;
   font-size: clamp(40px, 5vw, 72px);
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -61,7 +63,7 @@
   height: 1.1em;
   margin-left: 1px;
   vertical-align: -0.2em;
-  background: var(--sheet-fg);
+  background: var(--signal);
   animation: blink 1s steps(1) infinite;
 }
 @keyframes blink {

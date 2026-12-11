@@ -25,6 +25,8 @@ const DIGITS: Record<string, string[]> = {
 }
 
 type Colors = { fg: string; muted: string; signal: string }
+/** What the run is doing now: the skill being written, and the ones already written. */
+type Live = { writing: string | null; written: Set<string> }
 
 function colors(el: HTMLElement): Colors {
   const css = getComputedStyle(el)
@@ -35,7 +37,7 @@ function colors(el: HTMLElement): Colors {
   }
 }
 
-function draw(ctx: CanvasRenderingContext2D, steps: PlannedStep[], have: Set<string>, t: number, c: Colors, named: boolean) {
+function draw(ctx: CanvasRenderingContext2D, steps: PlannedStep[], have: Set<string>, live: Live, t: number, c: Colors, named: boolean) {
   const n = steps.length
   const H = orbitHeight(n)
   const cx = W / 2
@@ -98,8 +100,9 @@ function draw(ctx: CanvasRenderingContext2D, steps: PlannedStep[], have: Set<str
       const len = Math.hypot(p.x - slot.x, p.y - slot.y) || 1
       const [ux, uy] = [(p.x - slot.x) / len, (p.y - slot.y) / len]
       const tip = { x: p.x - ux * 5, y: p.y - uy * 5 } // stop short of the step
+      const hot = live.writing === step.skill
       const alpha = have.has(step.skill) ? 0.35 : 0.6
-      line(slot.x, slot.y, tip.x, tip.y, c.muted, alpha)
+      line(slot.x, slot.y, tip.x, tip.y, hot ? c.signal : c.muted, hot ? 0.9 : alpha)
       const back = { x: tip.x - ux * 2, y: tip.y - uy * 2 }
       px(back.x - uy * 1.5, back.y + ux * 1.5, c.fg, 0.8)
       px(back.x + uy * 1.5, back.y - ux * 1.5, c.fg, 0.8)
@@ -114,8 +117,14 @@ function draw(ctx: CanvasRenderingContext2D, steps: PlannedStep[], have: Set<str
       const q = orbitPoint(i, n, t - k * 0.35)
       px(q.x, q.y, c.fg, 0.5 - k * 0.13)
     }
+    if (live.writing === step.skill) {
+      // Being written: solid signal colour with a flickering halo.
+      block(p.x, p.y, 5, c.signal)
+      if (tick % 4 < 2) for (const [ox, oy] of [[-4, 0], [4, 0], [0, -4], [0, 4]]) px(p.x + ox, p.y + oy, c.signal, 0.8)
+      return
+    }
     block(p.x, p.y, 5, c.fg)
-    if (!have.has(step.skill)) {
+    if (!have.has(step.skill) && !live.written.has(step.skill)) {
       // To write: hollow, with a blinking red core. Yours: solid.
       ctx.clearRect(Math.round(p.x - 1.5), Math.round(p.y - 1.5), 3, 3)
       if (tick % 12 < 8) px(p.x, p.y, c.signal)
@@ -144,8 +153,25 @@ function draw(ctx: CanvasRenderingContext2D, steps: PlannedStep[], have: Set<str
   ctx.globalAlpha = 1
 }
 
-export function WorkflowMap({ name, steps, have }: { name: string; steps: PlannedStep[]; have: Set<string> }) {
+export function WorkflowMap({
+  name,
+  steps,
+  have,
+  writing = null,
+  written = new Set(),
+}: {
+  name: string
+  steps: PlannedStep[]
+  have: Set<string>
+  writing?: string | null
+  written?: Set<string>
+}) {
   const canvas = useRef<HTMLCanvasElement>(null)
+  // Read by the drawing loop each frame, so a run's progress doesn't restart the animation.
+  const live = useRef<Live>({ writing, written })
+  useEffect(() => {
+    live.current = { writing, written }
+  })
   const wrap = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0)
   const [room, setRoom] = useState(0) // the column's width: names may use the margin beside the canvas
@@ -171,7 +197,7 @@ export function WorkflowMap({ name, steps, have }: { name: string; steps: Planne
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
     let visible = true
     const start = performance.now()
-    const frame = () => draw(ctx, steps, have, calm ? 0 : (performance.now() - start) / 1000, colors(el), named)
+    const frame = () => draw(ctx, steps, have, live.current, calm ? 0 : (performance.now() - start) / 1000, colors(el), named)
     const seen = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting))
     seen.observe(el)
     frame()
@@ -193,7 +219,7 @@ export function WorkflowMap({ name, steps, have }: { name: string; steps: Planne
             return (
               <span
                 key={step.skill}
-                className={`wf-label ${have.has(step.skill) ? 'wf-yours' : ''}`}
+                className={`wf-label ${have.has(step.skill) ? 'wf-yours' : ''} ${writing === step.skill ? 'wf-writing' : ''}`}
                 style={{
                   top: slot.y * scale,
                   // The name ends (left side) or starts (right side) where its leader ends.
@@ -204,6 +230,7 @@ export function WorkflowMap({ name, steps, have }: { name: string; steps: Planne
                 title={step.skill}
               >
                 {i + 1} {step.skill}
+                {written.has(step.skill) && writing !== step.skill && ' ✓'}
               </span>
             )
           })}

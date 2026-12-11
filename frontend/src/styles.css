@@ -1,29 +1,39 @@
-@import '@fontsource/fragment-mono/400.css';
-@import '@fontsource/fragment-mono/400-italic.css';
+@import '@fontsource/geist/400.css';
+@import '@fontsource/geist/500.css';
+@import '@fontsource/geist-mono/400.css';
+@import '@fontsource/geist-mono/500.css';
+@import '@fontsource/doto/900.css';
 
-/* -------- Colours: docs/DESIGN-PLAN.md -------- */
+/* -------- Colours: Orbit (deep space, cream paper, one warm signal) -------- */
 :root {
   --bg: #000000;
-  --fg: #ecece8;
-  --muted: #8a8a86;
-  --rule: #2b2b2b;
-  --sheet: #ecece8;
-  --sheet-fg: #141414;
-  --signal: #e0301e; /* live things, on black */
-  --proof: #b3261e; /* margin marks, on paper */
-  --sheet-muted: #5e5e5a; /* secondary text on paper (5.5:1 on Bond) */
-  --sheet-rule: #c9c9c4;
-  --strip-h: 45px;
-  --font: 'Fragment Mono', ui-monospace, monospace;
+  --fg: #efe6d2;
+  --muted: #a9b1c3;
+  --rule: #26324c;
+  --panel: rgba(8, 11, 20, 0.8); /* boxes over the starfield: the stars show faintly through */
+  --sheet: #efe6d2;
+  --sheet-fg: #10131c;
+  --signal: #ff7a45; /* live things, on black (8.1:1) */
+  --on-signal: #000000;
+  --proof: #a63a0b; /* margin marks, on paper (5.2:1 on cream) */
+  --sheet-muted: #5e574a; /* secondary text on paper (5.8:1) */
+  --sheet-rule: #d6cbb3;
+  --strip-h: 57px;
+  --font: 'Geist', system-ui, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, monospace;
+  --display: 'Doto', 'Geist Mono', monospace; /* dot-matrix, to match the dithered planet */
   color-scheme: dark;
 }
 
 :root[data-theme='light'] {
-  --bg: #ecece8;
-  --fg: #141414;
-  --muted: #5e5e5a; /* Graphite fails on Bond (2.9:1) */
-  --rule: #c9c9c4;
-  --sheet: #ffffff;
+  --bg: #efe6d2;
+  --fg: #10131c;
+  --muted: #5e574a;
+  --rule: #d6cbb3;
+  --panel: rgba(255, 250, 240, 0.85);
+  --sheet: #fffaf0;
+  --signal: #a63a0b; /* orange text fails on cream; this passes (5.2:1) */
+  --on-signal: #ffffff;
   color-scheme: light;
 }
 
@@ -34,12 +44,14 @@
   box-sizing: border-box;
 }
 
-html,
+html {
+  background: var(--bg);
+}
+/* No body background: the starfield sits between the page colour and the content. */
 body {
   margin: 0;
-  background: var(--bg);
   color: var(--fg);
-  font: 14px/21px var(--font);
+  font: 15px/1.6 var(--font);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -72,6 +84,12 @@ p {
   font-weight: 400;
 }
 
+pre,
+code,
+kbd {
+  font-family: var(--mono);
+}
+
 em,
 .yours {
   font-style: italic; /* italic means the user's own words */
@@ -79,20 +97,24 @@ em,
 
 /* -------- Type scale -------- */
 .display {
-  font-size: clamp(40px, 6.4vw, 80px);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(48px, 6.4vw, 92px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
 }
 .title {
-  font-size: clamp(28px, 4vw, 40px);
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(40px, 5.4vw, 72px);
+  line-height: 0.95;
 }
 .heading {
   font-size: 24px;
   line-height: 30px;
 }
 .meta {
+  font-family: var(--mono);
   font-size: 11px;
   line-height: 16px;
   text-transform: uppercase;
@@ -123,7 +145,7 @@ textarea {
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid transparent;
-  border-radius: 0;
+  border-radius: 999px;
   background: none;
   cursor: pointer;
   display: inline-flex;
@@ -133,8 +155,10 @@ textarea {
   white-space: nowrap;
 }
 .btn {
+  padding: 0 24px;
   background: var(--signal);
-  color: #000;
+  color: var(--on-signal);
+  font-weight: 500;
 }
 .btn:hover {
   background: var(--fg);
@@ -171,9 +195,9 @@ button:disabled {
 .field textarea {
   min-height: 44px;
   padding: 10px 12px;
-  background: transparent;
+  background: var(--panel);
   border: 1px solid var(--rule);
-  border-radius: 0;
+  border-radius: 8px;
 }
 .field input:focus,
 .field textarea:focus {
@@ -241,6 +265,8 @@ main {
   border-bottom: 1px solid var(--rule);
 }
 .tab {
+  font-family: var(--mono);
+  font-size: 12px;
   min-height: 44px;
   padding: 0;
   border: 0;

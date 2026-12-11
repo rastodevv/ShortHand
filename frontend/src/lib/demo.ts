@@ -7,7 +7,6 @@ import type { Kind, Plan } from './types'
 
 // -------- Demo mode (npm run demo): the real event shapes, replayed, with no AI and no cost --------
 // Words in the request switch the demo's paths: "blocked", "quota", "fail", "many" (11 steps).
-export const SAMPLE_SKILL = sampleSkill
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 const inHours = (h: number) => new Date(Date.now() + h * 3600_000).toISOString()

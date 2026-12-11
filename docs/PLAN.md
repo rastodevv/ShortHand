@@ -198,13 +198,17 @@ _Progress 2026-12-11:_
 - _☑ Four improvement rounds (v1–v4) and an outside judge (Kimi K3). Final scorecard in the study README._
 - _☑ Research paper (`docs/PAPER.md`, shown at `/paper`) and a gallery of 9 ready-made, rule-clean skills (`/gallery`, built by `python -m api.gallery v4`)._
 
-## Phase 9b: Redesign ☐
+## Phase 9b: Redesign ☑
 **Goal:** a fresh design for the website, decided before any code changes.
 - Same method as Phase 8: brief and references first, then sketches, approved before building.
 - Scope: **a full new look** for every page (Home, sign-in pages, Create, Your skills, Review, Standards, Paper, Gallery). Colours, type, layout, the paper sheet, the pixel orbit, the cursor and the scroll rail are all open to change; new references come first.
 - Keep everything that already works: the API, streaming, demo mode, the strict Content Security Policy, and accessibility (44 px targets, reduced motion, both themes).
 - Re-run the browser tests and the phone check; add tests for anything new.
 - **Done when:** the approved design is built on every page, on desktop and phone, in both themes, with all tests passing.
+
+_Progress 2026-12-12:_
+- _☑ Six drafts on a design canvas; the user chose **Orbit**: deep starfield, dithered planet, Doto/Geist type, one warm signal colour (`docs/DESIGN-PLAN.md`)._
+- _☑ Built: starfield on every page, the planet home where signing in is a ready-to-send message, the orbit lighting each step as it's written. Tests: 234 backend, 15 unit, 44 browser (desktop and phone)._
 
 ## Phase 10: Operations and deployment ☐
 **Goal:** run safely in public.

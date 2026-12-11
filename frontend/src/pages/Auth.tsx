@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useSession } from '../lib/session'
+import { useAction } from '../lib/useAction'
 import { useTitle } from '../lib/useTitle'
 import { DEMO, supabase } from '../lib/supabase'
 
@@ -75,26 +76,6 @@ function Field(props: {
       />
     </div>
   )
-}
-
-/** Run an auth call with a busy flag and a plain error message. */
-function useAction() {
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-  const run = async (action: () => Promise<{ error: { message: string } | null }>, then: () => void) => {
-    setBusy(true)
-    setError('')
-    try {
-      const { error } = await action()
-      if (error) setError(error.message)
-      else then()
-    } catch {
-      setError("Can't reach the sign-in service. Check your connection and try again.")
-    } finally {
-      setBusy(false)
-    }
-  }
-  return { busy, error, setError, run }
 }
 
 export function SignIn() {

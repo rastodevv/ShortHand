@@ -232,3 +232,16 @@ On phones the halves stack; the example skill on Home is capped at 70% of the sc
 | **Scrolling** | Wheel scrolling eases (Lenis). The browser's grey bar is replaced by a hairline rail with a square thumb that turns red while you scroll and shows how far down you are (`043%`), like an index mark. Touch screens keep native scrolling; reduced motion keeps instant scrolling. |
 | **Workflow orbit** | Pixel art on a small canvas scaled up without smoothing. The workflow is a square with cut corners and four red rays that turn in steps; steps circle it on up to four dotted rings (with more steps, they share rings, evenly spaced, so any number fits), each with a short trail. A pixel arrow runs from every step to its name in the side margins, like callouts on a technical drawing; on phones, where names don't fit, the steps carry numbers in a 3 × 5 pixel font instead. Steps you have are solid; steps to write are hollow with a blinking red core. It moves at 12 frames a second, like a sprite, pauses when off screen, and stands still with reduced motion. |
 | **Cursor** | A pixel crosshair with an open centre, and corner brackets that follow on a spring. Over anything you can press, the brackets lock around it and turn red. Text boxes keep the normal text cursor; touch screens have none. It inverts its colour, so it reads on black and on paper. |
+
+## Phase 9b redesign: Orbit (2026-12-12)
+
+This section replaces the colours, type and Home layout above; everything else stands. Six drafts were made and judged on a canvas (pixel PC, neon dither, ASCII terminal, neon pixel PC, calm light, orbit). The user chose **Orbit**.
+
+| What | Now |
+|---|---|
+| **Colours** | Deep space black, cream `#efe6d2` text and paper, muted `#a9b1c3`, rules `#26324c`, one warm signal `#ff7a45` (8.1:1 on black). Marks on paper use `#a63a0b` (5.2:1 on cream). Light theme: cream page, ink text, signal `#a63a0b`. |
+| **Type** | Doto (dot-matrix) for headings, so they match the dithered planet; Geist for text; Geist Mono for labels, tabs and files. All three are bundled from the site itself (the CSP allows no outside fonts). |
+| **Starfield** | Behind every page: about 650 stars at many depths drifting towards you, near ones bigger and brighter; moving the pointer shifts near ones more (parallax). Four far-off dithered worlds (a banded giant, a ringed one, two small ones) drift at their own depths. Hidden in the light theme; one still frame with reduced motion. |
+| **Home** | A dithered planet (cream land, ink night side, orange rim light) turns slowly, with skill names on tilted dotted orbits that pass behind it. The words sit on the left. Signing in is a message that's already written: "Sign me in as [email] [password]", with a round send button; signed in, the same bar takes the request and sends it straight to planning. |
+| **New** | Same layout as before (steps on the left, paper on the right), restyled: pill buttons, cream paper, orange caret. The workflow orbit now shows the run: the step being written turns orange with a flickering halo and an orange name; written steps get a ✓. |
+| **Kept** | The cursor, the scroll rail, the paper sheet and its margin marks, the strip with quota and clock, both themes, 44 px targets, reduced motion. |

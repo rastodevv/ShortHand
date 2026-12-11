@@ -5,13 +5,15 @@
   line-height: 24px;
 }
 .paper h1 {
-  font-size: clamp(28px, 4vw, 40px);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height: 1;
   margin-bottom: 16px;
 }
 .paper h2 {
-  font-size: 20px;
+  font-weight: 500;
+  font-size: 22px;
   line-height: 28px;
   margin: 40px 0 12px;
 }
