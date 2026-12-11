@@ -1,0 +1,61 @@
+/* -------- The rail: a hairline with a square thumb and a percentage, like an index mark -------- */
+.own-scrollbar {
+  scrollbar-width: none;
+}
+.own-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.rail {
+  position: fixed;
+  z-index: 3;
+  top: var(--strip-h);
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  cursor: pointer;
+}
+.rail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 6px;
+  width: 1px;
+  background: var(--rule);
+}
+.rail-thumb {
+  position: absolute;
+  right: 4px;
+  width: 5px;
+  background: var(--muted);
+  transition: background 0.2s, width 0.2s, right 0.2s;
+}
+.rail:hover .rail-thumb,
+.rail-active .rail-thumb {
+  background: var(--signal);
+  width: 7px;
+  right: 3px;
+}
+.rail-read {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 4px;
+  background: var(--bg);
+  color: var(--fg);
+  opacity: 0;
+  transition: opacity 0.25s;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.rail-active .rail-read,
+.rail:hover .rail-read {
+  opacity: 1;
+}
+
+/* Boxes that scroll on their own (the paper, text boxes): thin square bars in our colours. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+}

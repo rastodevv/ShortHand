@@ -14,15 +14,30 @@ def test_health():
     assert response.json() == {"status": "ok"}
 
 
-# -------- Pages: Django answers everything else --------
-def test_home_page():
+# -------- Pages: Django serves the React app for every other path --------
+def test_pages_are_the_app_with_a_strict_content_policy(monkeypatch, tmp_path):
+    from web import urls
+
+    index = tmp_path / "index.html"
+    index.write_text("<title>Shorthand</title>")
+    monkeypatch.setattr(urls, "INDEX", index)
+    for path in ("/", "/create", "/skills/123"):  # the browser routes these
+        response = client.get(path)
+        assert response.status_code == 200 and "Shorthand" in response.text
+    policy = response.headers["Content-Security-Policy"]
+    assert "script-src 'self'" in policy and "frame-ancestors 'none'" in policy
+
+
+def test_without_a_build_the_page_says_how_to_make_one(monkeypatch, tmp_path):
+    from web import urls
+
+    monkeypatch.setattr(urls, "INDEX", tmp_path / "missing.html")
     response = client.get("/")
-    assert response.status_code == 200
-    assert "Shorthand" in response.text
+    assert response.status_code == 503 and "npm run build" in response.text
 
 
-def test_unknown_page_is_404():
-    assert client.get("/no-such-page").status_code == 404
+def test_unknown_api_route_is_404_not_the_app():
+    assert client.get("/api/no-such-route").status_code == 404
 
 
 # -------- Settings: an empty key in .env must not count as set --------

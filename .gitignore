@@ -17,3 +17,6 @@ out/
 
 # Safety log (until Phase 4 moves it to the flagged_requests table)
 logs/
+
+# Screenshots of other people's sites: for our reference only, not ours to publish
+docs/reference/sites/

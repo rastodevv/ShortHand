@@ -1,0 +1,140 @@
+/* -------- The paper: Under10Archive's white half, edge to edge -------- */
+.sheet-wrap {
+  --muted: var(--sheet-muted); /* everything on the paper reads against paper */
+  --rule: var(--sheet-rule);
+  --fg: var(--sheet-fg);
+  background: var(--sheet);
+  color: var(--sheet-fg);
+  padding: 24px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.sheet-fill {
+  height: 100%;
+}
+.sheet-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 24px;
+  color: var(--sheet-muted);
+}
+.sheet-row {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px;
+  gap: 24px;
+}
+.sheet {
+  min-height: 240px;
+}
+/* The row gets the space left between the label and the footer, and the text scrolls inside
+   it (a grid item's default min-height would let long text spill over the Download button). */
+.sheet-fill .sheet-row {
+  grid-template-rows: minmax(0, 1fr);
+}
+.sheet-fill .sheet,
+.sheet-fill .marks {
+  min-height: 0;
+  overflow: auto;
+}
+.sheet pre {
+  margin: 0;
+  font: 16px/24px var(--font);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 72ch;
+}
+.sheet-headline {
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: -0.2em;
+  background: var(--sheet-fg);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* -------- Margin marks: the proofreader's pencil, on paper -------- */
+.marks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  align-content: start;
+  font-size: 11px;
+  line-height: 24px;
+}
+.mark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  color: var(--proof);
+}
+.mark svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mark-pass {
+  color: var(--sheet-muted);
+}
+.mark-pass svg {
+  color: var(--proof);
+}
+.sheet-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+}
+.sheet-wrap .error {
+  color: var(--proof);
+}
+.sheet-wrap .dot {
+  background: var(--proof);
+}
+@media (max-width: 900px) {
+  .sheet-fill {
+    height: auto; /* on a phone the page scrolls, not the paper */
+  }
+  .sheet-fill .sheet,
+  .sheet-fill .marks {
+    overflow: visible;
+  }
+  .sheet-fill .sheet-row {
+    grid-template-rows: auto;
+  }
+  .sheet-wrap {
+    padding: 20px 16px 24px;
+  }
+  .sheet pre {
+    font-size: 14px;
+    line-height: 21px;
+  }
+  .sheet-row {
+    grid-template-columns: 1fr;
+  }
+  .marks {
+    grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+    gap: 0 12px;
+  }
+}

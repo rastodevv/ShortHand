@@ -160,7 +160,7 @@ _Done 2026-12-10:_
 - Saved copies: "My skills / My workflows" for the user, and an admin review page for me, together with flagged requests.
 - **Done when:** a test user hits the quota correctly, and I can see their saved skills.
 
-## Phase 8: Frontend ☐
+## Phase 8: Frontend ☑
 **Goal:** the site, designed on purpose and never built blind.
 - Follow `reference/design-method/`:
   - brief (`DESIGN.md`) and references;
@@ -172,6 +172,18 @@ _Done 2026-12-10:_
 - Pages: chat with buttons, task list and streaming; My skills; standards; admin review.
 - Frontend tests with npm, if a framework is used.
 - **Done when:** every page works on desktop and phone, in both themes, and passes the XSS scan.
+
+_Progress 2026-12-10:_
+- _☑ References studied (`DESIGN.md`), page plan approved (`DESIGN-PLAN.md`)._
+- _☑ Framework: **React** (Vite, TypeScript, Motion for animation), chosen for richer UI animation._
+- _☑ Version 1 in `frontend/`: Home, sign-up/in/reset, Create (live run, plan choices, workflow map, sheet with rule marks), Your skills, Review. A demo mode replays real event shapes with no AI cost. Django serves the built app with a strict Content Security Policy._
+- _☑ References pass: paper half edge to edge, one-screen Home, Lebedev-style index (`DESIGN-PLAN.md`)._
+- _☑ Added at your request: eased scrolling with our own scroll rail, the workflow map as an animated pixel-art orbit, and a pixel cursor whose brackets lock onto what you can press._
+- _☑ Details pass (`/unslop`, polish mode): loading states, download errors, page titles, plurals, caption punctuation._
+- _☑ XSS scan: no HTML sinks; sign-in only returns to pages of this site; the Content Security Policy no longer needs `'unsafe-inline'` for styles._
+- _☑ Browser tests: 32 Playwright tests, desktop and phone (`npm --prefix frontend run e2e`)._
+- _☑ The workflow orbit holds any number of steps (up to 4 shared rings) with a pixel arrow from each step to its name; the Download button no longer covers long files._
+- _☑ Real end-to-end run in Chrome (2026-12-11, about $0.004): sign in, plan, write, download, Your skills, quota countdown. Report: `docs/research/phase8-e2e.md`._
 
 ## Phase 9: Standards page and research paper ☐
 **Goal:** show why Shorthand skills are good.

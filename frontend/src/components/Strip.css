@@ -1,0 +1,85 @@
+.strip {
+  /* Stays at the top on desktop, so the quota and clock are always in view. */
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  height: var(--strip-h);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  min-height: 44px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.strip a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.strip-nav {
+  display: flex;
+  gap: 20px;
+}
+.strip-nav a {
+  color: var(--muted);
+}
+.strip-nav a:hover,
+.strip-nav a.active {
+  color: var(--fg);
+}
+.strip-nav a.active::before {
+  content: '▸';
+  margin-right: 4px;
+  color: var(--signal);
+}
+.strip-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.strip-toggle {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  font-size: inherit;
+  color: var(--muted);
+}
+.strip-toggle:hover {
+  color: var(--fg);
+}
+@media (max-width: 720px) {
+  /* Two rows on a phone: name, pages and sign-out; then the quota and theme. */
+  .strip {
+    position: static;
+    height: auto;
+    padding: 0 16px;
+    gap: 0 16px;
+  }
+  .strip-right {
+    display: contents;
+  }
+  .strip-signout {
+    order: 1;
+    margin-left: auto;
+  }
+  .strip::after {
+    content: '';
+    order: 2;
+    flex-basis: 100%;
+  }
+  .strip-right > :not(.strip-signout) {
+    order: 3;
+  }
+  .strip-right time {
+    display: none; /* the clock is a detail; the quota matters more on a phone */
+  }
+}

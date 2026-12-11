@@ -1,0 +1,89 @@
+.index {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+/* After Lebedev's index: a counted list, the current row marked, columns spread wide. */
+.count {
+  display: inline-block;
+  vertical-align: top;
+  margin-left: 6px;
+  padding: 0 5px;
+  font-size: 11px;
+  line-height: 16px;
+  background: var(--fg);
+  color: var(--bg);
+  letter-spacing: 0;
+}
+.index th:first-child {
+  width: 45%;
+}
+.index td:first-child,
+.index th:first-child {
+  position: relative;
+  padding-left: 18px;
+}
+.index tbody tr:hover td:first-child::before,
+.index tbody tr:focus-within td:first-child::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--signal);
+}
+.index th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--muted);
+  padding: 0 16px 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.index td {
+  padding: 0 16px 0 0;
+  height: 44px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+.index td a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.index tr:hover td a,
+.index td a:hover {
+  color: var(--signal);
+}
+.index-action {
+  text-align: right;
+}
+.index-clip {
+  max-width: 40ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.empty {
+  display: grid;
+  gap: 16px;
+  max-width: 56ch;
+}
+@media (max-width: 720px) {
+  .index thead {
+    display: none;
+  }
+  .index tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    border-bottom: 1px solid var(--rule);
+    padding: 8px 0;
+  }
+  .index td {
+    border: 0;
+    height: auto;
+  }
+  .index-clip {
+    white-space: normal;
+  }
+}

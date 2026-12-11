@@ -240,8 +240,8 @@ Compare them on the same validation rules and the same test requests.
 - **Models:** OpenAI `gpt-6-luna` through `langchain-openai` for both the main agent and the guard agent (separate keys and prompts); OpenAI Moderation API
 - **Data:** Supabase (Postgres, Auth, email, Storage, pgvector)
 - **Hosting:** Vercel
-- **Frontend:** HTML, CSS, JavaScript, maybe React or Angular (decided in the frontend phase)
-- **Evaluation:** RAGAS, pytest; npm-based tests for the frontend if a framework is used
+- **Frontend:** React with TypeScript (Vite), Motion for animation, supabase-js for sign-in only
+- **Evaluation:** RAGAS, pytest; Vitest for the frontend
 
 Check exact LangChain and RAGAS function names against the installed versions; the design above was written without checking current docs.
 
@@ -263,6 +263,7 @@ Check exact LangChain and RAGAS function names against the installed versions; t
 | Database ownership | **Supabase owns the schema:** SQL migrations in `supabase/migrations/`, Supabase Auth, and real RLS policies. Django uses unmanaged models; both servers verify the Supabase login token. Built in PLAN.md Phase 4. |
 | Budget | **$8 total AI spending cap.** Tests use fake (mocked) model responses by default; real calls only for small, pre-estimated eval runs. |
 | Where background workers run | **No separate workers in V1 (decided 2026-12-09).** The streaming request runs the job (`stream_job`), with the safety check first, then the plan, then the agent; sub-skills run in parallel when the model batches its tool calls. A Supabase `jobs` table stores step, status, priority, `expires_at` and attempts after every step: this enforces the TTL rules, and `/resume` continues a crashed job from its last saved step. If Phase 2 shows jobs near Vercel's per-request time limit, the same `run_job` moves to a worker host reading the same table. |
+| Frontend framework | **React (decided 2026-12-10)**, for richer UI animation (Motion). Vite builds it into `frontend/dist`; Django serves `index.html` for every page path with a strict Content Security Policy, and FastAPI serves the built files. The browser talks to Supabase only to sign in, with the public key; all data goes through our API. |
 
 ## Points to decide before building
 

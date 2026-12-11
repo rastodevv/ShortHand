@@ -8,9 +8,11 @@ import api.config  # noqa: E402, F401  (loads .env before Django reads its setti
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "web.settings")
 
 from contextlib import asynccontextmanager  # noqa: E402
+from pathlib import Path  # noqa: E402
 
 from django.core.asgi import get_asgi_application  # noqa: E402
 from fastapi import FastAPI  # noqa: E402
+from fastapi.staticfiles import StaticFiles  # noqa: E402
 
 from api.routes import open_store, router  # noqa: E402
 
@@ -39,6 +41,9 @@ def health():
     return {"status": "ok"}
 
 
-# -------- Pages: every other path goes to Django --------
+# -------- Pages: the built website's files, then every other path goes to Django --------
 # Mounted last, so the /api routes above take priority.
+ASSETS = Path(__file__).resolve().parent.parent / "frontend" / "dist" / "assets"
+if ASSETS.exists():
+    app.mount("/assets", StaticFiles(directory=ASSETS), name="assets")
 app.mount("/", django_app)

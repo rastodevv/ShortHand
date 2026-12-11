@@ -5,8 +5,19 @@ Built in phases from a researched spec. Start with [`docs/SPEC.md`](docs/SPEC.md
 
 ## Run locally
 
-Double-click `run.bat`. The first run creates `.venv` and installs the packages; it then starts
-the server on a free port and prints the address.
+Double-click `run.bat`. The first run creates `.venv`, installs the packages and builds the
+website (needs Node.js); it then starts the server on a free port and prints the address.
+
+Working on the website (`frontend/`, React):
+
+```powershell
+npm --prefix frontend run demo
+```
+
+Demo mode runs at http://localhost:5173 with no account, no database and no AI cost: it replays
+real event shapes. Words in the request switch its paths: "quota", "blocked", "fail", "many"
+(an 11-step workflow), and "tickets" or "then" for a workflow. `npm --prefix frontend run dev` uses the real API on port
+8000 instead; `npm --prefix frontend run build` rebuilds what the server serves.
 
 ## Run the agent from the command line
 
@@ -67,7 +78,12 @@ The evaluation tools need `requirements-eval.txt` (it explains a two-step instal
 ```powershell
 .venv\Scripts\python -m pytest
 .venv\Scripts\ruff check .
+npm --prefix frontend test
+npm --prefix frontend run e2e
 ```
+
+`e2e` runs the browser tests (Playwright) on desktop and phone sizes against demo mode, using
+the Chrome already installed.
 
 ## Layout
 
@@ -82,7 +98,8 @@ The evaluation tools need `requirements-eval.txt` (it explains a two-step instal
 | `api/package.py` | Delivery: `.md` for a single skill, `.zip` for a workflow |
 | `api/rag/` | Knowledge base: chunking, pgvector storage, hybrid search, reranker |
 | `api/eval/` | RAGAS evaluation and the comparison with Claude's skills |
-| `web/` | Django settings, page routes and templates |
+| `web/` | Django settings and the page route that serves the website (with its security headers) |
+| `frontend/` | The website: React + TypeScript (Vite). `src/lib/` talks to the API, `src/components/` holds the sheet, task list and workflow map, `src/pages/` the pages |
 | `supabase/` | SQL migrations (tables, RLS, Storage) and the Supabase CLI config |
 | `tests/` | pytest tests (`tests/db/` runs against the database, opt-in) |
 | `skills/workflow-creator/` | Our workflow-writing skill: the agent's instructions for workflows, with its YAML spec and test cases |

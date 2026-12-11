@@ -1,0 +1,66 @@
+.home {
+  min-height: calc(100dvh - var(--strip-h));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+/* One screen, like a printed programme: the claim at the top, the way in at the bottom. */
+.home-left {
+  padding: 40px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+}
+.home-top,
+.home-bottom {
+  display: grid;
+  gap: 28px;
+}
+.home-lede {
+  max-width: 56ch;
+  color: var(--muted);
+}
+.home-steps {
+  margin: 0;
+  padding: 0 0 0 2.4em;
+  max-width: 56ch;
+  display: grid;
+  gap: 6px;
+}
+.home-steps li::marker {
+  color: var(--muted);
+}
+.home-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.home-right {
+  position: sticky;
+  top: var(--strip-h);
+  align-self: start;
+  height: calc(100dvh - var(--strip-h));
+}
+.home-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+@media (max-width: 900px) {
+  .home {
+    grid-template-columns: 1fr;
+  }
+  .home-left {
+    padding: 32px 16px;
+  }
+  .home-right {
+    position: static;
+    height: auto;
+  }
+  .home-right .sheet {
+    max-height: 70vh; /* the example stays a sample, not a 150-line scroll */
+    overflow: auto;
+  }
+}

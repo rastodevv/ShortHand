@@ -1,0 +1,78 @@
+/* Hide the system cursor only where ours is drawn; text boxes keep the text cursor. */
+.own-cursor,
+.own-cursor * {
+  cursor: none !important;
+}
+.own-cursor :is(input, textarea, [contenteditable='true']) {
+  cursor: text !important;
+}
+
+.cursor-frame,
+.cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+.cursor-dot {
+  margin: -5px 0 0 -5px;
+  shape-rendering: crispEdges;
+  fill: #fff;
+  mix-blend-mode: difference; /* white on black, dark on paper */
+  transition: opacity 0.15s;
+}
+.cursor-frame {
+  translate: -50% -50%;
+  mix-blend-mode: difference;
+  transition: opacity 0.15s, scale 0.15s;
+}
+/* Four corner brackets. */
+.cursor-frame i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: 0 solid #fff;
+}
+.cursor-frame i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+.cursor-frame i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: 1px 1px 0 0;
+}
+.cursor-frame i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 1px 1px;
+}
+.cursor-frame i:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1px 1px 0;
+}
+
+/* Locked on something you can press: red brackets, no blending, the crosshair steps back. */
+.cursor-lock .cursor-frame {
+  mix-blend-mode: normal;
+}
+.cursor-lock .cursor-frame i {
+  border-color: var(--signal);
+  width: 8px;
+  height: 8px;
+}
+.cursor-lock .cursor-dot {
+  opacity: 0.6;
+}
+.cursor-down .cursor-frame {
+  scale: 0.92;
+}
+.cursor-text .cursor-frame,
+.cursor-text .cursor-dot,
+.cursor-away .cursor-frame,
+.cursor-away .cursor-dot {
+  opacity: 0;
+}

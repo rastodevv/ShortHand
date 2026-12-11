@@ -1,0 +1,29 @@
+.wf-orbit {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.wf-stage {
+  position: relative;
+}
+.wf-stage canvas {
+  image-rendering: pixelated; /* square pixels when scaled up */
+  display: block;
+}
+/* A step's name, at the end of its leader. */
+.wf-label {
+  position: absolute;
+  transform: translateY(-50%);
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--fg);
+}
+.wf-yours {
+  color: var(--muted);
+}
+.wf-name {
+  text-align: center;
+}

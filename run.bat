@@ -13,6 +13,13 @@ if errorlevel 1 (
     echo Warning: could not update packages. Starting with the installed ones.
 )
 
+rem -------- Website: build it once (needs Node.js); "npm run build" in frontend\ rebuilds --------
+if not exist frontend\dist (
+    echo Building the website...
+    call npm --prefix frontend install --silent && call npm --prefix frontend run build
+    if errorlevel 1 echo Warning: the website could not be built. The API still works.
+)
+
 rem -------- Port: ask the system for a free one --------
 for /f %%p in ('.venv\Scripts\python -c "import socket; s=socket.socket(); s.bind(('127.0.0.1', 0)); print(s.getsockname()[1])"') do set PORT=%%p
 
