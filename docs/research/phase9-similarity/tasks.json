@@ -1,0 +1,62 @@
+[
+  {
+    "id": "shopify",
+    "kind": "workflow",
+    "shorthand": "phase2-runs/shopify",
+    "request": "every friday i export our shopify orders as a csv, pull out the top 10 products by revenue, make a bar chart of them, write a short summary and post it to our #sales slack channel. can you turn this into a reusable workflow skill so my agent can just do it each week"
+  },
+  {
+    "id": "blog",
+    "kind": "workflow",
+    "shorthand": "phase2-runs/blog-seo-branch",
+    "request": "I already have these skills installed: deep-research, seo-content-writer, seo-audit and wordpress. Build me a workflow skill that researches a topic, writes a blog post, runs an SEO audit on it, and only if the audit passes formats and publishes it to WordPress. If the audit fails it should stop and give me the audit notes instead of publishing."
+  },
+  {
+    "id": "github",
+    "kind": "workflow",
+    "shorthand": "phase2-runs/github-issue-triage-no-skills",
+    "request": "I want a workflow for my agent to triage new GitHub issues on my repo: read the new issues, label them by type, check for duplicates, and leave a comment on each one. I don't have any skills for this yet, so whatever is needed has to be created too."
+  },
+  {
+    "id": "meeting-report",
+    "kind": "single",
+    "shorthand": "phase2-runs/single-skill",
+    "request": "I paste raw meeting notes every Monday and want a skill that turns them into a short weekly report with Done, In progress and Blockers sections"
+  },
+  {
+    "id": "pr-security",
+    "kind": "single",
+    "shorthand": "phase9-similarity/shorthand/pr-security",
+    "request": "Write a skill that reviews a pull request diff for security problems like leaked secrets, SQL injection and unsafe input handling, and returns a short list of findings with the file and line for each."
+  },
+  {
+    "id": "support-reply",
+    "kind": "single",
+    "shorthand": "phase9-similarity/shorthand/support-reply",
+    "request": "I want a skill that turns a customer support email into a polite reply in our friendly but brief tone, plus a one-line summary of the problem and a priority: low, normal or urgent."
+  },
+  {
+    "id": "expenses",
+    "kind": "single",
+    "shorthand": "phase9-similarity/shorthand/expenses",
+    "request": "Make a skill that turns a CSV of my expenses into a monthly summary by category with totals, and flags any single expense over 500 dollars."
+  },
+  {
+    "id": "release-notes",
+    "kind": "single",
+    "shorthand": "phase9-similarity/shorthand/release-notes",
+    "request": "Create a skill that writes release notes from a list of merged pull request titles, grouped and worded for end users rather than developers."
+  },
+  {
+    "id": "recipe",
+    "kind": "single",
+    "shorthand": "phase9-similarity/shorthand/recipe",
+    "request": "I need a skill that takes a recipe and scales it to a different number of servings, converting all units to metric."
+  },
+  {
+    "id": "job-posting",
+    "kind": "single",
+    "shorthand": "phase9-similarity/shorthand/job-posting",
+    "request": "Build a skill that checks a job posting for biased or exclusionary language and suggests neutral rewrites for each problem it finds."
+  }
+]

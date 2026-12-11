@@ -39,7 +39,7 @@ People repeat the same instructions to AI tools. Many don't know how to turn the
         ▼                         ▼                       ▼
 [5] Agent writes ──▶ [6] Validate (rules + expectations) ──▶ fail? fix, max 2 rounds
         ▼
-[7] Deliver:  single skill → one .md file
+[7] Deliver:  single skill → one .md file (.zip if it bundles scripts/references)
               workflow     → .zip package
 ```
 
@@ -53,7 +53,7 @@ People repeat the same instructions to AI tools. Many don't know how to turn the
 5. **Write:** the agent writes the files with its tools.
 6. **Validate and fix:** Python checks the rules and the plan's expectations. On failure the agent gets the exact errors and fixes them, at most 2 rounds. If it still fails, the user gets the files plus the list of what still fails.
 7. **Deliver:**
-   - Single skill: one `<name>.md` file. The download note says to save it as `SKILL.md` inside a folder named `<name>`, because agents only load that exact path.
+   - Single skill: one `<name>.md` file. The download note says to save it as `SKILL.md` inside a folder named `<name>`, because agents only load that exact path. If the skill bundles a script (`scripts/`) or a reference file (`references/`), it's a `<name>.zip` holding that folder instead (decided 2026-12-11, after the Phase 9 study).
    - Workflow: a `.zip` with the workflow and only the sub-skills the AI created; skills the user pasted are not included.
 
 ```
@@ -84,7 +84,7 @@ shopify-sales-to-slack.zip
 
 ## Architecture
 
-**A LangChain tool-calling agent, with fixed decisions owned by the app.** The buttons, the "do you have the skills" question, the 2-round fix limit and the delivery format are app state, not LLM choices. So the agent can't skip validation or zip a single skill.
+**A LangChain tool-calling agent, with fixed decisions owned by the app.** The buttons, the "do you have the skills" question, the 2-round fix limit and the delivery format are app state, not LLM choices. So the agent can't skip validation, and the app (not the agent) decides whether a single skill ships as a .md or, with bundled files, a .zip.
 
 Agent tools:
 
@@ -264,6 +264,7 @@ Check exact LangChain and RAGAS function names against the installed versions; t
 | Budget | **$8 total AI spending cap.** Tests use fake (mocked) model responses by default; real calls only for small, pre-estimated eval runs. |
 | Where background workers run | **No separate workers in V1 (decided 2026-12-09).** The streaming request runs the job (`stream_job`), with the safety check first, then the plan, then the agent; sub-skills run in parallel when the model batches its tool calls. A Supabase `jobs` table stores step, status, priority, `expires_at` and attempts after every step: this enforces the TTL rules, and `/resume` continues a crashed job from its last saved step. If Phase 2 shows jobs near Vercel's per-request time limit, the same `run_job` moves to a worker host reading the same table. |
 | Frontend framework | **React (decided 2026-12-10)**, for richer UI animation (Motion). Vite builds it into `frontend/dist`; Django serves `index.html` for every page path with a strict Content Security Policy, and FastAPI serves the built files. The browser talks to Supabase only to sign in, with the public key; all data goes through our API. |
+| Skill-writing method | **Improved after the Phase 9 study (2026-12-11).** Standalone skills get their own guide (`skills/workflow-creator/references/standalone-skill.md`): fuller trigger descriptions, concrete commands, how to get missing input, edge cases, a Markdown output for people, and examples checked number by number. Skills may bundle `scripts/` and `references/` (rules SK12, SK13); before this, the guide asked for scripts that the write tool refused. |
 
 ## Points to decide before building
 

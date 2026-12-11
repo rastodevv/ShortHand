@@ -185,12 +185,26 @@ _Progress 2026-12-10:_
 - _☑ The workflow orbit holds any number of steps (up to 4 shared rings) with a pixel arrow from each step to its name; the Download button no longer covers long files._
 - _☑ Real end-to-end run in Chrome (2026-12-11, about $0.004): sign in, plan, write, download, Your skills, quota countdown. Report: `docs/research/phase8-e2e.md`._
 
-## Phase 9: Standards page and research paper ☐
+## Phase 9: Standards page and research paper ☑
 **Goal:** show why Shorthand skills are good.
 - Turn the research report into a readable paper.
 - Standards page: the rules with their sources, scores as percentages (validation pass rates, RAGAS, the benchmark), and why the skills work in other AI tools.
 - A small gallery of ready-made skills (for example, token-efficient prompting for Claude).
 - **Done when:** the page is live, and every number on it links to a file that produced it.
+
+_Progress 2026-12-11:_
+- _☑ Study: Shorthand vs Claude Opus 5.5 + skill-creator on 10 tasks, with two blind judges (`docs/research/phase9-similarity/`)._
+- _☑ Standards page (`/standards`): the rules read from `RULES.md` (26 now), 9 scores each linking to its source file, where Shorthand falls short, and why the skills work in other tools._
+- _☑ Four improvement rounds (v1–v4) and an outside judge (Kimi K3). Final scorecard in the study README._
+- _☑ Research paper (`docs/PAPER.md`, shown at `/paper`) and a gallery of 9 ready-made, rule-clean skills (`/gallery`, built by `python -m api.gallery v4`)._
+
+## Phase 9b: Redesign ☐
+**Goal:** a fresh design for the website, decided before any code changes.
+- Same method as Phase 8: brief and references first, then sketches, approved before building.
+- Scope: **a full new look** for every page (Home, sign-in pages, Create, Your skills, Review, Standards, Paper, Gallery). Colours, type, layout, the paper sheet, the pixel orbit, the cursor and the scroll rail are all open to change; new references come first.
+- Keep everything that already works: the API, streaming, demo mode, the strict Content Security Policy, and accessibility (44 px targets, reduced motion, both themes).
+- Re-run the browser tests and the phone check; add tests for anything new.
+- **Done when:** the approved design is built on every page, on desktop and phone, in both themes, with all tests passing.
 
 ## Phase 10: Operations and deployment ☐
 **Goal:** run safely in public.

@@ -1,0 +1,70 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "skill": "github-issue-triage",
+        "purpose": "Read new GitHub issues, assign a type label, check for duplicates, and comment on each issue with the triage result.",
+        "external": true,
+        "existing": false
+      }
+    ],
+    "final_output": "issue_triage_results",
+    "summary": "The workflow will review new issues, label each by type, and check whether it duplicates an existing issue. It will leave a comment on each issue with the result."
+  },
+  "kind": "single",
+  "seconds": 38.3,
+  "usage": {
+    "guard": {
+      "gpt-6-luna": {
+        "input_tokens": 358,
+        "output_tokens": 63,
+        "total_tokens": 421,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 21
+        }
+      }
+    },
+    "plan": {
+      "gpt-6-luna": {
+        "input_tokens": 590,
+        "output_tokens": 211,
+        "total_tokens": 801,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 81
+        }
+      }
+    },
+    "agent": {
+      "gpt-6-luna": {
+        "output_tokens": 4313,
+        "input_tokens": 43231,
+        "total_tokens": 47544,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 24052,
+          "cache_creation": 18552
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 1918
+        }
+      }
+    }
+  },
+  "estimated_cost_usd": 0.00455,
+  "stopped": "",
+  "issues": [],
+  "delivered": "github-issue-triage.md"
+}

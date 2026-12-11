@@ -1,0 +1,83 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "skill": "shopify-sales-report-builder",
+        "purpose": "Use the exported Shopify orders CSV to find the top 10 products by revenue and create a bar chart with a short summary.",
+        "external": false,
+        "existing": false
+      },
+      {
+        "skill": "sales-slack-publisher",
+        "purpose": "Post the chart and summary to the #sales Slack channel.",
+        "external": true,
+        "existing": false
+      }
+    ],
+    "final_output": "weekly_sales_report",
+    "summary": "The workflow takes your exported Shopify orders CSV and turns it into a top-10 product revenue chart and short summary. It then posts the report to #sales in Slack."
+  },
+  "kind": "workflow",
+  "seconds": 60.0,
+  "usage": {
+    "guard": {
+      "gpt-6-luna": {
+        "input_tokens": 361,
+        "output_tokens": 67,
+        "total_tokens": 428,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 19
+        }
+      }
+    },
+    "plan": {
+      "gpt-6-luna": {
+        "input_tokens": 493,
+        "output_tokens": 245,
+        "total_tokens": 738,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 110
+        }
+      }
+    },
+    "agent": {
+      "gpt-6-luna": {
+        "total_tokens": 83256,
+        "input_token_details": {
+          "cache_read": 60148,
+          "cache_creation": 15976,
+          "audio": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 1794
+        },
+        "input_tokens": 76817,
+        "output_tokens": 6439
+      }
+    }
+  },
+  "estimated_cost_usd": 0.00573,
+  "stopped": "",
+  "issues": [
+    {
+      "rule": "SK13",
+      "message": "needs packages outside Python's standard library (matplotlib): use the standard library, or say how to install them",
+      "severity": "warning",
+      "where": "skills/shopify-sales-report-builder/scripts/build_sales_report.py"
+    }
+  ],
+  "delivered": "weekly-shopify-sales-report.zip"
+}

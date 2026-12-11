@@ -1,0 +1,70 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "skill": "shopify-sales-report",
+        "purpose": "Use the exported Shopify orders CSV to rank the top 10 products by revenue, create a bar chart, write a short summary, and post the report to the #sales Slack channel.",
+        "external": true,
+        "existing": false
+      }
+    ],
+    "final_output": "weekly_sales_report",
+    "summary": "The workflow takes your exported Shopify orders CSV and creates a bar chart and short summary of the top 10 products by revenue. It posts the report to your #sales Slack channel; your agent scheduler can run it weekly on Friday."
+  },
+  "kind": "single",
+  "seconds": 98.1,
+  "usage": {
+    "guard": {
+      "gpt-6-luna": {
+        "input_tokens": 361,
+        "output_tokens": 67,
+        "total_tokens": 428,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 20
+        }
+      }
+    },
+    "plan": {
+      "gpt-6-luna": {
+        "input_tokens": 592,
+        "output_tokens": 233,
+        "total_tokens": 825,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 105
+        }
+      }
+    },
+    "agent": {
+      "gpt-6-luna": {
+        "input_token_details": {
+          "cache_read": 85981,
+          "audio": 0,
+          "cache_creation": 18664
+        },
+        "input_tokens": 105311,
+        "total_tokens": 117539,
+        "output_token_details": {
+          "reasoning": 2688,
+          "audio": 0
+        },
+        "output_tokens": 12228
+      }
+    }
+  },
+  "estimated_cost_usd": 0.00915,
+  "stopped": "",
+  "issues": [],
+  "delivered": "shopify-sales-report.zip"
+}

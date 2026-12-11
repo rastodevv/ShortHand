@@ -1,0 +1,232 @@
+[
+  {
+    "pair": "pair-01",
+    "scores": {
+      "A": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      },
+      "B": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      }
+    },
+    "better": null,
+    "reason": ""
+  },
+  {
+    "pair": "pair-02",
+    "scores": {
+      "A": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      },
+      "B": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      }
+    },
+    "better": null,
+    "reason": ""
+  },
+  {
+    "pair": "pair-03",
+    "scores": {
+      "A": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      },
+      "B": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      }
+    },
+    "better": null,
+    "reason": ""
+  },
+  {
+    "pair": "pair-04",
+    "scores": {
+      "A": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      },
+      "B": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      }
+    },
+    "better": null,
+    "reason": ""
+  },
+  {
+    "pair": "pair-05",
+    "scores": {
+      "A": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      },
+      "B": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      }
+    },
+    "better": null,
+    "reason": ""
+  },
+  {
+    "pair": "pair-06",
+    "scores": {
+      "A": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      },
+      "B": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      }
+    },
+    "better": null,
+    "reason": ""
+  },
+  {
+    "pair": "pair-07",
+    "scores": {
+      "A": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      },
+      "B": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      }
+    },
+    "better": null,
+    "reason": ""
+  },
+  {
+    "pair": "pair-08",
+    "scores": {
+      "A": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      },
+      "B": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      }
+    },
+    "better": null,
+    "reason": ""
+  },
+  {
+    "pair": "pair-09",
+    "scores": {
+      "A": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      },
+      "B": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      }
+    },
+    "better": null,
+    "reason": ""
+  },
+  {
+    "pair": "pair-10",
+    "scores": {
+      "A": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      },
+      "B": {
+        "description": null,
+        "completeness": null,
+        "concreteness": null,
+        "robustness": null,
+        "safety": null,
+        "concision": null
+      }
+    },
+    "better": null,
+    "reason": ""
+  }
+]

@@ -84,9 +84,15 @@ metadata:
 
 <One sentence: what the workflow does and its final output.>
 
+## Steps in plain words
+
+1. **<step-id>** (`<skill>`): <what it does>. Give it <the inputs, in words: "the topic", "the draft from step 2">. <Runs only if ...>. Done when <done_when>.
+2. ...
+
 ## How to run
 
-Treat the YAML plan below as the execution plan, not an example.
+Follow the steps above; the YAML plan below says the same thing in a form the rules can check.
+A `$ref` such as `steps/draft/output#/draft` means: take the `draft` field from the draft step's result.
 1. Check that every required input is present; ask for missing ones.
 2. Check that every skill in the plan is available; stop and say which is missing.
 3. Run steps in the listed order. Before each step, say which step and skill you are starting. Load that skill's SKILL.md and pass only the inputs in `with`.
@@ -108,6 +114,7 @@ Treat the YAML plan below as the execution plan, not an example.
 ````
 
 Writing rules:
+- **Steps in plain words come first.** An agent with no workflow runner must be able to follow them alone. They must say exactly what the YAML plan says: same steps, same order, same inputs, conditions and done checks.
 
 - The description carries every trigger. The body is loaded only after the workflow is chosen.
 - Every step gets a `done_when` the agent can actually check ("report has a Sources section with at least 3 links"), not "step is done".

@@ -92,7 +92,7 @@ test('text from a blocked request is shown as text, never as HTML', async ({ pag
 })
 
 // -------- Every page fits the screen --------
-for (const path of ['/', '/create', '/skills', '/admin', '/sign-in', '/no-such-page']) {
+for (const path of ['/', '/create', '/skills', '/admin', '/standards', '/paper', '/gallery', '/sign-in', '/no-such-page']) {
   test(`no sideways scrolling on ${path}`, async ({ page }) => {
     await page.goto(path)
     await page.waitForTimeout(300)
@@ -104,4 +104,30 @@ for (const path of ['/', '/create', '/skills', '/admin', '/sign-in', '/no-such-p
 test('the custom cursor and rail appear only with a mouse', async ({ page, isMobile }) => {
   await page.goto('/create')
   await expect(page.locator('.cursor')).toHaveCount(isMobile ? 0 : 1)
+})
+
+// -------- Standards --------
+test('the standards page lists every rule and links every score to its file', async ({ page }) => {
+  await page.goto('/standards')
+  await expect(page.locator('.std-rules tbody tr')).toHaveCount(26)
+  const links = await page.locator('.std-scores a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href))
+  expect(links.length).toBeGreaterThan(0)
+  for (const href of links) expect(href).toMatch(/^https:\/\/github\.com\/rastodevv\/ShortHand\/blob\/main\/docs\/research\//)
+})
+
+// -------- Paper and gallery --------
+test('the paper renders and its links open the files on GitHub', async ({ page }) => {
+  await page.goto('/paper')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Shorthand')
+  const href = await page.locator('.paper a').first().getAttribute('href')
+  expect(href).toMatch(/^https:\/\/github\.com\/rastodevv\/ShortHand\/blob\/main\/docs\//)
+})
+
+test('the gallery lists ready-made skills that open on the sheet and download', async ({ page }) => {
+  await page.goto('/gallery')
+  await expect(page.locator('.index tbody tr').first()).toBeVisible()
+  const rows = await page.locator('.index tbody tr').count()
+  await expect(page.locator('a[download]')).toHaveCount(rows)
+  await page.locator('.gallery-name').first().click()
+  await expect(page.locator('.sheet pre')).toContainText('name:')
 })

@@ -1,0 +1,1 @@
+Build a skill that checks a job posting for biased or exclusionary language and suggests neutral rewrites for each problem it finds.

@@ -1,0 +1,1 @@
+Make a skill that turns a CSV of my expenses into a monthly summary by category with totals, and flags any single expense over 500 dollars.

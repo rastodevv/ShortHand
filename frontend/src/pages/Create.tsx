@@ -18,7 +18,9 @@ import './Create.css'
 /** The name in a pasted SKILL.md's header, so we can file it under that skill. */
 const nameOf = (text: string) => /^name:\s*([a-z0-9-]+)\s*$/m.exec(text)?.[1] ?? ''
 
-const fileLabel = (path: string) => (path === 'SKILL.md' ? 'SKILL.md' : path.split('/').slice(-2, -1)[0])
+// SKILL.md; a sub-skill by its name; a bundled file by its own name ("summarize.py").
+const fileLabel = (path: string) =>
+  path === 'SKILL.md' ? 'SKILL.md' : path.endsWith('/SKILL.md') ? path.split('/').at(-2)! : path.split('/').at(-1)!
 
 function Step({ n, title, active, children }: { n: number; title: string; active: boolean; children: React.ReactNode }) {
   const ref = useRef<HTMLElement>(null)

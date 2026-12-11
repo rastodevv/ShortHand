@@ -1,0 +1,70 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "skill": "expense-monthly-summary",
+        "purpose": "Read the expense CSV, group expenses by month and category, calculate totals, and flag any single expense over $500.",
+        "external": false,
+        "existing": false
+      }
+    ],
+    "final_output": "monthly_expense_summary",
+    "summary": "This skill turns your expense CSV into monthly totals by category. It also flags any single expense over $500."
+  },
+  "kind": "single",
+  "seconds": 51.6,
+  "usage": {
+    "guard": {
+      "gpt-6-luna": {
+        "input_tokens": 328,
+        "output_tokens": 54,
+        "total_tokens": 382,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 12
+        }
+      }
+    },
+    "plan": {
+      "gpt-6-luna": {
+        "input_tokens": 560,
+        "output_tokens": 119,
+        "total_tokens": 679,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 27
+        }
+      }
+    },
+    "agent": {
+      "gpt-6-luna": {
+        "output_tokens": 5871,
+        "input_token_details": {
+          "cache_creation": 10262,
+          "cache_read": 29576,
+          "audio": 0
+        },
+        "input_tokens": 40420,
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 1228
+        },
+        "total_tokens": 46291
+      }
+    }
+  },
+  "estimated_cost_usd": 0.00449,
+  "stopped": "",
+  "issues": [],
+  "delivered": "expense-monthly-summary.zip"
+}

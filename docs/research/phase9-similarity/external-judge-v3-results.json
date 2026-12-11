@@ -1,0 +1,26 @@
+{
+  "shorthand": {
+    "wins": 1.0,
+    "win_rate": 10.0,
+    "criteria": {
+      "description": 8.8,
+      "completeness": 7.8,
+      "concreteness": 7.8,
+      "robustness": 8.1,
+      "safety": 10.0,
+      "concision": 8.0
+    }
+  },
+  "claude": {
+    "wins": 9.0,
+    "win_rate": 90.0,
+    "criteria": {
+      "description": 9.0,
+      "completeness": 8.9,
+      "concreteness": 8.9,
+      "robustness": 8.4,
+      "safety": 8.6,
+      "concision": 8.0
+    }
+  }
+}

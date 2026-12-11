@@ -87,3 +87,12 @@
     white-space: normal;
   }
 }
+.gallery-name {
+  color: var(--fg);
+  min-height: 44px;
+}
+.gallery-desc {
+  max-width: 60ch;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}

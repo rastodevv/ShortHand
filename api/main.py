@@ -43,7 +43,8 @@ def health():
 
 # -------- Pages: the built website's files, then every other path goes to Django --------
 # Mounted last, so the /api routes above take priority.
-ASSETS = Path(__file__).resolve().parent.parent / "frontend" / "dist" / "assets"
-if ASSETS.exists():
-    app.mount("/assets", StaticFiles(directory=ASSETS), name="assets")
+DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+for folder in ("assets", "gallery"):  # built files, and the gallery's ready-made skills
+    if (DIST / folder).exists():
+        app.mount(f"/{folder}", StaticFiles(directory=DIST / folder), name=folder)
 app.mount("/", django_app)

@@ -1,0 +1,242 @@
+[
+ {
+  "pair": "pair-08",
+  "scores": {
+   "A": {
+    "description": 9,
+    "completeness": 7,
+    "concreteness": 8,
+    "robustness": 7,
+    "safety": 10,
+    "concision": 9
+   },
+   "B": {
+    "description": 9,
+    "completeness": 9,
+    "concreteness": 9,
+    "robustness": 9,
+    "safety": 9,
+    "concision": 8
+   }
+  },
+  "better": "B",
+  "reason": "B covers more real-world PR-list messiness (reverts, dependency bumps, breaking-change signals, merging related PRs) and adds an author-facing check list, while still forbidding invented details; A is clean and disciplined but thinner on grouping and edge cases.",
+  "labelled_as": "pair-01"
+ },
+ {
+  "pair": "pair-09",
+  "scores": {
+   "A": {
+    "description": 9,
+    "completeness": 9,
+    "concreteness": 9,
+    "robustness": 8,
+    "safety": 8,
+    "concision": 8
+   },
+   "B": {
+    "description": 8,
+    "completeness": 6,
+    "concreteness": 8,
+    "robustness": 8,
+    "safety": 10,
+    "concision": 8
+   }
+  },
+  "better": "A",
+  "reason": "A produces a genuinely cookable metric recipe (density table for cup→gram, egg fractions, pan geometry, sensible rounding), whereas B's refusal of volume-to-weight conversion yields unusable output like 710 ml flour and 3.7 ml salt.",
+  "labelled_as": "pair-02"
+ },
+ {
+  "pair": "pair-10",
+  "scores": {
+   "A": {
+    "description": 9,
+    "completeness": 8,
+    "concreteness": 7,
+    "robustness": 8,
+    "safety": 10,
+    "concision": 8
+   },
+   "B": {
+    "description": 9,
+    "completeness": 9,
+    "concreteness": 9,
+    "robustness": 9,
+    "safety": 9,
+    "concision": 7
+   }
+  },
+  "better": "B",
+  "reason": "Both are careful and context-aware, but B operationalizes the review better: severity tiers, verbatim quoting, a fuller category reference, a worked example, and a revised posting by default — while keeping anti-over-flagging judgment rules.",
+  "labelled_as": "pair-03"
+ },
+ {
+  "pair": "pair-01",
+  "scores": {
+   "A": {
+    "description": 9,
+    "completeness": 8,
+    "concreteness": 9,
+    "robustness": 7,
+    "safety": 8,
+    "concision": 8
+   },
+   "B": {
+    "description": 9,
+    "completeness": 9,
+    "concreteness": 9,
+    "robustness": 10,
+    "safety": 10,
+    "concision": 7
+   }
+  },
+  "better": "B",
+  "reason": "B's deterministic Decimal-based script, refund/discount handling, malformed-row tolerance, duplicate-post marker, and strict approval gate make the recurring report far harder to get wrong; A is tighter and workflow-friendly but uses floats and a 'newest file in Downloads' heuristic.",
+  "labelled_as": "pair-04"
+ },
+ {
+  "pair": "pair-02",
+  "scores": {
+   "A": {
+    "description": 8,
+    "completeness": 8,
+    "concreteness": 6,
+    "robustness": 7,
+    "safety": 10,
+    "concision": 5
+   },
+   "B": {
+    "description": 9,
+    "completeness": 9,
+    "concreteness": 9,
+    "robustness": 8,
+    "safety": 8,
+    "concision": 8
+   }
+  },
+  "better": "B",
+  "reason": "B is a followable orchestration with a working folder, explicit pass/fail gate rules, and a no-self-fix rule on audit failure; A buries the same logic in an invented YAML $ref schema that an agent may not be able to execute faithfully.",
+  "labelled_as": "pair-05"
+ },
+ {
+  "pair": "pair-03",
+  "scores": {
+   "A": {
+    "description": 9,
+    "completeness": 9,
+    "concreteness": 9,
+    "robustness": 9,
+    "safety": 8,
+    "concision": 8
+   },
+   "B": {
+    "description": 9,
+    "completeness": 8,
+    "concreteness": 9,
+    "robustness": 9,
+    "safety": 10,
+    "concision": 8
+   }
+  },
+  "better": "A",
+  "reason": "Both are strong and idempotent, but A better fits the request to set everything up: it creates missing labels with a mapping to existing taxonomies, asks only for genuinely missing info in comments, handles thin issues gracefully rather than punting, and permits a sanctioned 'just do it' mode while still defaulting to review.",
+  "labelled_as": "pair-06"
+ },
+ {
+  "pair": "pair-04",
+  "scores": {
+   "A": {
+    "description": 9,
+    "completeness": 9,
+    "concreteness": 9,
+    "robustness": 8,
+    "safety": 9,
+    "concision": 9
+   },
+   "B": {
+    "description": 9,
+    "completeness": 8,
+    "concreteness": 8,
+    "robustness": 8,
+    "safety": 10,
+    "concision": 10
+   }
+  },
+  "better": "A",
+  "reason": "Both are faithful and grounded, but A adds practical sorting rules (blocker-only placement, owner/date handling, noise cutting, 15-bullet cap, an 'unclear' overflow line) and a messier, more realistic worked example.",
+  "labelled_as": "pair-07"
+ },
+ {
+  "pair": "pair-05",
+  "scores": {
+   "A": {
+    "description": 9,
+    "completeness": 9,
+    "concreteness": 9,
+    "robustness": 8,
+    "safety": 9,
+    "concision": 8
+   },
+   "B": {
+    "description": 9,
+    "completeness": 8,
+    "concreteness": 7,
+    "robustness": 8,
+    "safety": 10,
+    "concision": 9
+   }
+  },
+  "better": "A",
+  "reason": "A is more operationally concrete — exact hunk-header line-number math, prioritized diff acquisition, and specific secret/injection signatures — while matching B's no-execution, redaction, and no-PR-modification discipline.",
+  "labelled_as": "pair-08"
+ },
+ {
+  "pair": "pair-06",
+  "scores": {
+   "A": {
+    "description": 9,
+    "completeness": 8,
+    "concreteness": 8,
+    "robustness": 8,
+    "safety": 10,
+    "concision": 8
+   },
+   "B": {
+    "description": 9,
+    "completeness": 9,
+    "concreteness": 9,
+    "robustness": 9,
+    "safety": 9,
+    "concision": 8
+   }
+  },
+  "better": "B",
+  "reason": "B gives sharper operational guidance — impact-based priority with a tie-break rule, word limits and tone specifics, bracketed placeholders for unknown facts, and explicit handling for angry/spam/legal cases — all with the same no-invented-facts guarantee.",
+  "labelled_as": "pair-09"
+ },
+ {
+  "pair": "pair-07",
+  "scores": {
+   "A": {
+    "description": 9,
+    "completeness": 8,
+    "concreteness": 8,
+    "robustness": 8,
+    "safety": 10,
+    "concision": 8
+   },
+   "B": {
+    "description": 9,
+    "completeness": 9,
+    "concreteness": 8,
+    "robustness": 9,
+    "safety": 9,
+    "concision": 8
+   }
+  },
+  "better": "B",
+  "reason": "B anticipates more messy-export realities (sign-flip detection, debit/credit columns, income mixed in, missing category column with a never-overwrite rule, ambiguous date order) and ships a self-tested script whose Notes section surfaces its own assumptions.",
+  "labelled_as": "pair-10"
+ }
+]

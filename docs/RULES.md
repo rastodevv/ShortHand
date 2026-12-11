@@ -24,6 +24,8 @@ Sources:
 | SK09 | Safe YAML only: no duplicate keys, no aliases (`*name`), no code tags | error | Report |
 | SK10 | The description says when to use the skill ("Use when …", "Use this whenever …"); a hint explains when a ` #` cut it short | error for created skills, warning for pasted ones | Ours |
 | SK11 | File under 100 KB | error | Ours |
+| SK12 | Bundled files (`scripts/`, `references/`) are mentioned in their skill's SKILL.md, belong to a skill in the package, and number 10 at most | error | Ours |
+| SK13 | Bundled Python scripts parse; packages outside the standard library, or no `--self-test`, only warn | error / warning | Ours |
 
 ## Workflow plans (`skillflow.py`, `contracts.py`)
 

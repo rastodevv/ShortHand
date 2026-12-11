@@ -1,0 +1,70 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "skill": "scale-recipe-metric",
+        "purpose": "Scale a recipe to the requested number of servings and convert all ingredient quantities to metric units.",
+        "external": false,
+        "existing": false
+      }
+    ],
+    "final_output": "scaled_metric_recipe",
+    "summary": "The skill takes a recipe and the desired number of servings. It adjusts ingredient quantities and presents them in metric units."
+  },
+  "kind": "single",
+  "seconds": 50.4,
+  "usage": {
+    "guard": {
+      "gpt-6-luna": {
+        "input_tokens": 323,
+        "output_tokens": 59,
+        "total_tokens": 382,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 17
+        }
+      }
+    },
+    "plan": {
+      "gpt-6-luna": {
+        "input_tokens": 555,
+        "output_tokens": 119,
+        "total_tokens": 674,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 32
+        }
+      }
+    },
+    "agent": {
+      "gpt-6-luna": {
+        "input_token_details": {
+          "cache_creation": 13112,
+          "cache_read": 27367,
+          "audio": 0
+        },
+        "input_tokens": 41051,
+        "total_tokens": 46876,
+        "output_token_details": {
+          "reasoning": 1469,
+          "audio": 0
+        },
+        "output_tokens": 5825
+      }
+    }
+  },
+  "estimated_cost_usd": 0.00473,
+  "stopped": "",
+  "issues": [],
+  "delivered": "scale-recipe-metric.zip"
+}

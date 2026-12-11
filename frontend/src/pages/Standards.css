@@ -1,0 +1,63 @@
+.standards {
+  max-width: 1180px;
+  gap: 48px;
+}
+.std-head {
+  display: grid;
+  gap: 16px;
+}
+.std-lede {
+  max-width: 64ch;
+  color: var(--muted);
+}
+.standards section {
+  display: grid;
+  gap: 16px;
+}
+.std-result {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.std-scores td {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  height: auto;
+}
+.std-scores th:first-child {
+  width: 34%;
+}
+.std-rules caption {
+  text-align: left;
+  padding: 16px 0 8px;
+  color: var(--fg);
+}
+.std-rules th:first-child {
+  width: 72px;
+}
+.std-rules td {
+  height: auto;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  vertical-align: top;
+}
+.std-id {
+  color: var(--signal);
+}
+.standards code {
+  font: inherit;
+  padding: 0 3px;
+  background: var(--rule);
+}
+.std-list {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: 10px;
+  max-width: 72ch;
+}
+.std-note {
+  max-width: 72ch;
+}
+.standards td a {
+  min-height: 0;
+}

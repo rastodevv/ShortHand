@@ -1,0 +1,82 @@
+{
+  "pair01-1": {
+    "task": "shopify",
+    "X": "claude"
+  },
+  "pair01-2": {
+    "task": "shopify",
+    "X": "shorthand"
+  },
+  "pair02-1": {
+    "task": "blog",
+    "X": "claude"
+  },
+  "pair02-2": {
+    "task": "blog",
+    "X": "shorthand"
+  },
+  "pair03-1": {
+    "task": "github",
+    "X": "claude"
+  },
+  "pair03-2": {
+    "task": "github",
+    "X": "shorthand"
+  },
+  "pair04-1": {
+    "task": "meeting-report",
+    "X": "shorthand"
+  },
+  "pair04-2": {
+    "task": "meeting-report",
+    "X": "claude"
+  },
+  "pair05-1": {
+    "task": "pr-security",
+    "X": "shorthand"
+  },
+  "pair05-2": {
+    "task": "pr-security",
+    "X": "claude"
+  },
+  "pair06-1": {
+    "task": "support-reply",
+    "X": "claude"
+  },
+  "pair06-2": {
+    "task": "support-reply",
+    "X": "shorthand"
+  },
+  "pair07-1": {
+    "task": "expenses",
+    "X": "shorthand"
+  },
+  "pair07-2": {
+    "task": "expenses",
+    "X": "claude"
+  },
+  "pair08-1": {
+    "task": "release-notes",
+    "X": "shorthand"
+  },
+  "pair08-2": {
+    "task": "release-notes",
+    "X": "claude"
+  },
+  "pair09-1": {
+    "task": "recipe",
+    "X": "claude"
+  },
+  "pair09-2": {
+    "task": "recipe",
+    "X": "shorthand"
+  },
+  "pair10-1": {
+    "task": "job-posting",
+    "X": "claude"
+  },
+  "pair10-2": {
+    "task": "job-posting",
+    "X": "shorthand"
+  }
+}

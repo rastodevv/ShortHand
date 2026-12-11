@@ -1,0 +1,70 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "skill": "user-facing-release-notes",
+        "purpose": "Turn merged pull request titles into clear, end-user-friendly release notes grouped by theme or feature.",
+        "external": false,
+        "existing": false
+      }
+    ],
+    "final_output": "release_notes",
+    "summary": "This skill transforms a list of merged pull request titles into release notes that are easy for users to understand. It groups related changes and describes their benefits without developer-focused wording."
+  },
+  "kind": "single",
+  "seconds": 24.6,
+  "usage": {
+    "guard": {
+      "gpt-6-luna": {
+        "input_tokens": 326,
+        "output_tokens": 50,
+        "total_tokens": 376,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 11
+        }
+      }
+    },
+    "plan": {
+      "gpt-6-luna": {
+        "input_tokens": 459,
+        "output_tokens": 132,
+        "total_tokens": 591,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 34
+        }
+      }
+    },
+    "agent": {
+      "gpt-6-luna": {
+        "output_token_details": {
+          "reasoning": 449,
+          "audio": 0
+        },
+        "output_tokens": 1407,
+        "total_tokens": 18847,
+        "input_tokens": 17440,
+        "input_token_details": {
+          "audio": 0,
+          "cache_creation": 6356,
+          "cache_read": 10559
+        }
+      }
+    }
+  },
+  "estimated_cost_usd": 0.00167,
+  "stopped": "",
+  "issues": [],
+  "delivered": "user-facing-release-notes.md"
+}

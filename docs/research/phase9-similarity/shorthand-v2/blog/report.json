@@ -1,0 +1,197 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "skill": "deep-research",
+        "purpose": "Research the requested topic and provide reliable findings and sources for the blog post.",
+        "external": false,
+        "existing": true
+      },
+      {
+        "skill": "seo-content-writer",
+        "purpose": "Write a blog post based on the research.",
+        "external": false,
+        "existing": true
+      },
+      {
+        "skill": "seo-audit",
+        "purpose": "Audit the draft and return pass or fail with notes; if it fails, stop the workflow and provide the audit notes.",
+        "external": false,
+        "existing": true
+      },
+      {
+        "skill": "wordpress",
+        "purpose": "Only after the audit passes, format the post and publish it to WordPress.",
+        "external": true,
+        "existing": true
+      }
+    ],
+    "final_output": "published_post_or_audit_notes",
+    "summary": "The workflow researches a topic, writes a blog post, and checks it with an SEO audit. It publishes the formatted post to WordPress only if the audit passes; otherwise, it stops and provides the audit notes."
+  },
+  "kind": "workflow",
+  "seconds": 53.4,
+  "usage": {
+    "guard": {
+      "gpt-6-luna": {
+        "input_tokens": 616,
+        "output_tokens": 66,
+        "total_tokens": 682,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 23
+        }
+      }
+    },
+    "plan": {
+      "gpt-6-luna": {
+        "input_tokens": 507,
+        "output_tokens": 434,
+        "total_tokens": 941,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 168
+        }
+      }
+    },
+    "agent": {
+      "gpt-6-luna": {
+        "output_tokens": 5239,
+        "output_token_details": {
+          "reasoning": 1977,
+          "audio": 0
+        },
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 70895,
+          "cache_creation": 23268
+        },
+        "input_tokens": 95211,
+        "total_tokens": 100450
+      }
+    }
+  },
+  "estimated_cost_usd": 0.00612,
+  "stopped": "",
+  "issues": [
+    {
+      "rule": "WF8",
+      "message": "couldn't check 'topic': deep-research has no '## Input' section",
+      "severity": "warning",
+      "where": "step research"
+    },
+    {
+      "rule": "WF8",
+      "message": "couldn't check 'topic': seo-content-writer has no '## Input' section",
+      "severity": "warning",
+      "where": "step draft"
+    },
+    {
+      "rule": "WF8",
+      "message": "couldn't check 'research': seo-content-writer has no '## Input' section",
+      "severity": "warning",
+      "where": "step draft"
+    },
+    {
+      "rule": "WF8",
+      "message": "couldn't check 'sources': seo-content-writer has no '## Input' section",
+      "severity": "warning",
+      "where": "step draft"
+    },
+    {
+      "rule": "WF8",
+      "message": "couldn't check 'target_keywords': seo-content-writer has no '## Input' section",
+      "severity": "warning",
+      "where": "step draft"
+    },
+    {
+      "rule": "WF8",
+      "message": "couldn't check 'audience': seo-content-writer has no '## Input' section",
+      "severity": "warning",
+      "where": "step draft"
+    },
+    {
+      "rule": "WF8",
+      "message": "couldn't check 'draft': seo-audit has no '## Input' section",
+      "severity": "warning",
+      "where": "step audit"
+    },
+    {
+      "rule": "WF8",
+      "message": "couldn't check 'target_keywords': seo-audit has no '## Input' section",
+      "severity": "warning",
+      "where": "step audit"
+    },
+    {
+      "rule": "WF8",
+      "message": "couldn't check 'draft': wordpress has no '## Input' section",
+      "severity": "warning",
+      "where": "step publish"
+    },
+    {
+      "rule": "WF8",
+      "message": "couldn't check 'audit_notes': wordpress has no '## Input' section",
+      "severity": "warning",
+      "where": "step publish"
+    },
+    {
+      "rule": "WF8",
+      "message": "couldn't check 'preview_only': wordpress has no '## Input' section",
+      "severity": "warning",
+      "where": "step publish"
+    },
+    {
+      "rule": "WF9",
+      "message": "external skill should skip work already done on a rerun",
+      "severity": "warning",
+      "where": "step publish"
+    },
+    {
+      "rule": "WF9",
+      "message": "external skill should offer a preview or dry-run mode",
+      "severity": "warning",
+      "where": "step publish"
+    },
+    {
+      "rule": "WF8",
+      "message": "couldn't check 'research_summary': deep-research has no '## Output' section",
+      "severity": "warning",
+      "where": "step draft"
+    },
+    {
+      "rule": "WF8",
+      "message": "couldn't check 'sources': deep-research has no '## Output' section",
+      "severity": "warning",
+      "where": "step draft"
+    },
+    {
+      "rule": "WF8",
+      "message": "couldn't check 'draft': seo-content-writer has no '## Output' section",
+      "severity": "warning",
+      "where": "step audit"
+    },
+    {
+      "rule": "WF8",
+      "message": "couldn't check 'draft': seo-content-writer has no '## Output' section",
+      "severity": "warning",
+      "where": "step publish"
+    },
+    {
+      "rule": "WF8",
+      "message": "couldn't check 'notes': seo-audit has no '## Output' section",
+      "severity": "warning",
+      "where": "step publish"
+    }
+  ],
+  "delivered": "research-write-audit-publish.zip"
+}

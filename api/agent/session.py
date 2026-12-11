@@ -4,6 +4,7 @@ import re
 from dataclasses import dataclass, field
 
 from api.validate import Issue, Plan, validate_single, validate_workflow
+from api.validate.bundle import check_bundle, is_bundled
 from api.validate.frontmatter import check_skill
 
 MAX_FIX_ROUNDS = 2  # decided rule: after the first validation, at most 2 rounds of fixes
@@ -32,7 +33,13 @@ class Session:
     def allowed_path(self, path: str) -> bool:
         if path == "SKILL.md":
             return True
+        if is_bundled(path):  # scripts/ and references/; inside skills/<name>/ only in workflows
+            return self.kind == "workflow" or not path.startswith("skills/")
         return self.kind == "workflow" and SUBSKILL_PATH_RE.match(path) is not None
+
+    def bundled(self) -> dict[str, str]:
+        """Scripts and reference files, by path."""
+        return {p: text for p, text in self.files.items() if is_bundled(p)}
 
     def created(self) -> dict[str, str]:
         """Sub-skills the agent wrote, by name."""
@@ -45,8 +52,9 @@ class Session:
         main = self.files.get("SKILL.md")
         if main is None:
             return [Issue("RUN", "SKILL.md has not been written yet")]
+        bundle = check_bundle(self.files)
         if self.kind == "single":
-            return validate_single(main) + self._single_name_matches_plan(main)
+            return validate_single(main) + self._single_name_matches_plan(main) + bundle
         # A created skill may never replace one the user already has (same name).
         clashes = [
             Issue(
@@ -57,7 +65,7 @@ class Session:
             for name in self.created()
             if name in self.pasted
         ]
-        return clashes + validate_workflow(main, self.created(), self.pasted, self.plan)
+        return clashes + validate_workflow(main, self.created(), self.pasted, self.plan) + bundle
 
     def _single_name_matches_plan(self, main: str) -> list[Issue]:
         # The user approved a plan naming the skill; the delivered file should use that name.

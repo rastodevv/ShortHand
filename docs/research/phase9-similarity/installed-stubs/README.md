@@ -1,0 +1,1 @@
+Stand-ins for the 4 skills the blog request says are installed. Each holds only a name and a one-line purpose: the same information the Claude author had (the names in the request). Used to run Shorthand v2 on the blog task.

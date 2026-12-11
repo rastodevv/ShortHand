@@ -1,0 +1,70 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "skill": "security-pr-diff-review",
+        "purpose": "Review a pull request diff for leaked secrets, SQL injection, unsafe input handling, and other security issues, then report concise findings with file and line references.",
+        "external": false,
+        "existing": false
+      }
+    ],
+    "final_output": "security_findings",
+    "summary": "The skill reviews the pull request diff for security problems and returns a short list of actionable findings. Each finding includes the affected file and line."
+  },
+  "kind": "single",
+  "seconds": 28.5,
+  "usage": {
+    "guard": {
+      "gpt-6-luna": {
+        "input_tokens": 337,
+        "output_tokens": 59,
+        "total_tokens": 396,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 16
+        }
+      }
+    },
+    "plan": {
+      "gpt-6-luna": {
+        "input_tokens": 470,
+        "output_tokens": 178,
+        "total_tokens": 648,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 50
+        }
+      }
+    },
+    "agent": {
+      "gpt-6-luna": {
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 1332
+        },
+        "input_tokens": 21963,
+        "output_tokens": 2714,
+        "total_tokens": 24677,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 13334,
+          "cache_creation": 8083
+        }
+      }
+    }
+  },
+  "estimated_cost_usd": 0.00255,
+  "stopped": "",
+  "issues": [],
+  "delivered": "security-pr-diff-review.md"
+}

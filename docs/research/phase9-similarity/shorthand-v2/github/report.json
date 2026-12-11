@@ -1,0 +1,94 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "skill": "read-new-issues",
+        "purpose": "Read the new GitHub issues and gather the details needed to triage them.",
+        "external": false,
+        "existing": false
+      },
+      {
+        "skill": "classify-issue-type",
+        "purpose": "Determine the appropriate type for each issue based on its contents.",
+        "external": false,
+        "existing": false
+      },
+      {
+        "skill": "check-duplicate-issues",
+        "purpose": "Compare each new issue with existing issues to identify likely duplicates.",
+        "external": false,
+        "existing": false
+      },
+      {
+        "skill": "label-issues",
+        "purpose": "Apply the appropriate type label to each new issue.",
+        "external": true,
+        "existing": false
+      },
+      {
+        "skill": "comment-on-issues",
+        "purpose": "Leave a comment on each new issue with the triage result and any likely duplicate references.",
+        "external": true,
+        "existing": false
+      }
+    ],
+    "final_output": "issue_triage_report",
+    "summary": "The workflow reads new issues, classifies their type, and checks whether they duplicate existing issues. It then applies type labels and comments on each issue with the triage result."
+  },
+  "kind": "workflow",
+  "seconds": 61.6,
+  "usage": {
+    "guard": {
+      "gpt-6-luna": {
+        "input_tokens": 358,
+        "output_tokens": 62,
+        "total_tokens": 420,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 20
+        }
+      }
+    },
+    "plan": {
+      "gpt-6-luna": {
+        "input_tokens": 491,
+        "output_tokens": 574,
+        "total_tokens": 1065,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 277
+        }
+      }
+    },
+    "agent": {
+      "gpt-6-luna": {
+        "output_token_details": {
+          "reasoning": 1328,
+          "audio": 0
+        },
+        "input_token_details": {
+          "audio": 0,
+          "cache_creation": 20715,
+          "cache_read": 70737
+        },
+        "total_tokens": 100094,
+        "output_tokens": 7817,
+        "input_tokens": 92277
+      }
+    }
+  },
+  "estimated_cost_usd": 0.00717,
+  "stopped": "",
+  "issues": [],
+  "delivered": "github-issue-triage.zip"
+}

@@ -69,9 +69,14 @@ Quotas: 1 skill a day and 1 workflow every 3 days. A 429 response says when the 
 .venv\Scripts\python -m api.rag.cli search "how do skills post safely?"
 .venv\Scripts\python -m api.eval.ragas_eval run6 --rerank         # RAGAS (real calls, ~$0.02)
 .venv\Scripts\python -m api.eval.compare                          # similarity to Claude's skills
+.venv\Scripts\python -m api.eval.similarity v4                    # phase 9 study: score a run (real calls, ~$0.04)
+.venv\Scripts\python -m api.eval.claude_judge <blind> <key> results-v4.json  # add blind Claude verdicts
+.venv\Scripts\python -m api.eval.external_judge build v4          # blind pack for an outside judge
+.venv\Scripts\python -m api.eval.scorecard                       # equal-weight scorecard for every run
+.venv\Scripts\python -m api.gallery v4                           # copy rule-clean skills into the website gallery
 ```
 
-The evaluation tools need `requirements-eval.txt` (it explains a two-step install). Results are in `docs/research/phase5-rag/` and `docs/research/phase5-compare/`.
+The evaluation tools need `requirements-eval.txt` (it explains a two-step install). Results are in `docs/research/phase5-rag/`, `docs/research/phase5-compare/` and `docs/research/phase9-similarity/`; the paper is [`docs/PAPER.md`](docs/PAPER.md).
 
 ## Checks
 
@@ -95,10 +100,11 @@ the Chrome already installed.
 | `api/validate/` | All skill and workflow rules, in plain Python (listed in [`docs/RULES.md`](docs/RULES.md)) |
 | `api/routes.py`, `api/auth.py` | The job API (streaming) and the Supabase sign-in check |
 | `api/flow/`, `api/jobs/` | Live task lists and streaming; jobs in Supabase (TTL, attempts, resume) |
-| `api/package.py` | Delivery: `.md` for a single skill, `.zip` for a workflow |
+| `api/package.py` | Delivery: `.md` for a single skill (a `.zip` when it bundles a script or reference file), `.zip` for a workflow |
 | `api/rag/` | Knowledge base: chunking, pgvector storage, hybrid search, reranker |
 | `api/eval/` | RAGAS evaluation and the comparison with Claude's skills |
 | `web/` | Django settings and the page route that serves the website (with its security headers) |
+| `api/gallery.py` | Builds the website's gallery of ready-made skills from a study run |
 | `frontend/` | The website: React + TypeScript (Vite). `src/lib/` talks to the API, `src/components/` holds the sheet, task list and workflow map, `src/pages/` the pages |
 | `supabase/` | SQL migrations (tables, RLS, Storage) and the Supabase CLI config |
 | `tests/` | pytest tests (`tests/db/` runs against the database, opt-in) |

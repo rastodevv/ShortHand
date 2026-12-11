@@ -1,0 +1,1 @@
+I want a skill that turns a customer support email into a polite reply in our friendly but brief tone, plus a one-line summary of the problem and a priority: low, normal or urgent.

@@ -62,8 +62,8 @@ def user_message(session: Session) -> str:
 def _package(session: Session) -> tuple[str, bytes]:
     main = session.files["SKILL.md"]
     if session.kind == "single":
-        return package_single(main)
-    return package_workflow(main, session.created())
+        return package_single(main, session.bundled())
+    return package_workflow(main, session.created(), session.bundled())
 
 
 # -------- Shared by run_job (command line) and stream_job (API) --------

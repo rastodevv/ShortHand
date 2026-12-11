@@ -1,0 +1,1 @@
+I paste raw meeting notes every Monday and want a skill that turns them into a short weekly report with Done, In progress and Blockers sections

@@ -1,0 +1,1 @@
+Write a skill that reviews a pull request diff for security problems like leaked secrets, SQL injection and unsafe input handling, and returns a short list of findings with the file and line for each.

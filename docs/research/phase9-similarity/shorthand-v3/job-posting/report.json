@@ -1,0 +1,70 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "skill": "job-posting-bias-review",
+        "purpose": "Review a job posting for biased or exclusionary language and suggest a neutral rewrite for each issue found.",
+        "external": false,
+        "existing": false
+      }
+    ],
+    "final_output": "reviewed_job_posting",
+    "summary": "The skill checks the job posting for language that may unfairly exclude or discourage candidates. It explains each issue it finds and suggests a more neutral rewrite."
+  },
+  "kind": "single",
+  "seconds": 40.5,
+  "usage": {
+    "guard": {
+      "gpt-6-luna": {
+        "input_tokens": 324,
+        "output_tokens": 57,
+        "total_tokens": 381,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 15
+        }
+      }
+    },
+    "plan": {
+      "gpt-6-luna": {
+        "input_tokens": 556,
+        "output_tokens": 125,
+        "total_tokens": 681,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 26
+        }
+      }
+    },
+    "agent": {
+      "gpt-6-luna": {
+        "input_token_details": {
+          "cache_read": 26809,
+          "audio": 0,
+          "cache_creation": 12333
+        },
+        "total_tokens": 43228,
+        "output_token_details": {
+          "reasoning": 486,
+          "audio": 0
+        },
+        "input_tokens": 39727,
+        "output_tokens": 3501
+      }
+    }
+  },
+  "estimated_cost_usd": 0.00349,
+  "stopped": "",
+  "issues": [],
+  "delivered": "job-posting-bias-review.zip"
+}

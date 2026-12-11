@@ -15,7 +15,13 @@ export default defineConfig(({ mode }) => {
     // Fonts and other assets stay files: inlined data: URLs would break the strict CSP
     // (web/urls.py), which a real check showed blocking the font.
     build: { assetsInlineLimit: 0 },
-    server: { port: 5173, proxy: { '/api': 'http://127.0.0.1:8000' } },
+    // fs.allow: the standards page reads docs/RULES.md; allow that one file, not the whole
+    // project (which holds .env), next to the frontend folder itself.
+    server: {
+      port: 5173,
+      proxy: { '/api': 'http://127.0.0.1:8000' },
+      fs: { allow: ['.', '../docs/RULES.md', '../docs/PAPER.md'] },
+    },
     test: { environment: 'node', include: ['src/**/*.test.ts'] }, // e2e/ is Playwright's
   }
 })

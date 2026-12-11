@@ -1,0 +1,70 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "skill": "weekly-meeting-report",
+        "purpose": "Turn the pasted meeting notes into a short weekly report with Done, In progress, and Blockers sections.",
+        "external": false,
+        "existing": false
+      }
+    ],
+    "final_output": "weekly_report",
+    "summary": "The skill will organize the notes into Done, In progress, and Blockers sections. It will keep the report short and use only information found in the notes."
+  },
+  "kind": "single",
+  "seconds": 29.2,
+  "usage": {
+    "guard": {
+      "gpt-6-luna": {
+        "input_tokens": 328,
+        "output_tokens": 53,
+        "total_tokens": 381,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 13
+        }
+      }
+    },
+    "plan": {
+      "gpt-6-luna": {
+        "input_tokens": 559,
+        "output_tokens": 135,
+        "total_tokens": 694,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 38
+        }
+      }
+    },
+    "agent": {
+      "gpt-6-luna": {
+        "total_tokens": 35852,
+        "input_tokens": 33256,
+        "output_tokens": 2596,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 23633,
+          "cache_creation": 9033
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 705
+        }
+      }
+    }
+  },
+  "estimated_cost_usd": 0.00268,
+  "stopped": "",
+  "issues": [],
+  "delivered": "weekly-meeting-report.md"
+}

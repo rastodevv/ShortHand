@@ -1,0 +1,42 @@
+{
+  "pair-01": {
+    "task": "shopify",
+    "A": "claude"
+  },
+  "pair-02": {
+    "task": "blog",
+    "A": "shorthand"
+  },
+  "pair-03": {
+    "task": "github",
+    "A": "shorthand"
+  },
+  "pair-04": {
+    "task": "meeting-report",
+    "A": "shorthand"
+  },
+  "pair-05": {
+    "task": "pr-security",
+    "A": "shorthand"
+  },
+  "pair-06": {
+    "task": "support-reply",
+    "A": "shorthand"
+  },
+  "pair-07": {
+    "task": "expenses",
+    "A": "claude"
+  },
+  "pair-08": {
+    "task": "release-notes",
+    "A": "claude"
+  },
+  "pair-09": {
+    "task": "recipe",
+    "A": "claude"
+  },
+  "pair-10": {
+    "task": "job-posting",
+    "A": "claude"
+  }
+}

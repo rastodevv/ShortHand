@@ -24,13 +24,14 @@ export function Strip() {
       <Link to="/" className="strip-name">
         Shorthand
       </Link>
-      {email && (
-        <nav className="strip-nav" aria-label="Main">
-          <NavLink to="/create">New</NavLink>
-          <NavLink to="/skills">Your skills</NavLink>
-          {me?.role === 'admin' && <NavLink to="/admin">Review</NavLink>}
-        </nav>
-      )}
+      <nav className="strip-nav" aria-label="Main">
+        {email && <NavLink to="/create">New</NavLink>}
+        {email && <NavLink to="/skills">Your skills</NavLink>}
+        <NavLink to="/standards">Standards</NavLink>
+        <NavLink to="/paper">Paper</NavLink>
+        <NavLink to="/gallery">Gallery</NavLink>
+        {me?.role === 'admin' && <NavLink to="/admin">Review</NavLink>}
+      </nav>
       <div className="strip-right meta">
         {me &&
           me.role !== 'admin' &&

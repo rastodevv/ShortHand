@@ -10,6 +10,9 @@ import { CheckEmail, NewPassword, ResetPassword, SignIn, SignUp } from './pages/
 import { Create } from './pages/Create'
 import { Home } from './pages/Home'
 import { SkillView, Skills } from './pages/Skills'
+import { Gallery } from './pages/Gallery'
+import { Paper } from './pages/Paper'
+import { Standards } from './pages/Standards'
 import './styles.css'
 
 // -------- Layout: the strip on every page --------
@@ -54,6 +57,9 @@ createRoot(document.getElementById('root')!).render(
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Home />} />
+            <Route path="standards" element={<Standards />} />
+            <Route path="paper" element={<Paper />} />
+            <Route path="gallery" element={<Gallery />} />
             <Route path="sign-in" element={<SignIn />} />
             <Route path="sign-up" element={<SignUp />} />
             <Route path="check-email" element={<CheckEmail />} />

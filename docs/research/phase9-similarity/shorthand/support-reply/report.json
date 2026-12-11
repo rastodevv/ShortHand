@@ -1,0 +1,70 @@
+{
+  "plan": {
+    "steps": [
+      {
+        "skill": "support-email-drafter",
+        "purpose": "Turn a customer support email into a polite, friendly but brief reply, a one-line problem summary, and a low, normal, or urgent priority.",
+        "external": false,
+        "existing": false
+      }
+    ],
+    "final_output": "draft_reply_summary_and_priority",
+    "summary": "The skill reads a customer support email and prepares a friendly, brief reply. It also gives a one-line summary of the problem and labels its priority as low, normal, or urgent."
+  },
+  "kind": "single",
+  "seconds": 25.5,
+  "usage": {
+    "guard": {
+      "gpt-6-luna": {
+        "input_tokens": 338,
+        "output_tokens": 53,
+        "total_tokens": 391,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 13
+        }
+      }
+    },
+    "plan": {
+      "gpt-6-luna": {
+        "input_tokens": 471,
+        "output_tokens": 154,
+        "total_tokens": 625,
+        "input_token_details": {
+          "audio": 0,
+          "cache_read": 0,
+          "cache_creation": 0
+        },
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 39
+        }
+      }
+    },
+    "agent": {
+      "gpt-6-luna": {
+        "input_tokens": 20549,
+        "output_token_details": {
+          "audio": 0,
+          "reasoning": 749
+        },
+        "input_token_details": {
+          "audio": 0,
+          "cache_creation": 7537,
+          "cache_read": 12458
+        },
+        "output_tokens": 1760,
+        "total_tokens": 22309
+      }
+    }
+  },
+  "estimated_cost_usd": 0.002,
+  "stopped": "",
+  "issues": [],
+  "delivered": "support-email-drafter.md"
+}

@@ -1,0 +1,1 @@
+I need a skill that takes a recipe and scales it to a different number of servings, converting all units to metric.

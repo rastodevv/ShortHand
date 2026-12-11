@@ -1,0 +1,63 @@
+/* -------- The paper reads like a printed document: one column, generous measure -------- */
+.paper {
+  max-width: 76ch;
+  gap: 0;
+  line-height: 24px;
+}
+.paper h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 16px;
+}
+.paper h2 {
+  font-size: 20px;
+  line-height: 28px;
+  margin: 40px 0 12px;
+}
+.paper p,
+.paper ul,
+.paper ol {
+  margin: 0 0 14px;
+}
+.paper li {
+  margin-bottom: 6px;
+}
+.paper em {
+  color: var(--muted);
+}
+.paper table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 20px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.paper th,
+.paper td {
+  text-align: left;
+  padding: 6px 10px 6px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.paper th {
+  color: var(--muted);
+  font-weight: 400;
+}
+.paper code {
+  font: inherit;
+  padding: 0 3px;
+  background: var(--rule);
+}
+.paper a {
+  color: var(--fg);
+}
+.paper a:hover {
+  color: var(--signal);
+}
+@media (max-width: 720px) {
+  .paper table {
+    display: block;
+    overflow-x: auto;
+  }
+}

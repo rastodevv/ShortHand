@@ -47,12 +47,17 @@ def make_tools(session: Session, search=None) -> list:
 
     @tool
     def write_file(path: str, content: str) -> str:
-        """Save a file to the draft. Paths: 'SKILL.md' (the main skill or workflow) and, for
-        workflows, 'skills/<name>/SKILL.md' for each sub-skill you create."""
+        """Save a file to the draft. Paths: 'SKILL.md' (the main skill or workflow); for
+        workflows, 'skills/<name>/SKILL.md' for each sub-skill you create; and bundled files a
+        skill uses: 'scripts/<file>' (.py, .sh, .js) or 'references/<file>' (.md, .json, .csv,
+        .txt), inside 'skills/<name>/' for a sub-skill's own files."""
         if session.finished:
             return "Refused: the job is finished."
         if not session.allowed_path(path):
-            return "Refused: path must be 'SKILL.md' or 'skills/<lowercase-name>/SKILL.md'."
+            return (
+                "Refused: use 'SKILL.md', 'skills/<name>/SKILL.md' (workflows), or a bundled "
+                "file such as 'scripts/report.py' or 'references/units.md'."
+            )
         if len(content) > MAX_FILE_CHARS:
             return f"Refused: file is over {MAX_FILE_CHARS} characters. Make it shorter."
         session.files[path] = content
