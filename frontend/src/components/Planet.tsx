@@ -115,7 +115,8 @@ export function Planet({ names, className }: { names: string[]; className?: stri
           g.fillStyle = muted
           g.fillRect(Math.round(p.x), Math.round(p.y), 1, 1)
         }
-      g.font = '6px "Geist Mono", monospace'
+      g.font = '7px "Geist Mono", monospace'
+      g.lineJoin = 'round'
       g.textBaseline = 'middle'
       for (const s of sats) {
         s.a += dt * s.v
@@ -124,6 +125,11 @@ export function Planet({ names, className }: { names: string[]; className?: stri
         g.globalAlpha = p.front ? 1 : 0.55
         g.fillStyle = fg
         g.fillRect(Math.round(p.x) - 1, Math.round(p.y) - 1, 2, 2)
+        g.globalAlpha = 1
+        g.lineWidth = 1.5
+        g.strokeStyle = css.getPropertyValue('--bg').trim()
+        g.strokeText(s.name, Math.round(p.x) + 4, p.y)
+        g.globalAlpha = p.front ? 1 : 0.55
         g.fillText(s.name, Math.round(p.x) + 4, p.y)
       }
       g.globalAlpha = 1

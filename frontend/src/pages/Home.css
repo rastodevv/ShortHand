@@ -13,11 +13,14 @@
 }
 .home-copy {
   position: relative;
-  max-width: 600px;
+  max-width: 860px;
   padding: 10vh 32px 96px;
   display: grid;
   gap: 24px;
   align-content: start;
+}
+.home-copy .display {
+  font-size: clamp(44px, 5vw, 76px);
 }
 .home-lede {
   max-width: 47ch;
@@ -25,6 +28,7 @@
   color: var(--muted);
 }
 .home-talk {
+  max-width: 600px;
   margin-top: 16px;
   display: grid;
   gap: 14px;

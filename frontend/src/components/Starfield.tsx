@@ -74,7 +74,7 @@ export function Starfield() {
         const par = 8 / s.z
         const x = Math.round(cx + (s.x / s.z) * f * 0.35 - look.x * par)
         const y = Math.round(cy + (s.y / s.z) * f * 0.35 - look.y * par)
-        const a = (0.18 + (1 - s.z) * 0.9) * (s.z > 0.5 ? 0.75 + 0.25 * Math.sin(t * 1.3 + s.p) : 1)
+        const a = (0.14 + (1 - s.z) * 0.66) * (s.z > 0.5 ? 0.75 + 0.25 * Math.sin(t * 1.3 + s.p) : 1)
         put(x, y, s.tint, a)
         if (s.z < 0.16) {
           put(x + 1, y, s.tint, a * 0.8)
