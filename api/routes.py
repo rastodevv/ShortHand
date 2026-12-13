@@ -7,6 +7,7 @@ Flow (SPEC.md): POST /api/jobs (safety + plan) -> POST /api/jobs/{id}/run (the u
 import asyncio
 import base64
 import json
+import logging
 import uuid
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -31,6 +32,9 @@ from api.jobs.store import JobStore
 
 router = APIRouter(prefix="/api")
 MAX_REQUEST = 200_000
+# Errors go to the server log (Vercel keeps it) by type only: messages can hold request text.
+logger = logging.getLogger("shorthand")
+OUTAGE = "The writing model isn't answering right now. Try again in a few minutes."
 
 
 # -------- Inputs --------
@@ -123,6 +127,14 @@ async def new_job(
         require_quota(store, user, ["single", "workflow"])
 
     async def events():
+        try:
+            async for event in plan_events():
+                yield event
+        except Exception as exc:  # a model outage: a clear message, never the raw error
+            logger.error("plan stopped: %s", type(exc).__name__)
+            yield sse({"type": "error", "message": OUTAGE})
+
+    async def plan_events():
         yield sse(list_event(before_plan()))
         yield sse(task_event("safety", "running"))
         with opener() as store:
@@ -219,6 +231,7 @@ async def _run(job_id: str, user: str, kind: str, pasted: dict, opener, svc: Ser
         except ValueError as exc:  # a pasted skill must be fixed first (our own message)
             yield sse({"type": "error", "message": str(exc)})
         except Exception as exc:  # never show raw errors: they can contain request details
+            logger.error("job %s stopped: %s", job_id, type(exc).__name__)
             yield sse(
                 {"type": "error", "message": f"The job stopped ({type(exc).__name__}). Resume it."}
             )

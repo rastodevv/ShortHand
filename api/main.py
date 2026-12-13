@@ -14,6 +14,7 @@ from django.core.asgi import get_asgi_application  # noqa: E402
 from fastapi import FastAPI  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 
+from api.limits import rate_limit  # noqa: E402
 from api.routes import open_store, router  # noqa: E402
 
 django_app = get_asgi_application()
@@ -33,6 +34,7 @@ async def lifespan(app: FastAPI):
 
 # -------- API routes: everything under /api --------
 app = FastAPI(title="Shorthand API", lifespan=lifespan)
+app.middleware("http")(rate_limit)
 app.include_router(router)
 
 
@@ -44,7 +46,24 @@ def health():
 # -------- Pages: the built website's files, then every other path goes to Django --------
 # Mounted last, so the /api routes above take priority.
 DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
-for folder in ("assets", "gallery"):  # built files, and the gallery's ready-made skills
+
+
+class Cached(StaticFiles):
+    """Static files with a cache time, so browsers and the CDN keep the site without us."""
+
+    def __init__(self, seconds: int, **kwargs):
+        super().__init__(**kwargs)
+        self.cache = f"public, max-age={seconds}" + (", immutable" if seconds > 86400 else "")
+
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        if response.status_code == 200:
+            response.headers["Cache-Control"] = self.cache
+        return response
+
+
+# Built files have a content hash in their names, so they can be kept for a year.
+for folder, seconds in (("assets", 31_536_000), ("gallery", 3600)):
     if (DIST / folder).exists():
-        app.mount(f"/{folder}", StaticFiles(directory=DIST / folder), name=folder)
+        app.mount(f"/{folder}", Cached(seconds, directory=DIST / folder), name=folder)
 app.mount("/", django_app)

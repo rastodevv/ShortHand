@@ -375,3 +375,37 @@ def test_admin_pages_are_for_admins_only(env):
     store.admins.add(USER)
     assert len(client.get("/api/admin/generations").json()) == 1
     assert client.get("/api/admin/flagged").status_code == 200
+
+
+# -------- Operations: model outage, per-IP limits --------
+def test_a_model_outage_while_planning_gives_a_clear_message(env):
+    store, holder = env
+    holder["model"] = FakeModel(messages=iter([]))  # no structured plan: the model call fails
+    found = events(client.post("/api/jobs", json={"request": "Make a weekly report skill"}))
+    assert found[-1] == {
+        "type": "error",
+        "message": "The writing model isn't answering right now. Try again in a few minutes.",
+    }
+    assert not store.jobs and not store.usage  # nothing created, nothing counted
+
+
+def test_too_many_job_starts_from_one_address_get_429(env, monkeypatch):
+    from api import limits
+
+    _, holder = env
+    monkeypatch.setattr(limits, "limiter", limits.Limiter())
+    monkeypatch.setattr(limits, "MODEL_WORK", (2, 3600))
+    assert [new_job(holder)[0] is not None for _ in range(2)] == [True, True]
+    refused = client.post("/api/jobs", json={"request": "one more"})
+    assert refused.status_code == 429 and "next_at" in refused.json()["detail"]
+    assert int(refused.headers["Retry-After"]) > 0
+
+
+def test_the_limiter_forgets_hits_older_than_its_window():
+    from api.limits import Limiter
+
+    now = [0.0]
+    limiter = Limiter(clock=lambda: now[0])
+    assert [limiter.wait("ip", 2, 60) for _ in range(3)] == [0, 0, 60]
+    now[0] = 61
+    assert limiter.wait("ip", 2, 60) == 0

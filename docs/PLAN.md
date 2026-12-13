@@ -217,6 +217,12 @@ _Progress 2026-12-12:_
 - Spending caps on every API key, rate limits per IP, error monitoring.
 - **Done when:** the live site survives a simulated model outage by serving cached pages.
 
+_Progress 2026-12-12:_
+- _☑ TTL and crash recovery (from Phase 4): jobs expire after 15 minutes, stop after 3 attempts, and interrupted jobs are listed for resuming by priority, then age._
+- _☑ Per-IP rate limits (`api/limits.py`): 120 API calls a minute, 12 model jobs an hour, answered with 429 and a retry time. `TRUST_PROXY` makes it read the visitor's address from Vercel's proxy header._
+- _☑ Model outage: the planning step now ends with a clear message instead of a broken stream (runs already did); pages and built files need no model, and built files are cached for a year (the gallery for an hour). Errors go to the server log by type only._
+- _☐ Next: deploy to Vercel, spending caps on both OpenAI keys (set in the OpenAI dashboard), and the live outage check._
+
 ## Phase 11: Share it ☐
 **Goal:** turn the project into CV and LinkedIn material.
 - Write the LinkedIn post from `LINKEDIN_NOTES.md`.
