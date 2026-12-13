@@ -98,11 +98,11 @@ test('file names keep their case on the board', async ({ page }) => {
 })
 
 // -------- Writing: the skill streams onto the same board, then prints there --------
-test('a single skill streams onto the board, then prints with its rules, Copy and Download', async ({ page, browserName, context, isMobile }) => {
+test('a single skill streams onto the board, then prints with its rules, Copy and Save', async ({ page, browserName, context, isMobile }) => {
   if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await ask(page, 'Turn my commits into a changelog for the team')
   await say(page, 'go')
-  const download = page.getByRole('button', { name: 'Download weekly-git-changelog.md' })
+  const download = page.getByRole('button', { name: 'Save weekly-git-changelog.md' })
   await expect(download).toBeVisible(WRITING)
   await expect(page).toHaveURL(/\/$/) // no popup, no other page
   await expect(page.getByRole('dialog')).toHaveCount(0)
@@ -138,7 +138,7 @@ test('a workflow: numbered stops you switch by typing, one button per file', asy
   await say(page, '3')
   await expect.poll(() => board(page)).toMatch(/ 3 =O= weekly-git-changelog\s+WRITE\s+IT/)
   await page.getByRole('button', { name: 'Write the workflow' }).click()
-  await expect(page.getByRole('button', { name: 'Download weekly-team-update.zip' })).toBeVisible(WRITING)
+  await expect(page.getByRole('button', { name: 'Save weekly-team-update.zip' })).toBeVisible(WRITING)
   await expect(page.getByRole('group', { name: 'Files' }).getByRole('button')).toHaveCount(4)
   await page.getByRole('group', { name: 'Files' }).getByRole('button', { name: 'closed-ticket-digest' }).click()
   await expect.poll(() => board(page)).toContain('name: closed-ticket-digest')
@@ -184,7 +184,7 @@ test('a stopped job resumes when you type resume', async ({ page }) => {
   await expect(conversation(page)).toContainText('The job stopped (TimeoutError). Resume it.', WRITING)
   await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible()
   await say(page, 'resume')
-  await expect(page.getByRole('button', { name: /^Download/ })).toBeVisible(WRITING)
+  await expect(page.getByRole('button', { name: /^Save/ })).toBeVisible(WRITING)
 })
 
 test('an expired job says why it cannot run', async ({ page }) => {
@@ -250,33 +250,44 @@ test('moving between signs puts keyboard focus on the new page', async ({ page }
   await expect(page.locator('main')).toBeFocused()
 })
 
-test('focus is visible: an ink ring on paper, an amber frame around the typing rows', async ({ page }) => {
+test('focus is visible: an amber ring on the board pages, an amber frame around the typing rows', async ({ page }) => {
   await page.goto('/standards')
   const link = page.locator('.page a').first()
   await link.focus()
-  expect(await link.evaluate((el) => getComputedStyle(el).outlineColor)).toBe('rgb(26, 20, 16)') // --ink
+  expect(await link.evaluate((el) => getComputedStyle(el).outlineColor)).toBe('rgb(255, 194, 61)') // --amber
   await page.goto('/')
   await box(page).focus()
   expect(await page.locator('.terminal-entry').evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid')
 })
 
-test('on a desktop the signs hang top right, some below others, and the board stands on posts', async ({ page, isMobile }) => {
+test('on a desktop the signs hang top right in one row, in order', async ({ page, isMobile }) => {
   test.skip(isMobile, 'phones fold every sign into the Menu sign')
   await page.goto('/')
   const nav = page.getByRole('navigation', { name: 'Station signs' })
-  const at = (name: string) => nav.getByText(name, { exact: true }).boundingBox()
   const title = (await page.locator('.station-name').boundingBox())!
-  const chat = (await at('Chat'))!
-  expect(chat.x).toBeGreaterThan(title.x + title.width) // beside the name, on the right
-  expect(chat.y).toBeLessThan(title.y + title.height) // on the same row, not below it
-  // Standards and Paper hang below Gallery; Daytime below Sign out.
-  const gallery = (await at('Gallery'))!
-  const paper = (await at('Paper'))!
-  expect(paper.x).toBe(gallery.x)
-  expect(paper.y).toBeGreaterThan(gallery.y)
-  // The board ends above the platform, so the station's columns show below it as its posts.
+  const signs = await nav.locator('#sign-list .sign').evaluateAll((ls) => ls.map((l) => ({ name: l.textContent, ...l.getBoundingClientRect().toJSON() })))
+  expect(signs.map((s) => s.name)).toEqual(['Chat', 'My skills', 'Gallery', 'Standards', 'Paper', 'Daytime', 'Sign out'])
+  expect(signs[0].x).toBeGreaterThan(title.x + title.width) // beside the name, on the right
+  expect(new Set(signs.map((s) => Math.round(s.y))).size).toBe(1) // one row, never stacked
+})
+
+// The reference's sizes (docs/reference/terminal.html), measured at 1280x720.
+test('the board sits where the reference puts it, with its grid', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'the phone has its own sizes')
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await page.goto('/')
   const frame = (await page.locator('.terminal-case').boundingBox())!
-  expect(frame.y + frame.height).toBeLessThanOrEqual(page.viewportSize()!.height * 0.77)
+  const near = (got: number, want: number) => expect(Math.abs(got - want)).toBeLessThanOrEqual(4)
+  near(frame.x, 180)
+  near(frame.y, 85)
+  near(frame.width, 920)
+  near(frame.height, 482)
+  const tile = (await page.locator('.terminal-screen .t').first().boundingBox())!
+  near(tile.width, 15)
+  near(tile.height, 24)
+  expect(await page.locator('.terminal-screen .t-row').first().locator('.t').count()).toBe(52)
+  const screen = (await page.locator('.terminal-screen').boundingBox())!
+  expect(Math.round((screen.height + 2) / (tile.height + 2))).toBe(11)
 })
 
 test('the board is medium-sized: the station stays in view below it', async ({ page }) => {
@@ -284,9 +295,12 @@ test('the board is medium-sized: the station stays in view below it', async ({ p
   const frame = (await page.locator('.terminal-case').boundingBox())!
   const view = page.viewportSize()!
   expect(frame.y + frame.height).toBeLessThan(view.height * 0.85) // the platform shows below it
-  // It hangs below the signs, not over them.
-  const signs = await page.locator('#sign-list').boundingBox() // hidden in the phone's menu
-  if (signs) expect(frame.y).toBeGreaterThanOrEqual(signs.y + signs.height)
+  // It rises beside the sign stacks but never under a sign.
+  const signs = await page.locator('#sign-list .sign:visible').evaluateAll((ls) => ls.map((l) => l.getBoundingClientRect().toJSON()))
+  for (const s of signs) {
+    const beside = s.right <= frame.x || s.left >= frame.x + frame.width
+    expect(beside || s.bottom <= frame.y).toBe(true)
+  }
 })
 
 test('on a phone the signs fold into one menu sign', async ({ page, isMobile }) => {
@@ -355,7 +369,7 @@ test('my skills: a numbered list; typing a number opens the file with its case k
   await say(page, '1')
   await expect(page).toHaveURL(/\/skills\/g1$/)
   await expect.poll(() => board(page)).toContain('name: weekly-git-changelog')
-  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download weekly-git-changelog.md' }).click()])
+  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save weekly-git-changelog.md' }).click()])
   expect(file.suggestedFilename()).toBe('weekly-git-changelog.md')
   await page.getByRole('link', { name: 'Back to my skills' }).click()
   await expect(page).toHaveURL(/\/skills$/)
@@ -372,8 +386,8 @@ test('the gallery: clicking a name opens it on the board; a package is downloade
   await expect.poll(() => board(page)).toContain('name: github-issue-triage')
   await expect(page.getByRole('button', { name: 'Copy' })).toBeVisible()
   await page.goto('/gallery/weekly-sales-report')
-  await expect(page.getByRole('region', { name: 'weekly-sales-report.zip, as text' })).toContainText('Download it below.')
-  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download weekly-sales-report.zip' }).click()])
+  await expect(page.getByRole('region', { name: 'weekly-sales-report.zip, as text' })).toContainText('Save it below.')
+  const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save weekly-sales-report.zip' }).click()])
   expect(file.suggestedFilename()).toBe('weekly-sales-report.zip')
 })
 

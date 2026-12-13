@@ -202,7 +202,7 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
       setStage('talk')
     } else if (job.phase === 'done' && job.result) {
       const failed = job.result.issues?.filter((i) => i.severity === 'error').length ?? 0
-      if (job.result.ok) say(`Your ticket is printed: ${job.result.filename}. Copy or download it below.`)
+      if (job.result.ok) say(`Your ticket is printed: ${job.result.filename}. Copy or save it below.`)
       else say(`It still broke ${failed} ${failed === 1 ? 'rule' : 'rules'} after 2 rounds of fixes. They're listed under the file.`, { tone: 'error' })
     }
   }, [job.phase, job.reasons, job.message, job.nextAt, job.jobId, job.result, say])

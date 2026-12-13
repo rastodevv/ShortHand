@@ -17,6 +17,7 @@ import { Signs } from './station/Signs'
 import './styles.css'
 import './station/station.css'
 import './station/terminal.css'
+import { Board } from './station/Board'
 
 // -------- Layout: one screen. The station behind, signs above, the ticket to type on below --------
 function Layout() {
@@ -56,12 +57,14 @@ function SignedIn() {
 
 function NotFound() {
   return (
-    <section className="page">
-      <h1 className="title">There's no platform here</h1>
-      <p>
-        Check the address, or <a href="/">go back to the chat</a>.
-      </p>
-    </section>
+    <Board title="No platform here">
+      <section className="page">
+        <h1 className="title">There's no platform here</h1>
+        <p>
+          Check the address, or <a href="/">go back to the chat</a>.
+        </p>
+      </section>
+    </Board>
   )
 }
 

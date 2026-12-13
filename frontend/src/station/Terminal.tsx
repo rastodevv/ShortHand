@@ -46,15 +46,8 @@ function useSize(box: React.RefObject<HTMLDivElement | null>) {
       const cols = Math.min(96, Math.floor(width / (narrow ? 11 : 17)))
       const w = (width - (cols - 1) * 2) / cols
       const h = Math.round(Math.max(w * 1.55, narrow ? 20 : 24))
-      // Wider screens: the board ends above the platform (77% down the station picture), so the
-      // station's columns show below it as its posts. Everything but the screen keeps its height.
-      // A phone's board needs its rows more than posts.
-      const screen = el.querySelector<HTMLElement>('.terminal-screen')
-      const room = narrow
-        ? innerHeight * 0.46
-        : innerHeight * 0.77 - el.getBoundingClientRect().top - (el.offsetHeight - (screen?.offsetHeight ?? 0))
-      const rows = Math.max(narrow ? 8 : 5, Math.min(12, Math.floor((room + 2) / (h + 2))))
-      setSize({ cols, rows, h, font: Math.min(w * 1.45, h * 0.74), narrow })
+      const rows = Math.max(8, Math.min(12, Math.floor((innerHeight * (narrow ? 0.46 : 0.4)) / (h + 2))))
+      setSize({ cols, rows, h, font: Math.min(w * 2, h * 0.98), narrow })
     }
     fit()
     const watch = new ResizeObserver(fit)
@@ -68,16 +61,56 @@ function useSize(box: React.RefObject<HTMLDivElement | null>) {
   return size
 }
 
+// -------- Flips: a changed tile runs through 3 letters, 45 ms each, rippling left to right --------
+// One shared timer drives every flipping tile. It edits the tile's own text node, the one React
+// rendered, and ends on the letter React put there.
+const ABC = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,?!'-:/()[]>#"
+const flipping = new Map<Text, string[]>()
+let flipTimer = 0
+function flipTick() {
+  for (const [letter, queue] of flipping) {
+    const next = queue.shift()
+    if (next === undefined) flipping.delete(letter)
+    else if (next !== letter.data) {
+      letter.data = next
+      letter.parentElement?.animate([{ transform: 'scaleY(.2)' }, { transform: 'none' }], 45)
+    }
+  }
+  if (!flipping.size) {
+    clearInterval(flipTimer)
+    flipTimer = 0
+  }
+}
+
 // -------- One row of tiles; memo, so a streamed word redraws only the rows it changed --------
-const TileRow = memo(function TileRow({ row, n, cols }: { row: Row; n: number; cols: number }) {
+const TileRow = memo(function TileRow({ row, n, cols, flip }: { row: Row; n: number; cols: number; flip: boolean }) {
+  const el = useRef<HTMLDivElement>(null)
+  const was = useRef(flip ? '' : row.text) // a flipping board starts blank, so its first words flip in
+  useLayoutEffect(() => {
+    const before = was.current
+    was.current = row.text
+    if (!flip || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    el.current!.querySelectorAll('.t').forEach((tile, i) => {
+      const letter = tile.firstChild as Text | null
+      const from = before[i] ?? ' '
+      const to = row.text[i] ?? ' '
+      if (!letter || from === to || !ABC.includes(to)) return
+      const at = ABC.indexOf(to)
+      letter.data = from
+      flipping.set(letter, [...Array<string>(i >> 3).fill(from), ...[2, 1, 0].map((k) => ABC[(at - k + ABC.length) % ABC.length])])
+    })
+    if (flipping.size && !flipTimer) flipTimer = window.setInterval(flipTick, 45)
+  }, [row.text, flip])
   return (
-    <div className={`t-row${row.yours ? ' t-yours' : ''}${row.pick ? ' t-pick' : ''}`} data-row={n}>
+    <div ref={el} className={`t-row${row.yours ? ' t-yours' : ''}${row.pick ? ' t-pick' : ''}`} data-row={n}>
       {Array.from({ length: cols }, (_, i) => (
         <span key={i} className="t">{row.text[i] ?? ' '}</span>
       ))}
     </div>
   )
-})
+},
+// Rows are rebuilt on every render, so compare what they show, not the objects themselves.
+(a, b) => a.n === b.n && a.cols === b.cols && a.flip === b.flip && a.row.text === b.row.text && a.row.yours === b.row.yours && a.row.pick === b.row.pick)
 
 export function Terminal({ view }: { view: View }) {
   const c = useConversation()
@@ -90,6 +123,7 @@ export function Terminal({ view }: { view: View }) {
   const { cols, rows, h, font } = useSize(box)
   const [note, setNote] = useState('')
   const [caret, setCaret] = useState(0)
+  const [focused, setFocused] = useState(false)
   const { job, stage, kind } = c
   const steps = job.plan?.steps ?? []
 
@@ -114,13 +148,11 @@ export function Terminal({ view }: { view: View }) {
   let hint = 'Enter sends.'
 
   if (view.kind === 'chat' && stage === 'talk') {
-    // Your latest message and the reply at the top; earlier ones are above, a scroll away.
+    // Only your latest message and its reply; each new exchange replaces the last.
     const last = exchange(c.messages)
-    const older = sayRows(c.messages.slice(0, c.messages.length - last.length))
-    all = [...older, ...sayRows(c.talking ? [...last.slice(-1), { id: -1, from: 'shorthand', text: 'One moment', at: '' }] : last)]
-    opensAt = older.length
+    all = sayRows(c.talking ? [...last.slice(-1), { id: -1, from: 'shorthand', text: 'One moment', at: '' }] : last).slice(0, rows)
   } else if (view.kind === 'chat' && stage === 'checks') {
-    title = job.plan ? 'Your plan' : 'Preparing'
+    title = 'Preparing'
     // While planning: the checklist. Once the plan is ready, it takes the board.
     const list: Row[] = job.plan ? [] : job.planTasks.map((t) => ({ text: `[${MARK[t.status]}] ${t.label.toUpperCase()}` }))
     if (job.plan) {
@@ -148,7 +180,8 @@ export function Terminal({ view }: { view: View }) {
     all = fitted.length <= rows ? centred(fitted, cols, rows) : fitted
   } else if (view.kind === 'chat' || view.kind === 'ticket') {
     // Writing, or the printed ticket: the conversation above, then the rule check and the skill in its own case.
-    title = job.phase === 'running' ? `Writing ${current ? fileLabel(current) : 'your skill'}` : job.result?.filename ?? 'Ticket'
+    const ticketName = `${(job.result?.filename ?? 'skill').replace(/\.(md|zip)$/, '')} / ${current ? fileLabel(current) : 'SKILL.md'}`
+    title = job.phase === 'running' ? 'Writing your skill' : view.kind === 'chat' ? 'Ready. Scroll up for messages' : paths.length ? ticketName : 'Ticket'
     if (view.kind === 'ticket' && !paths.length)
       all = centred([{ text: 'NO TICKET YET.' }, { text: 'SEND A MESSAGE, AND YOUR SKILL PRINTS HERE.' }], cols, rows)
     else {
@@ -169,7 +202,7 @@ export function Terminal({ view }: { view: View }) {
         ]
     hint = 'Type a number to open that skill.'
   } else {
-    title = view.title
+    title = view.title.endsWith('.md') ? `${view.title.slice(0, -3)} / SKILL.md` : view.title
     all = view.status ? centred([{ text: view.status.toUpperCase() }], cols, rows) : fileRows(view.text.replace(/\n$/, ''), cols)
     hint = 'Scroll with the wheel, arrows or Page Up and Down.'
   }
@@ -179,12 +212,19 @@ export function Terminal({ view }: { view: View }) {
   const rowH = h + 2
   const screenKey = `${view.kind}:${stage}:${title}:${job.phase}:${current}:${c.messages.length}`
   const showsChatRows = view.kind === 'chat' && stage === 'talk'
+  // Chat and lists flip; streamed text and opened files land at once (a flip would garble them).
+  const flips = view.kind === 'list' || (view.kind === 'chat' && stage !== 'write')
 
-  // A new screen opens where it should; after that the board scrolls like any page.
+  // A new screen opens where it should; after that the board scrolls like any page. (Not on
+  // every streamed token: while writing, opensAt moves with each one, and you may have scrolled up.)
+  const opens = useRef(0)
   useLayoutEffect(() => {
-    screen.current?.scrollTo({ top: opensAt * rowH, behavior: 'instant' })
+    opens.current = opensAt
+  })
+  useLayoutEffect(() => {
+    screen.current?.scrollTo({ top: opens.current * rowH, behavior: 'instant' })
     stuck.current = true
-  }, [screenKey, opensAt, rowH])
+  }, [screenKey, rowH])
   // While the skill is written, the newest line stays in view unless you scrolled up.
   useLayoutEffect(() => {
     const el = screen.current
@@ -199,7 +239,7 @@ export function Terminal({ view }: { view: View }) {
   const typed = c.draft.toUpperCase()
   const width = cols * INPUT_ROWS - 2
   const start = Math.max(0, caret - width + 1)
-  const entryText = '> ' + typed.slice(start, start + width)
+  const entryText = '> ' + (typed || (focused ? '' : 'CLICK AND TYPE ANYTHING')).slice(start, start + width)
 
   // -------- Typing: commands for the screen in view, otherwise a chat message --------
   const submit = (event: FormEvent) => {
@@ -285,7 +325,7 @@ export function Terminal({ view }: { view: View }) {
         )}
         <button type="button" className="foot-btn" onClick={() => copy(skillText, current ? fileLabel(current) : 'the file')}>Copy</button>
         {job.result?.ok ? (
-          <button type="button" className="foot-btn foot-go" onClick={downloadJob}>Download {job.result.filename}</button>
+          <button type="button" className="foot-btn foot-go" onClick={downloadJob}>Save {job.result.filename}</button>
         ) : (
           <button type="button" className="foot-btn foot-go" onClick={c.reword}>Reword and try again</button>
         )}
@@ -295,7 +335,7 @@ export function Terminal({ view }: { view: View }) {
     actions = (
       <>
         {!view.status && <button type="button" className="foot-btn" onClick={() => copy(view.text, view.title)}>Copy</button>}
-        {view.download && <button type="button" className="foot-btn foot-go" onClick={view.download}>Download {view.title}</button>}
+        {view.download && <button type="button" className="foot-btn foot-go" onClick={view.download}>Save {view.title}</button>}
         <Link to={view.back.to} className="foot-btn">{view.back.label}</Link>
       </>
     )
@@ -316,15 +356,17 @@ export function Terminal({ view }: { view: View }) {
   return (
     <section className="terminal" aria-label={title}>
       <div className="terminal-case" ref={box} style={{ '--cols': cols, '--h': `${h}px`, '--f': `${font}px` } as React.CSSProperties}>
+        <i className="lamp" aria-hidden="true" />
+        <i className="lamp" aria-hidden="true" />
         <div className="terminal-bar">
           <span>{title}</span>
-          <time dateTime={now.toISOString()}>{now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</time>
+          <time dateTime={now.toISOString()}>{now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</time>
         </div>
         <div className="terminal-heads" aria-hidden="true" data-off={showsChatRows ? undefined : ''}>
           {cols > 44 ? (
             <>
-              <span style={{ gridColumn: '1 / 7' }}>Time</span>
-              <span style={{ gridColumn: '7 / 17' }}>From</span>
+              <span style={{ gridColumn: '1 / 6' }}>Time</span>
+              <span style={{ gridColumn: '7 / 16' }}>From</span>
               <span style={{ gridColumn: '17 / -1' }}>Message</span>
             </>
           ) : (
@@ -350,13 +392,13 @@ export function Terminal({ view }: { view: View }) {
           }}
         >
           {all.map((row, n) => (
-            <TileRow key={n} row={row} n={n} cols={cols} />
+            <TileRow key={n} row={row} n={n} cols={cols} flip={flips} />
           ))}
         </div>
         <form className="terminal-entry" onSubmit={submit}>
           <div className="terminal-typed" aria-hidden="true">
             {Array.from({ length: cols * INPUT_ROWS }, (_, n) => (
-              <span key={n} className={`t t-yours ${n === caret - start + 2 ? 't-cursor' : ''}`}>
+              <span key={n} className={`t t-yours${focused && n === caret - start + 2 ? ' t-cursor' : ''}`}>
                 {entryText[n] ?? ' '}
               </span>
             ))}
@@ -368,6 +410,7 @@ export function Terminal({ view }: { view: View }) {
             className="terminal-input"
             autoComplete="off"
             enterKeyHint="send"
+            autoFocus // as in the reference; a new page still moves focus to itself for screen readers
             maxLength={2000}
             aria-label="Message. Press Enter to send."
             aria-describedby="board-hint"
@@ -377,6 +420,8 @@ export function Terminal({ view }: { view: View }) {
               setCaret(e.target.selectionStart ?? e.target.value.length)
             }}
             onSelect={(e) => setCaret(e.currentTarget.selectionStart ?? 0)}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
             onKeyDown={(e) => {
               const by = { PageUp: rows - 1, PageDown: 1 - rows, ArrowUp: 1, ArrowDown: -1 }[e.key]
               if (by) {
@@ -392,7 +437,10 @@ export function Terminal({ view }: { view: View }) {
               {(Object.keys(NAMES) as Kind[]).map((k) => {
                 const q = me.quota[k]
                 const ready = q.left !== 0 || !q.next_at
-                return <span key={k}>{ready ? `${NAMES[k]} ready` : `${NAMES[k]} in ${countdown(new Date(q.next_at!).getTime() - now.getTime())}`}</span>
+                // The plate shows the two largest units, as in the reference: "Workflow in 2d 04h".
+                if (ready) return <span key={k}>{NAMES[k]} ready</span>
+                const wait = countdown(new Date(q.next_at!).getTime() - now.getTime()).split(' ').slice(0, 2).join(' ')
+                return <span key={k}>{`${NAMES[k]} in ${wait}`}</span>
               })}
               {me.quota.chat && <span>{me.quota.chat.left ?? me.quota.chat.limit} messages left today</span>}
             </span>

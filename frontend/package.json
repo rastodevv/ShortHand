@@ -13,9 +13,9 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@fontsource/barlow-condensed": "^5.3.1",
     "@fontsource/overpass": "^5.3.1",
     "@fontsource/press-start-2p": "^5.3.1",
+    "@fontsource/vt323": "^5.3.1",
     "@supabase/supabase-js": "^2.120.0",
     "motion": "^15.0.2",
     "react": "^19.3.1",

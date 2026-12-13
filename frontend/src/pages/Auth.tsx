@@ -4,6 +4,7 @@ import { useSession } from '../lib/session'
 import { useAction } from '../lib/useAction'
 import { useTitle } from '../lib/useTitle'
 import { DEMO, supabase } from '../lib/supabase'
+import { Board } from '../station/Board'
 
 // -------- Sign up, sign in and password reset: Supabase Auth, from the browser --------
 // Supabase's own messages are shown as text; they never contain HTML from us.
@@ -32,24 +33,26 @@ function Form({
     onSubmit()
   }
   return (
-    <section className="page narrow">
-      <h1 className="title">{title}</h1>
-      <form onSubmit={handle} className="page-form" style={{ display: 'grid', gap: 16 }}>
-        {children}
-        {error && (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        )}
-        <div style={{ display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap' }}>
-          <button className="btn" disabled={busy}>
-            {busy ? `${submit}…` : submit}
-          </button>
-          {after}
-        </div>
-      </form>
-      {below}
-    </section>
+    <Board title={title} narrow>
+      <section className="page">
+        <h1 className="title">{title}</h1>
+        <form onSubmit={handle} className="page-form" style={{ display: 'grid', gap: 16 }}>
+          {children}
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
+          <div style={{ display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap' }}>
+            <button className="btn" disabled={busy}>
+              {busy ? `${submit}…` : submit}
+            </button>
+            {after}
+          </div>
+        </form>
+        {below}
+      </section>
+    </Board>
   )
 }
 
@@ -180,14 +183,16 @@ export function CheckEmail() {
   useTitle('Check your email')
   const email = (useLocation().state as { email?: string } | null)?.email
   return (
-    <section className="page narrow">
-      <h1 className="title">Check your email</h1>
-      <p>
-        We sent a link to {email ? <strong style={{ fontWeight: 400 }}>{email}</strong> : 'your address'}.
-        Open it to finish signing up.
-      </p>
-      <p className="muted">No email after a few minutes? Check your spam folder, or sign up again.</p>
-    </section>
+    <Board title="Check your email" narrow>
+      <section className="page">
+        <h1 className="title">Check your email</h1>
+        <p>
+          We sent a link to {email ? <strong style={{ fontWeight: 400 }}>{email}</strong> : 'your address'}.
+          Open it to finish signing up.
+        </p>
+        <p className="muted">No email after a few minutes? Check your spam folder, or sign up again.</p>
+      </section>
+    </Board>
   )
 }
 
@@ -199,10 +204,12 @@ export function ResetPassword() {
 
   if (sent)
     return (
-      <section className="page narrow">
-        <h1 className="title">Check your email</h1>
-        <p>If {email} has an account, a link to choose a new password is on its way.</p>
-      </section>
+      <Board title="Check your email" narrow>
+        <section className="page">
+          <h1 className="title">Check your email</h1>
+          <p>If {email} has an account, a link to choose a new password is on its way.</p>
+        </section>
+      </Board>
     )
   return (
     <Form
@@ -236,12 +243,14 @@ export function NewPassword() {
   if (!ready) return null
   if (!email && !DEMO)
     return (
-      <section className="page narrow">
-        <h1 className="title">This link has expired</h1>
-        <p>
-          Reset links work once and for one hour. <Link to="/reset-password">Send a new one</Link>.
-        </p>
-      </section>
+      <Board title="This link has expired" narrow>
+        <section className="page">
+          <h1 className="title">This link has expired</h1>
+          <p>
+            Reset links work once and for one hour. <Link to="/reset-password">Send a new one</Link>.
+          </p>
+        </section>
+      </Board>
     )
   return (
     <Form

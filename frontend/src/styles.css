@@ -1,7 +1,7 @@
 @import '@fontsource/overpass/400.css';
 @import '@fontsource/overpass/700.css';
 @import '@fontsource/press-start-2p/400.css';
-@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/vt323/400.css';
 
 /* -------- Colours: the station (docs/reference/station.html) -------- */
 :root {
@@ -24,7 +24,7 @@
 
   --font: 'Overpass', system-ui, sans-serif;
   --pixel: 'Press Start 2P', ui-monospace, monospace; /* signs and headings */
-  --flapfont: 'Barlow Condensed', 'Arial Narrow', sans-serif; /* the flaps */
+  --vt: 'VT323', ui-monospace, monospace; /* the tiles, headings and footer on the board */
   --mono: ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace; /* files, names */
   --display: var(--pixel);
   color-scheme: dark;
@@ -67,10 +67,6 @@ a {
 :focus-visible {
   outline: 3px solid var(--focus, var(--amber));
   outline-offset: 3px;
-}
-/* Amber is about 1.5:1 on paper, too faint to see: on paper the ring is ink (WCAG 1.4.11). */
-.page {
-  --focus: var(--ink);
 }
 ::placeholder {
   color: var(--muted);

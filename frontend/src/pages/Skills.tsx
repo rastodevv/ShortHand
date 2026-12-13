@@ -99,7 +99,7 @@ export function SkillView() {
         kind: 'file',
         title: file?.filename ?? 'My skills',
         text,
-        status: error || (!file ? 'Opening the skill' : zip ? `${file.filename} is a workflow package. Download it below.` : undefined),
+        status: error || (!file ? 'Opening the skill' : zip ? `${file.filename} is a workflow package. Save it below.` : undefined),
         download: file ? () => save(file) : undefined,
         back: { to: '/skills', label: 'Back to my skills' },
       }}

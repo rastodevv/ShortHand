@@ -55,7 +55,7 @@ export function GalleryFile() {
 
   const zip = entry?.file.endsWith('.zip')
   const status =
-    error || failed || (!entries ? 'Opening the skill' : !entry ? "That skill isn't in the gallery." : zip ? `${entry.file} holds ${entry.files.length} files: ${entry.files.join(', ')}. Download it below.` : !text ? 'Opening the skill' : undefined)
+    error || failed || (!entries ? 'Opening the skill' : !entry ? "That skill isn't in the gallery." : zip ? `${entry.file} holds ${entry.files.length} files: ${entry.files.join(', ')}. Save it below.` : !text ? 'Opening the skill' : undefined)
   return (
     <Terminal
       view={{

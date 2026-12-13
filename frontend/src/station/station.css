@@ -22,23 +22,22 @@
   top: 12px;
 }
 
-/* -------- The top: the station's name, and the signs hanging from two chains -------- */
+/* -------- The top: the station's name, and the signs hanging from two chains (reference) -------- */
 .station-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 0 3vw;
+  gap: 12px;
+  padding: 0 2vw;
 }
 .station-name {
   flex: none;
-  margin: 10px 0 0;
+  margin: 10px auto 0 0;
   padding: 10px 14px;
   background: var(--enamel);
   color: var(--chalk);
   border: 3px solid var(--chalk);
-  outline: 3px solid var(--enamel);
-  font: 15px var(--pixel);
+  font: 15px/1.4 var(--pixel);
   text-decoration: none;
 }
 .signs {
@@ -49,45 +48,36 @@
   margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 10px;
+  flex-wrap: nowrap; /* one row: when it doesn't fit, Daytime and Sign out fold into Menu */
+  gap: 12px;
 }
-/* A stack: a sign, and more hanging below it on short chains. */
-.sign-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+.sign-more {
+  position: relative;
 }
-.sign-stack > .sign + .sign {
-  margin-top: 0;
-}
-.sign-stack > .sign + .sign::before {
-  height: 10px;
-}
-/* The sign is a 44 px tap target; its plate (::after) is 34 px, as in the reference, with
-   the spare 10 px below it. ::before draws both chains. */
+/* The sign is a 44 px tap target. Its plate (::after) is the reference's sign, 20 px from the
+   top; the spare 8 px above it is under the chains. ::before draws both chains. */
 .sign {
   position: relative;
   isolation: isolate;
   display: inline-flex;
   align-items: flex-start;
   min-height: 44px;
-  margin-top: 20px;
-  padding: 12px 12px 0;
+  margin-top: 12px;
+  padding: 20px 15px 12px;
   border: 0;
   background: none;
   color: var(--chalk);
-  font: 9px/1.2 var(--pixel);
+  font: 9px/12px var(--pixel);
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 }
 .sign::before {
   content: '';
   position: absolute;
-  bottom: 100%;
-  left: 12px;
-  right: 12px;
+  bottom: calc(100% - 8px);
+  left: 15px;
+  right: 15px;
   height: 20px;
   --chain: repeating-linear-gradient(var(--brass) 0 5px, var(--brass-dark) 5px 8px);
   background: var(--chain) left / 3px 100% no-repeat, var(--chain) right / 3px 100% no-repeat;
@@ -95,7 +85,7 @@
 .sign::after {
   content: '';
   position: absolute;
-  inset: 0 0 10px;
+  inset: 8px 0 0;
   z-index: -1;
   background: var(--enamel);
   border: 3px solid var(--brass);
@@ -113,68 +103,128 @@
 .sign-menu {
   display: none;
 }
+/* The Menu sign's list, and a phone's: plain rows on an enamel panel, no chains or frames. */
+.sign-drop {
+  list-style: none;
+  margin: 0;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 4;
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  background: var(--enamel);
+  border: 3px solid var(--brass);
+}
+.sign-drop .sign {
+  margin-top: 0;
+  width: 100%;
+  align-items: center;
+  padding: 0 12px;
+}
+.sign-drop .sign::before {
+  display: none;
+}
+.sign-drop .sign::after {
+  inset: 0;
+  border: 0;
+}
 
 /* -------- The middle: one page at a time, on the same screen -------- */
 .station-main {
   outline: none; /* focused only to move screen readers to a new page; never typed in */
   min-height: 0;
   overflow: auto;
-  padding: 20px 3vw 0;
+  padding: calc(var(--px) * 9) 2vw 0;
   display: flex;
   justify-content: center;
+  align-items: flex-start;
 }
 
-/* -------- Every other page: a poster on paper, hanging in the station -------- */
+/* -------- Every other page: its content on the board's screen (Board.tsx) --------
+   The page colours switch from paper to the board: cream text, amber links and focus. */
+.terminal-narrow {
+  width: min(560px, 100%);
+}
+.board-text {
+  --ink: var(--cream);
+  --fg: var(--cream);
+  --paper: var(--iron);
+  --muted: #b9a7c9;
+  --rule: #4a3560;
+  --signal: #ff9d7a; /* 7:1 on the screen */
+  --on-signal: var(--iron);
+  --focus: var(--amber);
+  position: relative; /* hidden screen-reader text inside is clipped here, not below the page */
+  /* As tall as the departures board at most, so the station shows below; it scrolls. */
+  max-height: calc(40dvh + 133px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brass) var(--iron);
+  background: #221636;
+  outline: var(--px) solid var(--iron);
+  color: var(--cream);
+}
+.board-text:focus-visible {
+  outline: 3px solid var(--amber);
+}
+.board-text a {
+  color: var(--amber);
+}
+.board-text .btn:hover {
+  color: var(--iron);
+}
 .page {
-  position: relative;
-  width: min(1040px, 100%);
-  align-self: start;
-  margin: 24px 0 30px;
-  padding: 32px 36px 40px;
-  background: var(--paper);
-  color: var(--ink);
-  border: 5px solid var(--enamel);
-  box-shadow: 0 0 0 4px var(--brass), 0 12px 0 #0005;
   display: grid;
   gap: 24px;
   align-content: start;
-}
-.page::before,
-.page::after {
-  content: '';
-  position: absolute;
-  bottom: calc(100% + 9px);
-  left: 15%;
-  width: 6px;
-  height: 40px;
-  background: repeating-linear-gradient(var(--brass) 0 9px, var(--brass-dark) 9px 14px);
-}
-.page::after {
-  left: auto;
-  right: 15%;
-}
-.page.narrow {
-  width: min(480px, 100%);
+  padding: 20px 24px 28px;
 }
 
-/* -------- Phones: one menu sign -------- */
-@media (max-width: 720px) {
+/* -------- Phones: the name across the top, one Menu sign below it -------- */
+@media (max-width: 599px) {
   .station-top {
-    gap: 8px;
-    padding: 0 10px;
-    align-items: flex-start;
+    gap: 6px;
+    justify-content: center;
+    padding: 0 8px;
   }
   .station-name {
-    font-size: 13px;
-    padding: 10px 12px;
+    width: 100%;
+    margin-right: 0;
+    text-align: center;
+    font-size: 12px;
+  }
+  /* The reference's 7 px sign with 12 px chains; the 44 px tap target reaches up under them. */
+  .sign {
+    margin-top: -4px;
+    padding: 25px 9px 9px;
+    font: 7px/9.8px var(--pixel);
+  }
+  .sign::before {
+    bottom: calc(100% - 16px);
+    left: 9px;
+    right: 9px;
+    height: 12px;
+  }
+  .sign::after {
+    inset: 16px 0 0;
   }
   .sign-menu {
     display: inline-flex;
   }
   .sign-list {
     display: none;
+  }
+  .sign-list-open {
+    display: flex;
+    list-style: none;
+    margin: 0;
     position: absolute;
-    right: 0;
+    left: 50%;
+    translate: -50% 0;
     top: calc(100% + 6px);
     z-index: 4;
     width: max-content;
@@ -184,30 +234,27 @@
     background: var(--enamel);
     border: 3px solid var(--brass);
   }
-  .sign-list-open {
-    display: flex;
-  }
-  .sign-stack > .sign + .sign {
-    margin-top: 0;
-  }
-  /* In the open menu the signs are plain rows: no chains, no frame, text in the middle. */
-  .sign-list .sign {
+  .sign-list-open .sign {
     margin-top: 0;
     width: 100%;
     align-items: center;
     padding: 0 12px;
+    font-size: 9px;
   }
-  .sign-list .sign::before {
+  .sign-list-open .sign::before {
     display: none;
   }
-  .sign-list .sign::after {
+  .sign-list-open .sign::after {
     inset: 0;
     border: 0;
   }
   .station-main {
-    padding: 18px 8px 0;
+    padding: calc(var(--px) * 4) 8px 8px;
   }
   .page {
-    padding: 22px 16px 28px;
+    padding: 16px 12px 20px;
+  }
+  .board-text {
+    max-height: calc(100dvh - 190px);
   }
 }

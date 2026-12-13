@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shorthand terminal board</title>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Barlow+Condensed:wght@600&family=Overpass:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Overpass:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{--flap:#15161a;--chalk:#f4eedc;--amber:#ffc23d;--enamel:#173f38;--brass:#c99a45;--ink:#1a1410}
   *{box-sizing:border-box;margin:0}
@@ -45,6 +45,39 @@
   @media (max-width:600px){h1{width:100%;text-align:center;font-size:12px}header{gap:6px;justify-content:center}header button{font-size:7px;padding:6px;margin-top:12px}header button::before,header button::after{height:12px}main{padding:10px 8px 8px}#case{padding:8px}.foot .hint{display:none}}
   .foot [hidden]{display:none}
   @media (prefers-reduced-motion:reduce){.c.cur{animation:none}}
+  /* pixel-art board: one step (--px) is one pixel of the station behind it */
+  :root{--px:max(2px,calc(100dvh / 220));--iron:#140d22;--plum:#2c1f3d;--cream:#fff1c2}
+  main{padding-top:calc(var(--px) * 9)}
+  #case{position:relative;color:var(--cream);background:var(--plum);border:var(--px) solid var(--brass);border-radius:0;padding:calc(var(--px) * 3);
+    box-shadow:0 calc(var(--px) * -1) 0 var(--iron),0 var(--px) 0 var(--iron),calc(var(--px) * -1) 0 0 var(--iron),var(--px) 0 0 var(--iron),
+      inset 0 0 0 var(--px) var(--iron),0 calc(var(--px) * 4) 0 #0006}
+  /* rivets in the four corners */
+  #case{background-image:linear-gradient(#8d6a58,#8d6a58),linear-gradient(#8d6a58,#8d6a58),linear-gradient(#8d6a58,#8d6a58),linear-gradient(#8d6a58,#8d6a58);
+    background-repeat:no-repeat;background-size:var(--px) var(--px);
+    background-position:var(--px) var(--px),calc(100% - var(--px)) var(--px),var(--px) calc(100% - var(--px)),calc(100% - var(--px)) calc(100% - var(--px))}
+  /* iron rods up to the station roof */
+  #case::before,#case::after{content:"";position:absolute;bottom:calc(100% + var(--px));left:12%;width:calc(var(--px) * 2);height:calc(var(--px) * 30);z-index:-1;
+    background:repeating-linear-gradient(var(--iron) 0 calc(var(--px) * 3),#4a3560 calc(var(--px) * 3) calc(var(--px) * 4))}
+  #case::after{left:auto;right:12%}
+  /* two platform lamps over the board */
+  .lamp{position:absolute;bottom:calc(100% + var(--px));width:calc(var(--px) * 10);height:calc(var(--px) * 4);background:var(--iron);left:28%}
+  .lamp+.lamp{left:auto;right:28%}
+  .lamp::after{content:"";position:absolute;top:100%;left:var(--px);right:var(--px);height:var(--px);background:#ffe29a;box-shadow:0 0 calc(var(--px) * 8) calc(var(--px) * 2) #ffcd7866}
+  .bar{background:var(--iron);padding:calc(var(--px) * 2) calc(var(--px) * 3)}
+  .heads{font:20px/1 VT323,monospace;color:#d99bc0;border-bottom:var(--px) solid var(--iron)}
+  #screen,#entry{background:var(--iron);outline:var(--px) solid var(--iron)}
+  .c{font-family:VT323,ui-monospace,monospace;font-weight:400;border-radius:0;background:#221636;box-shadow:inset 0 1px #3a2854;color:var(--cream)}
+  .c::after{background:var(--iron)}
+  .c.you{color:var(--amber)}
+  .c.cur{background:var(--amber);color:var(--iron)}
+  #entry{border-top:0;margin-top:var(--px);padding-top:var(--px);box-shadow:0 calc(var(--px) * -1) 0 var(--brass)}
+  #in{inset:var(--px) 0 0}
+  .foot{font:19px/1 VT323,monospace;gap:8px 12px}
+  .foot span:not(.hint){background:var(--iron);padding:5px 9px}
+  .foot button,.foot label{text-decoration:none;color:var(--iron);background:var(--amber);padding:5px 10px;box-shadow:0 var(--px) 0 #8a5a14}
+  .foot button:active,.foot label:active{translate:0 var(--px);box-shadow:none}
+  .foot .hint{color:#b9a7c9}
+  @media (max-width:600px){.heads{font-size:15px}.lamp{display:none}main{padding-top:calc(var(--px) * 4)}}
 </style>
 
 <canvas aria-hidden="true"></canvas>
@@ -59,6 +92,7 @@
 </header>
 <main>
   <div id="case">
+    <i class="lamp" aria-hidden="true"></i><i class="lamp" aria-hidden="true"></i>
     <div class="bar"><span id="title">Departures</span><span id="clock"></span></div>
     <div class="heads" aria-hidden="true"></div>
     <div id="screen" aria-hidden="true"><div class="tiles"></div></div>
@@ -207,7 +241,7 @@ function build() {
   const w = (width - (c - 1) * 2) / c, h = Math.round(Math.max(w * 1.55, narrow ? 20 : 24));
   caseEl.style.setProperty('--cols', c);
   caseEl.style.setProperty('--h', h + 'px');
-  caseEl.style.setProperty('--f', Math.min(w * 1.45, h * .74) + 'px');
+  caseEl.style.setProperty('--f', Math.min(w * 2, h * .98) + 'px');
   cols = c;
   const p = prefix();
   $('.heads').replaceChildren(...(p === 16 ? [['Time', 1, 6], ['From', 7, 16], ['Message', 17, -1]] : [['From', 1, 5], ['Message', 5, -1]])

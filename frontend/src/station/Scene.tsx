@@ -36,19 +36,12 @@ const DUSK: Palette = {
   pigeon: ['#b8b4c8', '#8f8aa6'],
 }
 
+// Daytime changes the sky only; the station below it is the same.
 const DAY: Palette = {
+  ...DUSK,
   sky: ['#6fb3e8', '#7ebdea', '#8fc7ec', '#a1d1ee', '#b4dbef', '#c7e4ef', '#d9ecee', '#e9f2ea'],
   stars: false,
   sun: ['#fff1b0', '#fffbe6', 46],
-  town: '#8aa7bf',
-  window: '#dbe9f2',
-  lit: 0.18,
-  rail: ['#5d5a57', '#7a6a5c', '#c9c4bd', '#a39d95'],
-  platform: ['#b9ada0', '#d3c8bb', '#e0a526', '#a3968a'],
-  iron: ['#2f3b40', '#55666d'],
-  lamp: null,
-  traveller: ['#30404a', '#e8b48c'],
-  pigeon: ['#9c98a8', '#77728a'],
 }
 
 const rnd = (n: number) => {
