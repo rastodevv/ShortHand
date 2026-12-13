@@ -6,6 +6,9 @@ import { defineConfig, loadEnv } from 'vite'
 // service key or OpenAI keys: they are named one by one here.
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '..', ['SUPABASE_URL', 'SUPABASE_ANON_KEY'])
+  // Without them the site builds but nobody can sign in: better a failed deploy than that.
+  if (process.env.VERCEL && !(env.SUPABASE_URL && env.SUPABASE_ANON_KEY))
+    throw new Error('Set SUPABASE_URL and SUPABASE_ANON_KEY in the Vercel project (docs/DEPLOY.md), then redeploy.')
   return {
     plugins: [react()],
     define: {

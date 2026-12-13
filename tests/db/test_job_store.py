@@ -80,6 +80,16 @@ def test_crash_recovery_lists_interrupted_jobs_by_priority(store):
     assert all(j["status"] == "failed" for j in interrupted)
 
 
+def test_a_job_cut_off_by_a_time_limit_can_run_again_once_stale(store):
+    job = new(store)
+    assert store.claim(job["id"], USER, "single", {}) is not None
+    assert store.claim(job["id"], USER, "single", {}) is None  # still running
+    store.conn.execute(
+        "update public.jobs set updated_at = now() - interval '1 hour' where id = %s", (job["id"],)
+    )
+    assert store.claim(job["id"], USER, "single", {}) is not None
+
+
 def test_crash_recovery_leaves_jobs_another_instance_is_running(store):
     job = new(store)
     store.claim(job["id"], USER, "single", {})  # just claimed: updated now

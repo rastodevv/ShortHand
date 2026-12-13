@@ -39,14 +39,19 @@ class JobStore:
 
     # -------- Run: claim the job atomically, so two tabs can't run it twice --------
     def claim(self, job_id: str, user_id: str, kind: str, state: dict) -> dict | None:
-        """Mark the job running if it may run now; None if it's expired, busy, done or used up."""
+        """Mark the job running if it may run now; None if it's expired, busy, done or used up.
+
+        A job still "running" but untouched for longer than any request can run was cut off
+        (a function time limit), so it may run again.
+        """
         self.expire_old()
         return self.conn.execute(
             f"update public.jobs set status = 'running', step = 'agent', kind = %s,"
             f" state = state || %s, attempts = attempts + 1, updated_at = now()"
-            f" where id = %s and user_id = %s and status in ('planned', 'failed')"
+            f" where id = %s and user_id = %s and (status in ('planned', 'failed')"
+            f" or (status = 'running' and updated_at < now() - %s * interval '1 second'))"
             f" and expires_at > now() and attempts < %s returning {COLUMNS}",
-            (kind, json.dumps(state), job_id, user_id, MAX_ATTEMPTS),
+            (kind, json.dumps(state), job_id, user_id, STALE_AFTER, MAX_ATTEMPTS),
         ).fetchone()
 
     def finish(self, job_id: str, ok: bool, result: dict) -> None:
