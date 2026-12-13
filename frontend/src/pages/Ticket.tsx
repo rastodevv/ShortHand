@@ -73,6 +73,7 @@ export function Ticket() {
         <button type="button" className="btn-line" onClick={() => dialog.current?.close()}>Close</button>
       </div>
       <Sheet
+        fill // the text scrolls inside the ticket; Copy and Download stay below it
         text={text}
         writing={job.phase === 'running' && current === job.writing}
         marks={marks}

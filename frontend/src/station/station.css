@@ -53,43 +53,25 @@
   justify-content: flex-end;
   gap: 10px;
 }
-/* "More": the rest of the signs, in a panel that drops down under it. */
-.sign-more-item {
-  position: relative;
-}
-.sign-more {
-  display: none;
-  position: absolute;
-  right: 0;
-  top: calc(100% + 6px);
-  z-index: 4;
-  list-style: none;
-  margin: 0;
-  padding: 8px;
-  width: max-content;
-  flex-direction: column;
-  background: var(--enamel);
-  border: 3px solid var(--brass);
-  box-shadow: 0 8px 0 #0005;
-}
-.sign-more-open {
+/* A stack: a sign, and a second one hanging below it on short chains. */
+.sign-stack {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
 }
-.sign-more .sign {
-  margin-top: 0;
-  width: 100%;
-  border: 0;
+.sign-stack > .sign + .sign {
+  margin-top: 6px;
 }
-.sign-more .sign::before,
-.sign-more .sign::after {
-  display: none;
+.sign-stack > .sign + .sign::before,
+.sign-stack > .sign + .sign::after {
+  height: 6px;
 }
 .sign {
   position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: 30px;
+  margin-top: 22px;
   padding: 10px 14px;
   background: var(--enamel);
   color: var(--chalk);
@@ -105,7 +87,7 @@
   bottom: 100%;
   left: 12px;
   width: 3px;
-  height: 30px;
+  height: 22px;
   background: repeating-linear-gradient(var(--brass) 0 5px, var(--brass-dark) 5px 8px);
 }
 .sign::after {
@@ -127,7 +109,7 @@
   outline: none; /* focused only to move screen readers to a new page; never typed in */
   min-height: 0;
   overflow: auto;
-  padding: 30px 3vw 0;
+  padding: 20px 3vw 0;
   display: flex;
   justify-content: center;
 }
@@ -172,6 +154,7 @@
 .board {
   display: grid;
   gap: 3px;
+  margin-inline: auto;
 }
 .flap {
   position: relative;
@@ -233,6 +216,10 @@
   display: grid;
   gap: 16px;
   align-content: start;
+}
+.notice-head {
+  justify-self: end;
+  min-height: 24px;
 }
 .said-list {
   list-style: none;
@@ -430,6 +417,7 @@
 .ticket[open] {
   display: flex;
   flex-direction: column;
+  overflow: hidden; /* the sheet's text scrolls, not the whole ticket */
   animation: print 0.9s steps(14);
 }
 .ticket::backdrop {
@@ -453,6 +441,12 @@
 .ticket .sheet-wrap {
   min-height: 0;
   flex: 1;
+}
+/* On narrow screens the sheet lays out in one column, so the ticket itself scrolls. */
+@media (max-width: 900px) {
+  .ticket[open] {
+    overflow: auto;
+  }
 }
 
 /* -------- Every other page: a poster on paper, hanging in the station -------- */
@@ -527,15 +521,8 @@
   .sign-list-open {
     display: flex;
   }
-  .sign-more-toggle {
-    display: none;
-  }
-  .sign-more {
-    display: flex;
-    position: static;
-    padding: 0;
-    border: 0;
-    box-shadow: none;
+  .sign-stack > .sign + .sign {
+    margin-top: 0;
   }
   .sign-list .sign {
     margin-top: 0;

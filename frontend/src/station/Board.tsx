@@ -9,7 +9,7 @@ type Tile = { char: string; yours: boolean }
 
 export function Board({ yours, reply, footer }: { yours: string; reply: string; footer?: React.ReactNode }) {
   const frame = useRef<HTMLDivElement>(null)
-  const [size, setSize] = useState({ cols: 24, rows: 4 })
+  const [size, setSize] = useState({ cols: 24, rows: 4, maxWidth: 960 })
   // The tiles and the column count they were laid out for, so the grid never shows one
   // layout's tiles in another's columns while it resizes.
   const [laid, setLaid] = useState<{ cols: number; tiles: Tile[] }>({ cols: 24, tiles: [] })
@@ -17,14 +17,25 @@ export function Board({ yours, reply, footer }: { yours: string; reply: string; 
   const [now, setNow] = useState(() => new Date())
 
   // Columns follow the case's width; rows stay few: the board is for short lines only.
+  // The flaps also shrink with the window's height (their rows take about a fifth of it),
+  // so on a short screen the notice under the board keeps room for its words.
   useEffect(() => {
-    const watch = new ResizeObserver(([entry]) => {
-      const width = entry.contentRect.width
+    const box = frame.current!.parentElement! // the case: measuring the board itself would loop
+    const fit = () => {
+      const width = box.clientWidth - 32
       const cols = width < 520 ? 16 : Math.min(30, Math.max(18, Math.floor(width / 30)))
-      setSize((s) => (s.cols === cols ? s : { cols, rows: 4 }))
-    })
-    watch.observe(frame.current!)
-    return () => watch.disconnect()
+      const rows = 4
+      const tileW = Math.min(width / cols, Math.max(18, (innerHeight * 0.2) / rows) / 1.6)
+      const maxWidth = Math.round(tileW * cols + 3 * (cols - 1))
+      setSize((s) => (s.cols === cols && s.maxWidth === maxWidth ? s : { cols, rows, maxWidth }))
+    }
+    const watch = new ResizeObserver(fit)
+    watch.observe(box)
+    addEventListener('resize', fit) // a height change alone doesn't resize the case
+    return () => {
+      watch.disconnect()
+      removeEventListener('resize', fit)
+    }
   }, [])
 
   useEffect(() => {
@@ -76,7 +87,7 @@ export function Board({ yours, reply, footer }: { yours: string; reply: string; 
         ref={frame}
         className="board"
         aria-hidden="true"
-        style={{ gridTemplateColumns: `repeat(${laid.cols}, minmax(0, 1fr))` }}
+        style={{ gridTemplateColumns: `repeat(${laid.cols}, minmax(0, 1fr))`, maxWidth: size.maxWidth }}
       >
         {laid.tiles.map((tile, n) => (
           <span key={n} className={`flap ${tile.yours ? 'flap-yours' : ''}`}>

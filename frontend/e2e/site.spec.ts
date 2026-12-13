@@ -19,10 +19,9 @@ async function ask(page: Page, request: string) {
 
 const conversation = (page: Page) => page.getByRole('log', { name: 'Conversation' })
 
-/** Open the list a sign hides in: the Menu sign on a phone, the More sign on a desktop. */
-async function reveal(page: Page, isMobile: boolean, underMore: boolean) {
+/** On a phone every sign is in the Menu sign; on a desktop they all hang in view. */
+async function reveal(page: Page, isMobile: boolean) {
   if (isMobile) await page.getByRole('button', { name: 'Menu' }).click()
-  else if (underMore) await page.getByRole('button', { name: 'More' }).click()
 }
 
 // -------- The station: board, notice, ticket input --------
@@ -66,6 +65,10 @@ test('a single skill: plan, write, the ticket prints with rule marks, copy and d
   const download = ticket.getByRole('button', { name: 'Download weekly-git-changelog.md' })
   await expect(download).toBeVisible(WRITING)
   await expect(ticket.locator('.mark-pass')).toHaveCount(10)
+  // The text scrolls inside the ticket: Copy and Download sit below it, never over it.
+  const text = (await ticket.locator('.sheet').boundingBox())!
+  const copy = (await ticket.getByRole('button', { name: 'Copy' }).boundingBox())!
+  expect(copy.y).toBeGreaterThanOrEqual(text.y + text.height - 1)
   await ticket.getByRole('button', { name: 'Copy' }).click()
   await expect(ticket.getByRole('status')).toContainText(/Copied|Select the text/)
   const [file] = await Promise.all([page.waitForEvent('download'), download.click()])
@@ -162,7 +165,7 @@ test('chat limits and outages: the daily cap, the per-IP limit, the model being 
 
 test('signed out: you can type; sending asks you to sign in, and your message is kept', async ({ page, isMobile }) => {
   await page.goto('/')
-  await reveal(page, isMobile, true)
+  await reveal(page, isMobile)
   await page.getByRole('button', { name: 'Sign out' }).click()
   // On a phone the sign sits in the closed menu, so look among hidden elements too.
   await expect(page.getByRole('link', { name: 'Sign in', includeHidden: true })).toBeAttached()
@@ -180,7 +183,7 @@ test('signed out: you can type; sending asks you to sign in, and your message is
 test('each sign opens its page on the same screen, and the back button works', async ({ page, isMobile }) => {
   await page.goto('/')
   const open = async (name: string) => {
-    await reveal(page, isMobile, ['Standards', 'Paper'].includes(name))
+    await reveal(page, isMobile)
     await page.getByRole('navigation', { name: 'Station signs' }).getByRole('link', { name, exact: true }).click()
   }
   await open('Standards')
@@ -209,23 +212,24 @@ test('focus is visible on paper: an ink ring, not the amber one', async ({ page 
   expect(ring).toBe('rgb(26, 20, 16)') // --ink
 })
 
-test('on a desktop the main signs sit top right, the rest drop down under More', async ({ page, isMobile }) => {
+test('on a desktop the signs hang top right as sketched: four columns, some hanging below others', async ({ page, isMobile }) => {
   test.skip(isMobile, 'phones fold every sign into the Menu sign')
   await page.goto('/')
   const nav = page.getByRole('navigation', { name: 'Station signs' })
-  const name = await page.locator('.station-name').boundingBox()
-  const chat = await nav.getByRole('link', { name: 'Chat', exact: true }).boundingBox()
-  expect(chat!.x).toBeGreaterThan(name!.x + name!.width) // beside the name, on the right
-  expect(chat!.y).toBeLessThan(name!.y + name!.height) // on the same row, not below it
-  await expect(nav.getByRole('link', { name: 'Standards' })).toBeHidden()
-  await page.getByRole('button', { name: 'More' }).click()
-  await expect(nav.getByRole('link', { name: 'Standards' })).toBeVisible()
-  await page.keyboard.press('Escape')
-  await expect(nav.getByRole('link', { name: 'Standards' })).toBeHidden()
-  await expect(page.getByRole('button', { name: 'More' })).toBeFocused()
-  await page.getByRole('button', { name: 'More' }).click()
-  await page.locator('.board-case').click() // a click elsewhere closes it too
-  await expect(nav.getByRole('link', { name: 'Standards' })).toBeHidden()
+  const box = (name: string) => nav.getByText(name, { exact: true }).boundingBox()
+  const title = (await page.locator('.station-name').boundingBox())!
+  const chat = (await box('Chat'))!
+  expect(chat.x).toBeGreaterThan(title.x + title.width) // beside the name, on the right
+  expect(chat.y).toBeLessThan(title.y + title.height) // on the same row, not below it
+  for (const [top, below] of [['Sign out', 'Daytime'], ['Gallery', 'Standards'], ['Standards', 'Paper']]) {
+    const a = (await box(top))!
+    const b = (await box(below))!
+    expect(Math.abs(a.x - b.x)).toBeLessThan(2) // the same column
+    expect(b.y).toBeGreaterThan(a.y + a.height) // hanging below it
+  }
+  // Chat | My skills | Sign out, Daytime | Gallery, Standards, Paper (signed in, before a ticket)
+  const columns = await nav.locator('.sign-stack').evaluateAll((ls) => ls.map((l) => l.children.length))
+  expect(columns).toEqual([1, 1, 2, 3])
 })
 
 test('on a phone the signs fold into one menu sign', async ({ page, isMobile }) => {
@@ -245,8 +249,8 @@ test('earlier messages keep the whole conversation', async ({ page }) => {
   await page.goto('/')
   await say(page, 'hi')
   await expect(conversation(page)).toContainText('What task do you repeat?')
-  // Through the sign, not a page load: a load starts a new conversation.
-  await page.getByRole('link', { name: 'Earlier messages', includeHidden: true }).first().dispatchEvent('click')
+  // Through the notice's link, not a page load: a load starts a new conversation.
+  await page.getByRole('main').getByRole('link', { name: 'Earlier messages' }).click()
   await expect(page).toHaveURL(/\/earlier$/)
   const page_ = page.locator('main')
   await expect(page_).toContainText('What are we making?')
@@ -262,7 +266,7 @@ test('the ticket sign shows an empty ticket until a skill is written', async ({ 
 test('dusk and daytime: the theme sign switches the station', async ({ page, isMobile }) => {
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-  await reveal(page, isMobile, true)
+  await reveal(page, isMobile)
   await page.getByRole('button', { name: 'Switch to the daytime station' }).click()
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
 })

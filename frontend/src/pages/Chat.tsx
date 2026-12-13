@@ -176,7 +176,9 @@ export function Chat() {
       <Board yours={yours} reply={boardLine(c, now)} footer={<Quota />} />
       <div className="notice" ref={notice}>
         <h1 className="sr-only">Chat with Shorthand</h1>
-        {c.messages.length > SHOWN && <p className="muted small"><Link to="/earlier">Earlier messages</Link></p>}
+        <p className="notice-head small">
+          <Link to="/earlier">Earlier messages</Link>
+        </p>
         <ol className="said-list" role="log" aria-live="polite" aria-label="Conversation">
           {recent.map((m) => <Line key={m.id} message={m} now={now} />)}
           {c.talking && <li className="said said-shorthand"><span className="said-who">Shorthand</span><p className="muted">Replying…</p></li>}
