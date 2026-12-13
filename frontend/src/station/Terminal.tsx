@@ -46,7 +46,14 @@ function useSize(box: React.RefObject<HTMLDivElement | null>) {
       const cols = Math.min(96, Math.floor(width / (narrow ? 11 : 17)))
       const w = (width - (cols - 1) * 2) / cols
       const h = Math.round(Math.max(w * 1.55, narrow ? 20 : 24))
-      const rows = Math.max(8, Math.min(12, Math.floor((innerHeight * (narrow ? 0.46 : 0.4)) / (h + 2))))
+      // Wider screens: the board ends above the platform (77% down the station picture), so the
+      // station's columns show below it as its posts. Everything but the screen keeps its height.
+      // A phone's board needs its rows more than posts.
+      const screen = el.querySelector<HTMLElement>('.terminal-screen')
+      const room = narrow
+        ? innerHeight * 0.46
+        : innerHeight * 0.77 - el.getBoundingClientRect().top - (el.offsetHeight - (screen?.offsetHeight ?? 0))
+      const rows = Math.max(narrow ? 8 : 5, Math.min(12, Math.floor((room + 2) / (h + 2))))
       setSize({ cols, rows, h, font: Math.min(w * 1.45, h * 0.74), narrow })
     }
     fit()

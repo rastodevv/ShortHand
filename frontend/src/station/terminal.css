@@ -181,17 +181,3 @@
     margin-left: 0;
   }
 }
-
-/* Wide screens: every sign hangs in one row, as in the reference, so the board sits right below them. */
-@media (min-width: 1100px) {
-  .sign-stack {
-    display: contents;
-  }
-  .sign-stack > .sign + .sign {
-    margin-top: 22px;
-  }
-  .sign-stack > .sign + .sign::before,
-  .sign-stack > .sign + .sign::after {
-    height: 22px;
-  }
-}

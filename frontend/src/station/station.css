@@ -32,13 +32,13 @@
 }
 .station-name {
   flex: none;
-  margin: 14px 0 0;
-  padding: 14px 18px;
+  margin: 10px 0 0;
+  padding: 10px 14px;
   background: var(--enamel);
   color: var(--chalk);
-  border: 4px solid var(--chalk);
-  outline: 4px solid var(--enamel);
-  font: 18px var(--pixel);
+  border: 3px solid var(--chalk);
+  outline: 3px solid var(--enamel);
+  font: 15px var(--pixel);
   text-decoration: none;
 }
 .signs {
@@ -53,52 +53,62 @@
   justify-content: flex-end;
   gap: 10px;
 }
-/* A stack: a sign, and a second one hanging below it on short chains. */
+/* A stack: a sign, and more hanging below it on short chains. */
 .sign-stack {
   display: flex;
   flex-direction: column;
   align-items: stretch;
 }
 .sign-stack > .sign + .sign {
-  margin-top: 6px;
+  margin-top: 0;
 }
-.sign-stack > .sign + .sign::before,
-.sign-stack > .sign + .sign::after {
-  height: 6px;
+.sign-stack > .sign + .sign::before {
+  height: 10px;
 }
+/* The sign is a 44 px tap target; its plate (::after) is 34 px, as in the reference, with
+   the spare 10 px below it. ::before draws both chains. */
 .sign {
   position: relative;
+  isolation: isolate;
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   min-height: 44px;
-  margin-top: 22px;
-  padding: 10px 14px;
-  background: var(--enamel);
+  margin-top: 20px;
+  padding: 12px 12px 0;
+  border: 0;
+  background: none;
   color: var(--chalk);
-  border: 3px solid var(--brass);
-  font: 10px/1.4 var(--pixel);
+  font: 9px/1.2 var(--pixel);
   text-decoration: none;
   cursor: pointer;
 }
-.sign::before,
-.sign::after {
+.sign::before {
   content: '';
   position: absolute;
   bottom: 100%;
   left: 12px;
-  width: 3px;
-  height: 22px;
-  background: repeating-linear-gradient(var(--brass) 0 5px, var(--brass-dark) 5px 8px);
+  right: 12px;
+  height: 20px;
+  --chain: repeating-linear-gradient(var(--brass) 0 5px, var(--brass-dark) 5px 8px);
+  background: var(--chain) left / 3px 100% no-repeat, var(--chain) right / 3px 100% no-repeat;
 }
 .sign::after {
-  left: auto;
-  right: 12px;
+  content: '';
+  position: absolute;
+  inset: 0 0 10px;
+  z-index: -1;
+  background: var(--enamel);
+  border: 3px solid var(--brass);
 }
 .sign:hover,
 .sign-here,
 .sign[aria-expanded='true'] {
-  background: var(--amber);
   color: var(--ink);
+}
+.sign:hover::after,
+.sign-here::after,
+.sign[aria-expanded='true']::after {
+  background: var(--amber);
 }
 .sign-menu {
   display: none;
@@ -158,15 +168,6 @@
     font-size: 13px;
     padding: 10px 12px;
   }
-  .sign {
-    margin-top: 22px;
-    font-size: 9px;
-    padding: 8px 10px;
-  }
-  .sign::before,
-  .sign::after {
-    height: 22px;
-  }
   .sign-menu {
     display: inline-flex;
   }
@@ -189,14 +190,19 @@
   .sign-stack > .sign + .sign {
     margin-top: 0;
   }
+  /* In the open menu the signs are plain rows: no chains, no frame, text in the middle. */
   .sign-list .sign {
     margin-top: 0;
     width: 100%;
-    border: 0;
+    align-items: center;
+    padding: 0 12px;
   }
-  .sign-list .sign::before,
-  .sign-list .sign::after {
+  .sign-list .sign::before {
     display: none;
+  }
+  .sign-list .sign::after {
+    inset: 0;
+    border: 0;
   }
   .station-main {
     padding: 18px 8px 0;

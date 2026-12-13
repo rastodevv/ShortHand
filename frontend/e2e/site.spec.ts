@@ -260,7 +260,7 @@ test('focus is visible: an ink ring on paper, an amber frame around the typing r
   expect(await page.locator('.terminal-entry').evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid')
 })
 
-test('on a desktop the signs hang top right in one row, as in the reference', async ({ page, isMobile }) => {
+test('on a desktop the signs hang top right, some below others, and the board stands on posts', async ({ page, isMobile }) => {
   test.skip(isMobile, 'phones fold every sign into the Menu sign')
   await page.goto('/')
   const nav = page.getByRole('navigation', { name: 'Station signs' })
@@ -269,9 +269,14 @@ test('on a desktop the signs hang top right in one row, as in the reference', as
   const chat = (await at('Chat'))!
   expect(chat.x).toBeGreaterThan(title.x + title.width) // beside the name, on the right
   expect(chat.y).toBeLessThan(title.y + title.height) // on the same row, not below it
-  // Every sign hangs in one row, as in the reference.
-  const tops = await nav.locator('#sign-list .sign').evaluateAll((ls) => ls.map((l) => Math.round(l.getBoundingClientRect().top)))
-  expect(new Set(tops).size).toBe(1)
+  // Standards and Paper hang below Gallery; Daytime below Sign out.
+  const gallery = (await at('Gallery'))!
+  const paper = (await at('Paper'))!
+  expect(paper.x).toBe(gallery.x)
+  expect(paper.y).toBeGreaterThan(gallery.y)
+  // The board ends above the platform, so the station's columns show below it as its posts.
+  const frame = (await page.locator('.terminal-case').boundingBox())!
+  expect(frame.y + frame.height).toBeLessThanOrEqual(page.viewportSize()!.height * 0.77)
 })
 
 test('the board is medium-sized: the station stays in view below it', async ({ page }) => {
