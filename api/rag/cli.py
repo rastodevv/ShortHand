@@ -9,7 +9,7 @@ import sys
 import psycopg
 from langchain_openai import OpenAIEmbeddings
 
-from api.config import EMBEDDING_MODEL, openai_api_key, supabase_db_url
+from api.config import EMBEDDING_MODEL, db_connect, openai_api_key, supabase_db_url
 from api.rag.knowledge import load_sources
 from api.rag.rerank import CANDIDATES, rerank
 from api.rag.store import ingest, search
@@ -25,7 +25,7 @@ def build_search(conn=None, reranker=None):
     With a reranker model, CANDIDATES chunks are fetched and the reranker keeps the best 4.
     """
     try:
-        url = supabase_db_url()
+        supabase_db_url()  # raises RuntimeError when no database is configured
     except RuntimeError:
         return None
     embed = build_embeddings().embed_query
@@ -37,7 +37,7 @@ def build_search(conn=None, reranker=None):
         for attempt in (1, 2):
             current = holder["conn"]
             if current is None or current.closed or current.broken:
-                holder["conn"] = current = psycopg.connect(url, autocommit=True)
+                holder["conn"] = current = db_connect()
             try:
                 return search(current, embed, query, k=k)
             except psycopg.OperationalError:

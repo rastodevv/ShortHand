@@ -70,9 +70,21 @@ def test_crash_recovery_lists_interrupted_jobs_by_priority(store):
         store.conn.execute(
             "update public.jobs set priority = %s where id = %s", (priority, job["id"])
         )
+        # Older than any request can run, so nothing can still be working on it.
+        store.conn.execute(
+            "update public.jobs set updated_at = now() - interval '1 hour' where id = %s",
+            (job["id"],),
+        )
     interrupted = [j for j in store.recover_after_crash() if j["id"] in (low["id"], high["id"])]
     assert [j["id"] for j in interrupted] == [high["id"], low["id"]]
     assert all(j["status"] == "failed" for j in interrupted)
+
+
+def test_crash_recovery_leaves_jobs_another_instance_is_running(store):
+    job = new(store)
+    store.claim(job["id"], USER, "single", {})  # just claimed: updated now
+    store.recover_after_crash()
+    assert store.get(job["id"], USER)["status"] == "running"
 
 
 def test_finish_and_flag_log(store):
@@ -104,3 +116,13 @@ def test_roles_usage_and_generations(store):
     assert [g["id"] for g in store.list_generations(USER)] == [row["id"]]
     assert row["id"] in [g["id"] for g in store.list_generations(None)]  # admin view
     assert store.list_generations(str(uuid.uuid4())) == []
+
+
+# -------- Rate limits shared by every server instance (public.rate_hit) --------
+def test_rate_hits_count_in_the_database(store):
+    key = f"test:{uuid.uuid4()}"
+    hit = "select public.rate_hit(%s, 2, 60) as wait"
+    waits = [store.conn.execute(hit, (key,)).fetchone()["wait"] for _ in range(3)]
+    assert waits[:2] == [0, 0]
+    assert 0 < waits[2] <= 60  # the third hit waits for the oldest to leave the window
+    store.conn.execute("delete from public.rate_hits where key = %s", (key,))

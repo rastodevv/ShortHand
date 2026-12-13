@@ -159,7 +159,7 @@ def test_b2_dropped_connection_is_reopened(monkeypatch):
 
     opened, calls = [], []
 
-    def fake_connect(url, autocommit):
+    def fake_connect():
         opened.append(FakeConn())
         return opened[-1]
 
@@ -171,7 +171,7 @@ def test_b2_dropped_connection_is_reopened(monkeypatch):
 
     monkeypatch.setattr(rag_cli, "supabase_db_url", lambda: "postgres://fake")
     monkeypatch.setattr(rag_cli, "build_embeddings", lambda: type("E", (), {"embed_query": None})())
-    monkeypatch.setattr(rag_cli.psycopg, "connect", fake_connect)
+    monkeypatch.setattr(rag_cli, "db_connect", fake_connect)
     monkeypatch.setattr(rag_cli, "search", fake_search)
     search = rag_cli.build_search()
     assert search("q")[0]["source"] == "S"

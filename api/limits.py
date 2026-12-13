@@ -5,7 +5,10 @@ and chat messages; the last two cost money. Over a limit, the API answers 429 wi
 time to try again.
 """
 
+import asyncio
+import logging
 import os
+import threading
 import time
 from collections import defaultdict, deque
 from datetime import UTC, datetime, timedelta
@@ -20,9 +23,12 @@ CHAT = (60, 3600)
 STARTS_WORK = ("/api/jobs", "/run", "/resume")
 
 
-# shortcut: counts live in this server's memory, so each instance counts on its own;
-# move them to Supabase (or Redis) if the API runs on several instances at once.
+log = logging.getLogger(__name__)
+
+
 class Limiter:
+    """Counts in this server's memory: used without a database, and when it can't be reached."""
+
     def __init__(self, clock=time.monotonic):
         self.clock = clock
         self.hits: dict[str, deque] = defaultdict(deque)
@@ -38,7 +44,45 @@ class Limiter:
         return 0.0
 
 
-limiter = Limiter()
+class SharedLimiter:
+    """Counts in Supabase (public.rate_hit), so every server instance shares them: on Vercel,
+    counts kept in each instance's memory would let people get round the limits."""
+
+    def __init__(self):
+        self.conn = None
+        self.lock = threading.Lock()  # one connection per instance, used one call at a time
+        self.fallback = Limiter()
+
+    def wait(self, key: str, limit: int, window: int) -> float:
+        from api.config import db_connect
+
+        with self.lock:
+            for attempt in (1, 2):  # a connection idle too long is dropped: reopen it once
+                try:
+                    if self.conn is None or self.conn.closed or self.conn.broken:
+                        self.conn = db_connect()
+                    row = self.conn.execute(
+                        "select public.rate_hit(%s, %s, %s)", (key, limit, window)
+                    ).fetchone()
+                    return float(row[0])
+                except Exception as error:  # noqa: BLE001  (any database failure)
+                    self.conn = None
+                    if attempt == 2:
+                        log.warning("Rate limits fall back to this instance's memory: %s", error)
+        return self.fallback.wait(key, limit, window)
+
+
+def _pick_limiter():
+    from api.config import supabase_db_url
+
+    try:
+        supabase_db_url()
+    except RuntimeError:  # no database configured: count in memory
+        return Limiter()
+    return SharedLimiter()
+
+
+limiter = _pick_limiter()
 
 
 def client_ip(request: Request) -> str:
@@ -69,12 +113,13 @@ async def rate_limit(request: Request, call_next):
     if not path.startswith("/api/") or path == "/api/health":
         return await call_next(request)
     ip = client_ip(request)
-    if wait := limiter.wait(f"any:{ip}", *ANY_CALL):
-        return _too_many(wait)
     starts = request.method == "POST" and (path == "/api/jobs" or path.endswith(STARTS_WORK[1:]))
-    if starts and (wait := limiter.wait(f"work:{ip}", *MODEL_WORK)):
-        return _too_many(wait)
     talks = request.method == "POST" and path == "/api/chat"
-    if talks and (wait := limiter.wait(f"chat:{ip}", *CHAT)):
-        return _too_many(wait)
+    checks = [(f"any:{ip}", *ANY_CALL)]
+    checks += [(f"work:{ip}", *MODEL_WORK)] if starts else []
+    checks += [(f"chat:{ip}", *CHAT)] if talks else []
+    for key, limit, window in checks:
+        # In a thread: the shared limiter asks the database, which mustn't block other requests.
+        if wait := await asyncio.to_thread(limiter.wait, key, limit, window):
+            return _too_many(wait)
     return await call_next(request)

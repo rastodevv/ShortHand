@@ -39,6 +39,18 @@ def supabase_db_url() -> str:
     return _key("SUPABASE_DB_URL")
 
 
+def db_connect():
+    """An autocommit connection to the database, safe behind Supabase's pooler.
+
+    prepare_threshold=None: the transaction pooler (port 6543), the one short-lived serverless
+    functions should use, hands each statement to any server connection, so prepared
+    statements can't be kept between them.
+    """
+    import psycopg
+
+    return psycopg.connect(supabase_db_url(), autocommit=True, prepare_threshold=None)
+
+
 def supabase_url() -> str:
     return _key("SUPABASE_URL").rstrip("/")
 

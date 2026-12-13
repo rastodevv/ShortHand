@@ -14,7 +14,6 @@ from dataclasses import dataclass
 from functools import cache, partial
 from typing import Literal
 
-import psycopg
 from fastapi import APIRouter, Depends, Header, HTTPException, Response
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
@@ -24,7 +23,7 @@ from api.agent.chat import MAX_MESSAGES, MAX_TOTAL, ChatMessage, chat_reply, his
 from api.agent.planner import DraftPlan, draft_plan
 from api.agent.session import Session
 from api.auth import user_id_from_token
-from api.config import supabase_db_url
+from api.config import db_connect
 from api.flow.stream import stream_job
 from api.flow.tasks import before_plan, list_event, task_event
 from api.guard import check_input
@@ -64,7 +63,7 @@ def get_user(authorization: str = Header("")) -> str:
 
 @contextmanager
 def open_store():
-    conn = psycopg.connect(supabase_db_url(), autocommit=True)
+    conn = db_connect()
     try:
         yield JobStore(conn)
     finally:

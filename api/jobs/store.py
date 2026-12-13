@@ -12,6 +12,11 @@ MAX_ATTEMPTS = 3  # first run + 2 resumes: stops a crashing job from looping
 COLUMNS = "id, status, step, kind, request, priority, attempts, plan, state, expires_at, created_at"
 
 
+# A running job not updated for this long can't still be running: the longest request a
+# function may serve is 800 s (Vercel Pro); Hobby stops at 300 s.
+STALE_AFTER = 15 * 60
+
+
 class JobStore:
     def __init__(self, conn):
         self.conn = conn  # autocommit connection
@@ -125,11 +130,16 @@ class JobStore:
 
     def recover_after_crash(self) -> list[dict]:
         """At startup: jobs left 'running' by a crash become 'failed' (resumable), and are
-        listed by priority, then age, so the most important ones are resumed first."""
+        listed by priority, then age, so the most important ones are resumed first.
+
+        Only jobs untouched for longer than any request can run: on Vercel every new instance
+        starts up, while other instances may still be running their own jobs.
+        """
         self.expire_old()
         self.conn.execute(
             "update public.jobs set status = 'failed', step = 'interrupted', updated_at = now()"
-            " where status = 'running'"
+            " where status = 'running' and updated_at < now() - %s * interval '1 second'",
+            (STALE_AFTER,),
         )
         return self.conn.execute(
             f"select {COLUMNS} from public.jobs where status = 'failed' and step = 'interrupted'"
