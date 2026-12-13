@@ -36,6 +36,7 @@ def page_headers() -> dict[str, str]:
 
 
 def app(request):
+    request.get_host()  # refuses (400) a host that isn't in ALLOWED_HOSTS
     if not INDEX.exists():  # no build yet: say how to make one
         return render(request, "home.html", status=503)
     html = INDEX.read_bytes()

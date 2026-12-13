@@ -28,6 +28,16 @@ def test_pages_are_the_app_with_a_strict_content_policy(monkeypatch, tmp_path):
     assert "script-src 'self'" in policy and "frame-ancestors 'none'" in policy
 
 
+def test_a_host_that_is_not_allowed_gets_no_page(monkeypatch, tmp_path):
+    from web import urls
+
+    index = tmp_path / "index.html"
+    index.write_text("<title>Shorthand</title>")
+    monkeypatch.setattr(urls, "INDEX", index)
+    response = client.get("/", headers={"Host": "evil.example"})
+    assert response.status_code == 400 and "Shorthand" not in response.text
+
+
 def test_a_gallery_name_is_the_app_and_a_gallery_file_is_the_file(monkeypatch, tmp_path):
     from fastapi import FastAPI
 
