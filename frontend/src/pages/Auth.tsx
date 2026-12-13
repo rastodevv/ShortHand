@@ -1,83 +1,78 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useSession } from '../lib/session'
 import { useAction } from '../lib/useAction'
 import { useTitle } from '../lib/useTitle'
 import { DEMO, supabase } from '../lib/supabase'
-import { Board } from '../station/Board'
+import { Popup } from '../screen/Popup'
 
 // -------- Sign up, sign in and password reset: Supabase Auth, from the browser --------
 // Supabase's own messages are shown as text; they never contain HTML from us.
+// Demo mode has no accounts: any email and password sign in, and no email is sent.
+const PENDING = 'shorthand.pending' // lib/conversation: a message waiting for sign-in
 
-function Form({
-  title,
-  children,
-  submit,
-  onSubmit,
-  error,
-  busy,
-  after,
-  below,
-}: {
+function Tabs() {
+  const { state } = useLocation()
+  return (
+    <nav className="tabs" aria-label="Account">
+      <NavLink to="/sign-in" replace state={state}>
+        Sign in
+      </NavLink>
+      <NavLink to="/sign-up" replace state={state}>
+        Create account
+      </NavLink>
+      <NavLink to="/reset-password" replace state={state}>
+        Reset password
+      </NavLink>
+    </nav>
+  )
+}
+
+type FormProps = {
   title: string
   children: ReactNode
   submit: string
   onSubmit: () => Promise<void>
   error: string
   busy: boolean
-  after?: ReactNode
-  below?: ReactNode
-}) {
+  tabs?: boolean
+}
+
+function Form({ title, children, submit, onSubmit, error, busy, tabs = true }: FormProps) {
   const handle = (event: FormEvent) => {
     event.preventDefault()
     onSubmit()
   }
   return (
-    <Board title={title} narrow>
-      <section className="page">
-        <h1 className="title">{title}</h1>
-        <form onSubmit={handle} className="page-form" style={{ display: 'grid', gap: 16 }}>
-          {children}
-          {error && (
-            <p className="error" role="alert">
-              {error}
-            </p>
-          )}
-          <div style={{ display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap' }}>
-            <button className="btn" disabled={busy}>
-              {busy ? `${submit}…` : submit}
-            </button>
-            {after}
-          </div>
-        </form>
-        {below}
-      </section>
-    </Board>
+    <Popup title={title}>
+      {tabs && <Tabs />}
+      <form onSubmit={handle} className="auth">
+        {children}
+        {error && (
+          <p className="error" role="alert">
+            {error}
+          </p>
+        )}
+        <button className="big" disabled={busy}>
+          {busy ? `${submit}…` : submit}
+        </button>
+      </form>
+    </Popup>
   )
 }
 
-function Field(props: {
-  label: string
-  type: string
-  value: string
-  set: (v: string) => void
-  autoComplete: string
-  minLength?: number
-}) {
-  const id = `f-${props.label.toLowerCase().replace(/\W+/g, '-')}`
+function Field(props: { label: string; type: string; value: string; set: (v: string) => void; autoComplete: string; minLength?: number }) {
   return (
-    <div className="field">
-      <label htmlFor={id}>{props.label}</label>
-      <input
-        id={id}
-        type={props.type}
-        value={props.value}
-        onChange={(e) => props.set(e.target.value)}
-        autoComplete={props.autoComplete}
-        minLength={props.minLength}
-        required
-      />
-    </div>
+    <input
+      aria-label={props.label}
+      placeholder={props.minLength ? `${props.label} (${props.minLength} or more)` : props.label}
+      type={props.type}
+      value={props.value}
+      onChange={(e) => props.set(e.target.value)}
+      autoComplete={props.autoComplete}
+      minLength={props.minLength}
+      required
+    />
   )
 }
 
@@ -85,6 +80,7 @@ export function SignIn() {
   useTitle('Sign in')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [waiting] = useState(() => !!sessionStorage.getItem(PENDING))
   const { busy, error, run } = useAction()
   const navigate = useNavigate()
   const wanted = (useLocation().state as { from?: string } | null)?.from ?? ''
@@ -98,36 +94,19 @@ export function SignIn() {
 
   return (
     <Form
-      title="Sign in"
+      title={waiting ? 'Sign in to send' : 'Sign in'}
       submit="Sign in"
       busy={busy}
       error={error}
       onSubmit={() =>
         run(
-          // Demo mode has no accounts: any email and password sign in.
           DEMO ? async () => (demoSignIn(), { error: null }) : () => supabase().auth.signInWithPassword({ email, password }),
           () => navigate(from, { replace: true }),
         )
       }
-      after={
-        <Link to="/reset-password" className="btn-text">
-          Forgot your password?
-        </Link>
-      }
-      below={
-        <p className="muted">
-          No account? <Link to="/sign-up">Sign up</Link>
-        </p>
-      }
     >
       <Field label="Email" type="email" value={email} set={setEmail} autoComplete="email" />
-      <Field
-        label="Password"
-        type="password"
-        value={password}
-        set={setPassword}
-        autoComplete="current-password"
-      />
+      <Field label="Password" type="password" value={password} set={setPassword} autoComplete="current-password" />
     </Form>
   )
 }
@@ -141,40 +120,22 @@ export function SignUp() {
 
   return (
     <Form
-      title="Sign up"
+      title="Create account"
       submit="Create account"
       busy={busy}
       error={error}
       onSubmit={() =>
         run(
-          () =>
-            supabase().auth.signUp({
-              email,
-              password,
-              options: { emailRedirectTo: `${location.origin}/` },
-            }),
+          DEMO
+            ? async () => ({ error: null })
+            : () => supabase().auth.signUp({ email, password, options: { emailRedirectTo: `${location.origin}/` } }),
           () => navigate('/check-email', { state: { email } }),
         )
       }
-      below={
-        <p className="muted">
-          Have an account? <Link to="/sign-in">Sign in</Link>
-        </p>
-      }
     >
-      <p className="muted">
-        One skill a day and one workflow every three days, free. Requests that fail don't count.
-      </p>
+      <p>One skill a day and one workflow every three days, free. Requests that fail don't count.</p>
       <Field label="Email" type="email" value={email} set={setEmail} autoComplete="email" />
-      <Field
-        label="Password"
-        type="password"
-        value={password}
-        set={setPassword}
-        autoComplete="new-password"
-        minLength={8}
-      />
-      <p className="muted">At least 8 characters</p>
+      <Field label="Password" type="password" value={password} set={setPassword} autoComplete="new-password" minLength={8} />
     </Form>
   )
 }
@@ -183,16 +144,10 @@ export function CheckEmail() {
   useTitle('Check your email')
   const email = (useLocation().state as { email?: string } | null)?.email
   return (
-    <Board title="Check your email" narrow>
-      <section className="page">
-        <h1 className="title">Check your email</h1>
-        <p>
-          We sent a link to {email ? <strong style={{ fontWeight: 400 }}>{email}</strong> : 'your address'}.
-          Open it to finish signing up.
-        </p>
-        <p className="muted">No email after a few minutes? Check your spam folder, or sign up again.</p>
-      </section>
-    </Board>
+    <Popup title="Check your email">
+      <p>We sent a link to {email ?? 'your address'}. Open it to finish signing up.</p>
+      <p className="muted">No email after a few minutes? Check your spam folder, or sign up again.</p>
+    </Popup>
   )
 }
 
@@ -204,25 +159,19 @@ export function ResetPassword() {
 
   if (sent)
     return (
-      <Board title="Check your email" narrow>
-        <section className="page">
-          <h1 className="title">Check your email</h1>
-          <p>If {email} has an account, a link to choose a new password is on its way.</p>
-        </section>
-      </Board>
+      <Popup title="Check your email">
+        <p>If {email} has an account, a link to choose a new password is on its way.</p>
+      </Popup>
     )
   return (
     <Form
-      title="Reset your password"
+      title="Reset password"
       submit="Send reset link"
       busy={busy}
       error={error}
       onSubmit={() =>
         run(
-          () =>
-            supabase().auth.resetPasswordForEmail(email, {
-              redirectTo: `${location.origin}/new-password`,
-            }),
+          DEMO ? async () => ({ error: null }) : () => supabase().auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/new-password` }),
           () => setSent(true),
         )
       }
@@ -243,17 +192,15 @@ export function NewPassword() {
   if (!ready) return null
   if (!email && !DEMO)
     return (
-      <Board title="This link has expired" narrow>
-        <section className="page">
-          <h1 className="title">This link has expired</h1>
-          <p>
-            Reset links work once and for one hour. <Link to="/reset-password">Send a new one</Link>.
-          </p>
-        </section>
-      </Board>
+      <Popup title="This link has expired">
+        <p>
+          Reset links work once and for one hour. <Link to="/reset-password">Send a new one</Link>.
+        </p>
+      </Popup>
     )
   return (
     <Form
+      tabs={false}
       title="Choose a new password"
       submit="Save password"
       busy={busy}
@@ -269,14 +216,7 @@ export function NewPassword() {
         )
       }}
     >
-      <Field
-        label="New password"
-        type="password"
-        value={password}
-        set={setPassword}
-        autoComplete="new-password"
-        minLength={8}
-      />
+      <Field label="New password" type="password" value={password} set={setPassword} autoComplete="new-password" minLength={8} />
     </Form>
   )
 }

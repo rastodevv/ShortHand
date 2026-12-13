@@ -1,0 +1,140 @@
+import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
+import { useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+
+// -------- A box that scrolls itself: eased wheel, our own rail, soft edges, follow the newest --------
+// The browser still does the scrolling, so keys, touch and screen readers work as normal. Lenis
+// only eases the wheel, for a mouse or trackpad with motion allowed.
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+
+type Props = {
+  children: ReactNode
+  follow?: boolean // keep the newest line in view until you scroll up
+  resetKey?: string // new content: start from the top again
+  contentClass?: string
+  id?: string
+  role?: string
+  label?: string
+}
+
+export function Scroller({ children, follow = false, resetKey, contentClass, id, role, label }: Props) {
+  const root = useRef<HTMLDivElement>(null)
+  const view = useRef<HTMLDivElement>(null)
+  const content = useRef<HTMLDivElement>(null)
+  const thumb = useRef<HTMLDivElement>(null)
+  const lenis = useRef<Lenis | null>(null)
+  const stick = useRef(true) // at the newest line, so new lines keep it there
+  const last = useRef(0) // where it was, to tell your scrolling up from everything else
+  const following = useRef(follow)
+  const drag = useRef<{ y: number; top: number } | null>(null)
+  const [away, setAway] = useState(false) // scrolled up while there is something newer
+
+  useEffect(() => {
+    following.current = follow
+  }, [follow])
+
+  // The browser's own scroll, not Lenis's, so anything you do (wheel, keys, a finger) wins.
+  const scrollTo = useCallback((top: number, immediate = false) => {
+    view.current?.scrollTo({ top, behavior: immediate || calm() ? 'instant' : 'smooth' })
+  }, [])
+
+  useEffect(() => {
+    // Held here: React clears the refs before this effect is cleaned up.
+    const v = view.current!
+    const c = content.current!
+    const box = root.current!
+    const bar = thumb.current!
+    if (!calm() && matchMedia('(pointer: fine)').matches) lenis.current = new Lenis({ wrapper: v, content: c, lerp: 0.12, autoRaf: true })
+    last.current = v.scrollTop
+    let idle = 0
+    const end = () => v.scrollHeight - v.clientHeight
+    const draw = () => {
+      const max = end()
+      box.classList.toggle('scrollable', max > 4)
+      box.classList.toggle('can-up', v.scrollTop > 4)
+      box.classList.toggle('can-down', v.scrollTop < max - 4)
+      const track = v.clientHeight - 4
+      const size = Math.max(32, (track * v.clientHeight) / v.scrollHeight)
+      bar.style.height = `${size}px`
+      bar.style.transform = `translateY(${max > 0 ? (v.scrollTop / max) * (track - size) : 0}px)`
+      setAway(!stick.current && v.scrollTop < max - 4)
+    }
+    const scrolled = () => {
+      if (v.scrollTop < last.current - 1) stick.current = false // it only moves up when you move it
+      if (v.scrollTop >= end() - 8) stick.current = true
+      last.current = v.scrollTop
+      box.classList.add('moving')
+      clearTimeout(idle)
+      idle = window.setTimeout(() => box.classList.remove('moving'), 900)
+      draw()
+    }
+    const grown = new ResizeObserver(() => {
+      lenis.current?.resize()
+      if (v.scrollTop < last.current - 1 && v.scrollTop < end() - 8) stick.current = false // moved up, not yet heard
+      // Following jumps at once (a smooth scroll still running would drag you back after you
+      // scrolled up); the new line itself eases in.
+      if (following.current && stick.current && end() > 0) {
+        scrollTo(end(), true)
+        last.current = v.scrollTop
+      }
+      draw()
+    })
+    grown.observe(c)
+    grown.observe(v)
+    v.addEventListener('scroll', scrolled, { passive: true })
+    return () => {
+      grown.disconnect()
+      v.removeEventListener('scroll', scrolled)
+      clearTimeout(idle)
+      lenis.current?.destroy()
+      lenis.current = null
+    }
+  }, [scrollTo])
+
+  useEffect(() => {
+    stick.current = true
+    last.current = 0 // new content being shorter is not you scrolling up
+    scrollTo(0, true)
+  }, [resetKey, scrollTo])
+
+  // Drag the thumb, or press the rail to jump there.
+  const ratio = () => (view.current!.scrollHeight - view.current!.clientHeight) / Math.max(1, view.current!.clientHeight - thumb.current!.offsetHeight)
+  const down = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.target !== thumb.current) {
+      const at = e.clientY - e.currentTarget.getBoundingClientRect().top - thumb.current!.offsetHeight / 2
+      return scrollTo(at * ratio())
+    }
+    drag.current = { y: e.clientY, top: view.current!.scrollTop }
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  const move = (e: PointerEvent) => {
+    if (drag.current) scrollTo(drag.current.top + (e.clientY - drag.current.y) * ratio(), true)
+  }
+
+  return (
+    <div className="scroller" ref={root}>
+      {/* Focusable, so the keyboard can scroll it. */}
+      <div className="scroll-view" ref={view} tabIndex={0} id={id} role={role} aria-label={label} aria-live={role === 'log' ? 'polite' : undefined}>
+        <div className={contentClass} ref={content}>
+          {children}
+        </div>
+      </div>
+      {/* For the pointer only: the box itself scrolls by keyboard, wheel and touch. */}
+      <div className="rail" aria-hidden="true" onPointerDown={down} onPointerMove={move} onPointerUp={() => (drag.current = null)}>
+        <div className="thumb" ref={thumb} />
+      </div>
+      {follow && away && (
+        <button
+          type="button"
+          className="latest"
+          onClick={() => {
+            stick.current = true
+            scrollTo(view.current!.scrollHeight - view.current!.clientHeight)
+          }}
+        >
+          Jump to latest
+        </button>
+      )}
+    </div>
+  )
+}

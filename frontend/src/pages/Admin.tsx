@@ -5,7 +5,7 @@ import { useTitle } from '../lib/useTitle'
 import type { Flagged, Generation } from '../lib/types'
 import { GenerationTable } from './Skills'
 import './Lists.css'
-import { Board } from '../station/Board'
+import { Popup } from '../screen/Popup'
 
 // -------- Review (admins only): everyone's saved work, and the requests the safety check stopped --------
 export function Admin() {
@@ -25,17 +25,15 @@ export function Admin() {
 
   if (error)
     return (
-      <Board title="Review">
+      <Popup title="Review" wide>
         <section className="page">
-          <h1 className="title">Review</h1>
           <p className="error">{error}</p>
         </section>
-      </Board>
+      </Popup>
     )
   return (
-    <Board title="Review">
+    <Popup title="Review" wide>
       <section className="page">
-        <h1 className="title">Review</h1>
         {!loaded && <p className="muted">Loading…</p>}
         <div className="tabs" role="tablist" aria-label="Review">
           <button role="tab" className="tab" aria-selected={view === 'work'} onClick={() => setView('work')}>
@@ -71,6 +69,6 @@ export function Admin() {
           </table>
         )}
       </section>
-    </Board>
+    </Popup>
   )
 }

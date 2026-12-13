@@ -1,0 +1,873 @@
+/* The one screen: docs/reference/mix.html, value for value. Two halves: the chat over the
+   landscape, and the paper. Every target is at least 44 px, the one change from the design. */
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/old-standard-tt/400.css';
+@import '@fontsource/old-standard-tt/400-italic.css';
+@import '@fontsource/old-standard-tt/700.css';
+
+:root {
+  --paper: #efefef;
+  --ink: #000;
+  --head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --body: 'Old Standard TT', Georgia, serif;
+  --hot: #ff7a3d;
+  color-scheme: dark;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+#root {
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+body {
+  overflow: hidden; /* the page never scrolls; its parts do */
+  color: #fff;
+  background: #101820;
+  font: 20px/1.35 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+button,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 3px solid var(--focus, #ff8a4c);
+  outline-offset: 2px;
+}
+h1,
+h2,
+h3,
+.send,
+.quota {
+  font-family: var(--head);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 10;
+  padding: 10px 14px;
+  background: #fff;
+  color: #000;
+}
+.skip:focus {
+  top: 12px;
+}
+
+/* -------- Left: the chat over the landscape -------- */
+#left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px 24px 14px;
+  isolation: isolate;
+}
+.landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+#left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, #070b14b8, #070b1466 70%, #070b1433);
+}
+#left h1 {
+  font-size: 34px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+#thread {
+  text-shadow: 0 1px 8px #0008;
+}
+.thread-list {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 24px 0;
+}
+.hello {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: clamp(48px, 6.4vw, 104px);
+  line-height: 0.95;
+}
+.msg {
+  max-width: 30ch;
+  font-size: clamp(20px, 2vw, 28px);
+  overflow-wrap: anywhere;
+}
+.me {
+  color: #ffffffd9;
+  font-style: italic;
+  white-space: pre-wrap;
+}
+.said-error {
+  border-left: 4px solid var(--hot);
+  padding-left: 12px;
+}
+#ask {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  border-bottom: 2px solid #fff;
+  padding-bottom: 8px;
+}
+#ask:focus-within {
+  border-color: #ff8a4c;
+}
+#in {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 2px;
+  resize: none;
+  cursor: text;
+  outline: 0;
+  font-size: 22px;
+  max-height: 110px;
+  field-sizing: content;
+}
+#in::placeholder {
+  color: #ffffffa0;
+}
+.attach {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.attach span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s;
+}
+.attach:hover span {
+  background-size: 100% 1px;
+}
+.attach input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.attach:focus-within {
+  outline: 3px solid #ff8a4c;
+}
+.send {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 22px;
+  border: 2px solid #fff;
+  border-radius: 99px;
+  padding: 5px 18px;
+  background: linear-gradient(var(--hot), var(--hot)) 0 100% / 100% 0 no-repeat;
+  transition: background-size 0.3s, border-color 0.3s, color 0.3s, scale 0.15s;
+}
+.send i {
+  font-style: normal;
+  display: inline-block;
+  transition: translate 0.3s;
+}
+.send:hover {
+  background-size: 100% 100%;
+  border-color: var(--hot);
+  color: #000;
+}
+.send:hover i {
+  translate: 5px 0;
+}
+.send:active {
+  scale: 0.92;
+}
+.send.go i {
+  animation: fly 0.5s cubic-bezier(0.6, 0, 0.3, 1);
+}
+@keyframes fly {
+  45% {
+    translate: 34px -18px;
+    opacity: 0;
+  }
+  46% {
+    translate: -28px 14px;
+    opacity: 0;
+  }
+}
+.attached,
+.ask-error {
+  font-size: 16px;
+  margin-top: 6px;
+}
+.attached {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.attached li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.attached button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.ask-error {
+  color: #ffb08a;
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin-top: 12px;
+  align-items: center;
+}
+.foot nav {
+  display: contents;
+}
+.roll {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -8px; /* a 44 px target in the design's 28 px line */
+  padding: 0 6px;
+  font: 700 21px/1.25 var(--head);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+.roll > span {
+  display: block;
+  overflow: hidden;
+  height: 1.25em;
+}
+.roll > span > span {
+  display: block;
+  transition: translate 0.35s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.roll > span > span::after {
+  content: attr(data-t);
+  content: attr(data-t) / ''; /* the second copy is only for the eye */
+  display: block;
+  color: var(--hot);
+}
+.roll:is(:hover, :focus-visible) > span > span {
+  translate: 0 -50%;
+}
+.quota {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  font-size: 19px;
+}
+.wait {
+  display: flex;
+  gap: 6px;
+  height: 26px;
+  flex: none;
+  align-items: center;
+}
+.wait i {
+  width: 4px;
+  height: 100%;
+  background: var(--hot);
+  border-radius: 2px;
+  animation: wave 0.8s ease-in-out infinite alternate;
+}
+.wait i:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.wait i:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.wait i:nth-child(4) {
+  animation-delay: 0.36s;
+}
+@keyframes wave {
+  from {
+    scale: 1 0.2;
+  }
+}
+.msg .w {
+  display: inline-block;
+  animation: word 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes word {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    filter: blur(8px);
+  }
+}
+
+/* -------- Right: the paper -------- */
+#right {
+  --focus: #000;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+.panel-body {
+  padding: 16px 26px 26px;
+}
+.panel-body > * {
+  animation: word 0.5s both;
+}
+#right h2 {
+  font-size: 34px;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  overflow-wrap: anywhere;
+}
+#right h2:focus {
+  outline: 0;
+}
+#close {
+  display: none;
+}
+.demo {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 14px;
+}
+.file {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 16px/1.55 var(--body);
+}
+.file div {
+  min-height: 1.55em;
+  animation: print 0.45s steps(18) both;
+}
+.file div.h {
+  font: 700 24px var(--head);
+}
+@keyframes print {
+  from {
+    clip-path: inset(0 100% 0 0);
+    translate: 0 8px; /* eases into view */
+  }
+  to {
+    clip-path: inset(0);
+    translate: 0;
+  }
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 20px;
+  border-top: 2px solid #000;
+  padding-top: 10px;
+  animation: word 0.6s both;
+}
+.acts :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 700 24px var(--head);
+  padding: 4px 16px;
+  text-decoration: none;
+  border: 2px solid #000;
+  background: linear-gradient(#000, #000) 0 0 / 0 100% no-repeat;
+  transition: background-size 0.3s, color 0.3s;
+}
+.acts :is(button, a):hover {
+  background-size: 100% 100%;
+  color: #fff;
+}
+.acts button:active,
+.row:active {
+  scale: 0.97;
+}
+.rules {
+  margin-top: 16px;
+  font-size: 16px;
+}
+.rules p:not(:first-child) {
+  color: #a8341f;
+}
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-bottom: 14px;
+}
+.files button {
+  min-height: 44px;
+  font: 700 20px var(--head);
+  color: #555;
+}
+.files button[aria-pressed='true'] {
+  color: #000;
+  text-decoration: underline;
+}
+
+/* -------- The checklist: ink pours across each word, then a ring is drawn round its tick -------- */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 22px;
+  font: 700 clamp(28px, 3.4vw, 50px) / 1.12 var(--head);
+  text-transform: uppercase;
+  transition: font-size 0.6s;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #0000;
+}
+.steps b {
+  background: linear-gradient(90deg, #000 50%, #0000 50%) 100% 0 / 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1px #0006;
+  transition: background-position 0.9s cubic-bezier(0.6, 0, 0.3, 1);
+}
+.steps li.running b {
+  background-position: 35% 0;
+  transition-duration: 1.4s;
+}
+.steps li.done b {
+  background-position: 0 0;
+  transition-duration: 0.35s;
+}
+.steps li.failed b {
+  -webkit-text-stroke-color: #a8341f;
+}
+.steps svg {
+  width: 0.8em;
+  height: 0.8em;
+  flex: none;
+  fill: none;
+  stroke: #e0481f;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.steps svg * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.45s;
+}
+.steps li.running svg circle {
+  animation: orbit 1s linear infinite;
+  stroke-dasharray: 0.25 0.75;
+  stroke-dashoffset: 0;
+}
+.steps li.done svg * {
+  stroke-dashoffset: 0;
+}
+.steps li.done svg path {
+  transition-delay: 0.3s;
+}
+.steps li.failed svg circle {
+  stroke-dashoffset: 0;
+}
+@keyframes orbit {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+.steps.folded {
+  font-size: 19px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.steps.folded li {
+  gap: 6px;
+}
+
+/* -------- The plan's choice, and the stop cards -------- */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 18px 0;
+}
+.choices button,
+.big {
+  font: 700 26px var(--head);
+  border: 2px solid #000;
+  padding: 10px 22px;
+  text-align: left;
+  background: linear-gradient(#000, #000) 0 0 / 0 100% no-repeat;
+  transition: background-size 0.3s, color 0.3s;
+}
+.choices button:hover,
+.big:hover,
+.choices button[aria-pressed='true'] {
+  background-size: 100% 100%;
+  color: #fff;
+}
+.choices small {
+  display: block;
+  font: 15px var(--body);
+}
+.stops {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 14px;
+}
+.stops li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+  padding: 8px 0;
+  border-top: 1px solid #0003;
+  font: 700 22px var(--head);
+}
+.stops small {
+  display: block;
+  font: 15px var(--body);
+  color: #555;
+}
+.stops button {
+  min-height: 44px;
+  font: 700 20px var(--head);
+  padding: 0 14px;
+  border: 2px solid #000;
+}
+.stops button[aria-pressed='true'] {
+  background: #000;
+  color: #fff;
+}
+.stops .attach {
+  flex-basis: 100%;
+  justify-content: flex-end;
+  font-family: var(--body);
+  text-decoration: underline;
+}
+.form-error {
+  color: #a8341f;
+  margin: 10px 0;
+  font-size: 17px;
+}
+.alert {
+  border-left: 6px solid #e0481f;
+  padding-left: 16px;
+}
+.alert h3 {
+  font-size: 34px;
+  line-height: 1.05;
+  margin-bottom: 8px;
+}
+.alert p {
+  margin-bottom: 16px;
+}
+
+/* -------- Lists of skills (in the pop-ups) -------- */
+.row {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  border-top: 1px solid #0003;
+  padding: 10px 0;
+  font: 700 24px var(--head);
+  text-decoration: none;
+  transition: padding 0.3s, background 0.3s;
+}
+.row small {
+  display: block;
+  font: 16px var(--body);
+  color: #555;
+  padding-right: 34px;
+}
+.row:is(:hover, :focus-visible) {
+  padding-left: 22px;
+  background: #0000000a;
+}
+.row.go-on::after {
+  content: '\2192' / '';
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  translate: -12px -50%;
+  opacity: 0;
+  transition: 0.3s;
+}
+.row.go-on:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  translate: 0 -50%;
+}
+
+/* -------- Scrolling: our own thin rail in place of the browser's bar (Scroller.tsx) -------- */
+.scroller {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.scroll-view {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.scroll-view::-webkit-scrollbar {
+  display: none;
+}
+/* Content fades softly at the edges it can be scrolled past. */
+.scroller.can-up .scroll-view {
+  mask-image: linear-gradient(transparent, #000 36px);
+}
+.scroller.can-down .scroll-view {
+  mask-image: linear-gradient(#000 calc(100% - 36px), transparent);
+}
+.scroller.can-up.can-down .scroll-view {
+  mask-image: linear-gradient(transparent, #000 36px, #000 calc(100% - 36px), transparent);
+}
+.rail {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  right: 0;
+  width: 14px;
+  opacity: 0;
+  transition: opacity 0.25s;
+  touch-action: none;
+}
+.scroller.scrollable:is(:hover, .moving) .rail {
+  opacity: 1;
+}
+.scroller:not(.scrollable) .rail {
+  pointer-events: none;
+}
+.thumb {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  width: 4px;
+  border-radius: 4px;
+  background: currentColor;
+  opacity: 0.45;
+}
+.rail:hover .thumb,
+.scroller.moving .thumb {
+  background: var(--hot);
+  opacity: 1;
+  width: 6px;
+  right: 3px;
+}
+.latest {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  translate: -50% 0;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  border: 2px solid var(--hot);
+  background: #000;
+  color: #fff;
+  font: 700 19px var(--head);
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+/* -------- Pop-ups: every other page -------- */
+dialog {
+  --focus: #000;
+  margin: auto;
+  width: min(620px, calc(100% - 32px));
+  max-width: none;
+  max-height: 80dvh;
+  border: 0;
+  padding: 24px;
+  background: var(--paper);
+  color: #000;
+  font: inherit;
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog.wide {
+  width: min(960px, calc(100% - 32px));
+}
+dialog::backdrop {
+  background: #000b;
+}
+dialog h2 {
+  font-size: 34px;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+dialog .scroller {
+  flex: 0 1 auto;
+}
+dialog > .row {
+  flex: none;
+  margin-top: 16px;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-bottom: 18px;
+}
+.tabs :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 700 22px var(--head);
+  color: #555;
+  text-decoration: none;
+}
+.tabs :is([aria-current='page'], [aria-selected='true']) {
+  color: #000;
+  text-decoration: underline;
+}
+.auth input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 0;
+  margin-bottom: 14px;
+  border-bottom: 2px solid #000;
+}
+.auth input::placeholder {
+  color: #555;
+}
+.auth .big {
+  margin-top: 4px;
+}
+.auth p {
+  margin: 12px 0 0;
+  font-size: 16px;
+}
+
+/* -------- Phones: the chat gets the whole screen; the paper slides up -------- */
+@media (max-width: 760px) {
+  #root {
+    display: block;
+  }
+  #left {
+    height: 100dvh;
+    padding: 12px 16px;
+  }
+  #left h1 {
+    font-size: 26px;
+  }
+  .hello {
+    font-size: 44px;
+  }
+  .foot {
+    gap: 4px 18px;
+  }
+  .roll {
+    font-size: 18px;
+  }
+  .quota {
+    width: 100%;
+    margin-left: 0;
+    font-size: 15px;
+  }
+  #ask {
+    flex-wrap: wrap;
+  }
+  #in {
+    flex-basis: 100%;
+  }
+  #ask .attach {
+    margin-right: auto;
+  }
+  #right {
+    position: fixed;
+    inset: auto 0 0 0;
+    height: 74dvh;
+    translate: 0 101%;
+    visibility: hidden;
+    transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.4s;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -12px 40px #0008;
+    z-index: 5;
+  }
+  #right.open {
+    translate: 0;
+    visibility: visible;
+  }
+  #close {
+    display: block;
+    align-self: flex-end;
+    flex: none;
+    min-height: 44px;
+    padding: 0 26px;
+    font: 700 22px var(--head);
+  }
+}
+@media (min-width: 761px) {
+  .only-phone {
+    display: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* A list shows the start of each description; the skill itself has all of it. */
+.list .row small {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}

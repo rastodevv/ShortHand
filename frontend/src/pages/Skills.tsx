@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { api, ApiError, save } from '../lib/api'
 import { shortDate } from '../lib/time'
 import { useTitle } from '../lib/useTitle'
 import type { Generation } from '../lib/types'
-import { Terminal } from '../station/Terminal'
+import { Popup } from '../screen/Popup'
+import { Actions, Lines } from '../screen/Skill'
 import './Lists.css'
 
-// -------- My skills: a numbered list on the board; a number or a click opens the file --------
+// -------- My skills: the list pops up; one of them opens on the paper --------
 export function Skills() {
   useTitle('My skills')
-  const navigate = useNavigate()
   const [rows, setRows] = useState<Generation[] | null>(null)
   const [error, setError] = useState('')
 
@@ -18,17 +18,29 @@ export function Skills() {
     api.generations().then(setRows, (e: ApiError) => setError(e.message))
   }, [])
 
-  const status = error || (!rows ? 'Loading your skills' : rows.length ? undefined : 'No skills yet. Your skills and workflows are kept here.')
   return (
-    <Terminal
-      view={{
-        kind: 'list',
-        title: 'My skills',
-        status,
-        items: (rows ?? []).map((g) => ({ name: g.name, note: g.kind === 'single' ? 'skill' : 'workflow' })),
-        open: (i) => navigate(`/skills/${encodeURIComponent(rows![i].id)}`),
-      }}
-    />
+    <Popup title="My skills">
+      {error ? (
+        <p className="error">{error}</p>
+      ) : !rows ? (
+        <p className="muted">Loading your skills…</p>
+      ) : !rows.length ? (
+        <p className="muted">No skills yet. Your skills and workflows are kept here.</p>
+      ) : (
+        <ul className="list" aria-label="My skills">
+          {rows.map((g) => (
+            <li key={g.id}>
+              <Link className="row go-on" to={`/skills/${encodeURIComponent(g.id)}`}>
+                {g.name}
+                <small>
+                  {g.kind === 'single' ? 'Skill' : 'Workflow'}, made {shortDate(g.created_at)}
+                </small>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Popup>
   )
 }
 
@@ -73,9 +85,8 @@ export function GenerationTable({
   )
 }
 
-// -------- One saved skill, on the board: its own letter case, Copy and Download below --------
-export function SkillView() {
-  const { id = '' } = useParams()
+// -------- One saved skill, on the paper: its own letter case, Copy and Download below --------
+export function SkillView({ id }: { id: string }) {
   useTitle('Saved skill')
   const [file, setFile] = useState<{ blob: Blob; filename: string } | null>(null)
   const [text, setText] = useState('')
@@ -85,24 +96,25 @@ export function SkillView() {
     api.generationFile(id).then(
       async (f) => {
         setFile(f)
-        // A workflow is a .zip: it can't be read on the board, only downloaded.
+        // A workflow is a .zip: it can't be read here, only downloaded.
         setText(f.filename.endsWith('.zip') ? '' : await f.blob.text())
       },
       (e: ApiError) => setError(e.status === 404 ? "This skill isn't in your list." : e.message),
     )
   }, [id])
 
-  const zip = file?.filename.endsWith('.zip')
   return (
-    <Terminal
-      view={{
-        kind: 'file',
-        title: file?.filename ?? 'My skills',
-        text,
-        status: error || (!file ? 'Opening the skill' : zip ? `${file.filename} is a workflow package. Save it below.` : undefined),
-        download: file ? () => save(file) : undefined,
-        back: { to: '/skills', label: 'Back to my skills' },
-      }}
-    />
+    <>
+      <h2 id="rt" tabIndex={-1}>
+        {file?.filename ?? 'My skills'}
+      </h2>
+      {error && <p role="alert">{error}</p>}
+      {!error && !file && <p className="demo">Opening the skill…</p>}
+      {file?.filename.endsWith('.zip') && <p>{file.filename} is a workflow package. Download it below.</p>}
+      {text && <Lines text={text} />}
+      <Actions text={text || undefined} filename={file?.filename} download={file ? () => save(file) : undefined}>
+        <Link to="/skills">Back to my skills</Link>
+      </Actions>
+    </>
   )
 }

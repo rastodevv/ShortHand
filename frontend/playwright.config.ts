@@ -5,7 +5,7 @@ import { defineConfig, devices } from '@playwright/test'
 export default defineConfig({
   testDir: 'e2e',
   timeout: 45_000,
-  expect: { timeout: 10_000 }, // the board's letters flip slower when many tests run at once
+  expect: { timeout: 10_000 },
   use: { baseURL: 'http://localhost:5174', channel: 'chrome' },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },

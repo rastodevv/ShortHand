@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { save } from '../lib/api'
 import { useTitle } from '../lib/useTitle'
-import { Terminal } from '../station/Terminal'
+import { Popup } from '../screen/Popup'
+import { Actions, Lines } from '../screen/Skill'
 
-// -------- Gallery: ready-made skills Shorthand wrote (api/gallery.py), listed on the board --------
+// -------- Gallery: ready-made skills Shorthand wrote (api/gallery.py) --------
 type Entry = { name: string; description: string; kind: string; file: string; files: string[]; request: string }
 
 function useEntries() {
@@ -23,25 +24,35 @@ const fetchBlob = (file: string) =>
 
 export function Gallery() {
   useTitle('Gallery')
-  const navigate = useNavigate()
   const { entries, error } = useEntries()
   return (
-    <Terminal
-      view={{
-        kind: 'list',
-        title: 'Gallery',
-        status: error || (!entries ? 'Loading the gallery' : undefined),
-        items: (entries ?? []).map((e) => ({ name: e.name, note: e.file.endsWith('.zip') ? `${e.files.length} files` : undefined })),
-        // By name: /gallery/<file> is the file itself, served as it is.
-        open: (i) => navigate(`/gallery/${encodeURIComponent(entries![i].name)}`),
-      }}
-    />
+    <Popup title="Gallery">
+      {error ? (
+        <p className="error">{error}</p>
+      ) : !entries ? (
+        <p className="muted">Loading the gallery…</p>
+      ) : (
+        <ul className="list" aria-label="Gallery">
+          {entries.map((e) => (
+            <li key={e.name}>
+              {/* By name: /gallery/<file> is the file itself, served as it is. */}
+              <Link className="row go-on" to={`/gallery/${encodeURIComponent(e.name)}`}>
+                {e.name}
+                <small>
+                  {e.file.endsWith('.zip') ? `${e.files.length} files. ` : ''}
+                  {e.description}
+                </small>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Popup>
   )
 }
 
-// -------- One gallery skill on the board; a .zip has several files, so it's downloaded --------
-export function GalleryFile() {
-  const { name = '' } = useParams()
+// -------- One gallery skill on the paper; a .zip has several files, so it's downloaded --------
+export function GalleryFile({ name }: { name: string }) {
   useTitle('Gallery')
   const { entries, error } = useEntries()
   const entry = entries?.find((e) => e.name === name)
@@ -54,18 +65,27 @@ export function GalleryFile() {
   }, [entry])
 
   const zip = entry?.file.endsWith('.zip')
-  const status =
-    error || failed || (!entries ? 'Opening the skill' : !entry ? "That skill isn't in the gallery." : zip ? `${entry.file} holds ${entry.files.length} files: ${entry.files.join(', ')}. Save it below.` : !text ? 'Opening the skill' : undefined)
+  const problem = error || failed || (entries && !entry ? "That skill isn't in the gallery." : '')
   return (
-    <Terminal
-      view={{
-        kind: 'file',
-        title: entry?.file ?? 'Gallery',
-        text,
-        status,
-        download: entry ? () => fetchBlob(entry.file).then((blob) => save({ blob, filename: entry.file }), () => setFailed(`Couldn't download ${entry.file}.`)) : undefined,
-        back: { to: '/gallery', label: 'Back to the gallery' },
-      }}
-    />
+    <>
+      <h2 id="rt" tabIndex={-1}>
+        {entry?.file ?? 'Gallery'}
+      </h2>
+      {problem && <p role="alert">{problem}</p>}
+      {!problem && (!entries || (!zip && !text)) && <p className="demo">Opening the skill…</p>}
+      {zip && (
+        <p>
+          {entry!.file} holds {entry!.files.length} files: {entry!.files.join(', ')}. Download it below.
+        </p>
+      )}
+      {text && <Lines text={text} />}
+      <Actions
+        text={text || undefined}
+        filename={entry?.file}
+        download={entry ? () => fetchBlob(entry.file).then((blob) => save({ blob, filename: entry.file }), () => setFailed(`Couldn't download ${entry.file}.`)) : undefined}
+      >
+        <Link to="/gallery">Back to the gallery</Link>
+      </Actions>
+    </>
   )
 }

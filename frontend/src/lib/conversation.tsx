@@ -1,6 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { trainArrives } from '../station/train'
 import { api, ApiError } from './api'
 import { initialJob, onEvent, type JobState } from './job'
 import { useSession } from './session'
@@ -9,19 +8,14 @@ import { chatHistory, nameOf, type Message } from './history'
 import type { Kind, Plan } from './types'
 
 // -------- The conversation: chat until the task is clear, then the job flow, in one place --------
-// It sits above the routes, so it survives moving between the station's signs.
+// It sits above the routes, so it survives opening and closing pages.
 export type { Message }
 
 const PENDING = 'shorthand.pending' // a message typed while signed out, kept until sign-in
 const now = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
 
-/** What the chat board shows: one exchange, the checklist and plan, or the skill being written. */
-export type Stage = 'talk' | 'checks' | 'write'
-
 type Conversation = {
   messages: Message[]
-  stage: Stage
-  setStage: (stage: Stage) => void
   talking: boolean
   job: JobState
   request: string
@@ -29,7 +23,6 @@ type Conversation = {
   have: Set<string>
   pasted: Record<string, string>
   formError: string
-  started: number
   shown: string | null
   busy: boolean // a plan or a run is streaming: new messages wait
   draft: string // the message box's text
@@ -40,9 +33,9 @@ type Conversation = {
   unattach: (name: string) => void
   setKind: (kind: Kind) => void
   toggleHave: (skill: string, owned: boolean) => void
-  run: () => void
+  run: (kind: Kind) => void
   resume: () => void
-  reset: () => void
+  reset: () => void // a new skill: an empty chat
   setShown: (path: string | null) => void
 }
 
@@ -53,10 +46,7 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
   const { email, refreshMe } = useSession()
   const navigate = useNavigate()
   const location = useLocation()
-  const [messages, setMessages] = useState<Message[]>([
-    { id: nextId++, from: 'shorthand', text: 'Hi. What are we making? Describe a task you repeat.', at: now() },
-  ])
-  const [stage, setStage] = useState<Stage>('talk')
+  const [messages, setMessages] = useState<Message[]>([])
   const [talking, setTalking] = useState(false)
   const [job, setJob] = useState<JobState>(initialJob)
   const [request, setRequest] = useState('')
@@ -65,7 +55,6 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
   const [pasted, setPasted] = useState<Record<string, string>>({})
   const sentWithPlan = useRef<string[]>([]) // skills attached before planning went with the request
   const [formError, setFormError] = useState('')
-  const [started, setStarted] = useState(0)
   const [shown, setShown] = useState<string | null>(null)
   const [draft, setDraft] = useState('')
   // The latest values, for callbacks that run after a render (streams, the chat call).
@@ -119,7 +108,6 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
       setJob(initialJob)
       setShown(null)
       setFormError('')
-      setStage('checks') // the board clears to the safety check and the plan
       sentWithPlan.current = Object.keys(pastedRef.current)
       streamInto('planning', () => api.newJob(task, pastedRef.current, listen))
     },
@@ -148,15 +136,19 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
 
   const busy = job.phase === 'planning' || job.phase === 'running'
 
+  const resume = useCallback(() => {
+    setJob((s) => ({ ...s, drafts: '', runTasks: [] }))
+    streamInto('running', () => api.resume(job.jobId!, listen))
+  }, [job.jobId, listen, streamInto])
+
   const send = useCallback(
     (text: string) => {
       const words = text.trim()
       if (!words || talking || busy) return
+      if (words.toLowerCase() === 'resume' && job.phase === 'stopped' && job.jobId && job.message !== 'quota') return resume()
       const mine = { id: nextId++, from: 'you' as const, text: words, at: now() }
       latest.current = [...latest.current, mine]
       setMessages((list) => [...list, mine])
-      setStage('talk')
-      trainArrives()
       if (!email) {
         // Signed out: keep the message, ask them to sign in, and send it once they're in.
         sessionStorage.setItem(PENDING, words)
@@ -167,7 +159,7 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
       if (location.pathname !== '/') navigate('/')
       talk()
     },
-    [busy, email, location.pathname, navigate, say, talk, talking],
+    [busy, email, job.jobId, job.message, job.phase, location.pathname, navigate, resume, say, talk, talking],
   )
 
   // After sign-in, send the message that was waiting.
@@ -191,49 +183,44 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
     phaseBefore.current = job.phase
     if (job.phase === 'blocked') {
       say(`Stopped by the safety check: ${job.reasons.join(' ')} Blocked requests count toward today's limit.`, { tone: 'error' })
-      setStage('talk')
     } else if (job.phase === 'stopped') {
       if (job.message === 'quota')
         say("You've used your requests for now. The limits are one skill a day and one workflow every three days; requests that fail don't count.", {
           tone: 'error',
           nextAt: job.nextAt ?? undefined,
         })
-      else say(job.jobId ? `${job.message} Type resume, or use Resume below.` : job.message, { tone: 'error' })
-      setStage('talk')
+      else say(job.message, { tone: 'error' }) // the card has the Resume button; typing resume works too
     } else if (job.phase === 'done' && job.result) {
       const failed = job.result.issues?.filter((i) => i.severity === 'error').length ?? 0
-      if (job.result.ok) say(`Your ticket is printed: ${job.result.filename}. Copy or save it below.`)
+      if (job.result.ok) say('Your skill is on the page.')
       else say(`It still broke ${failed} ${failed === 1 ? 'rule' : 'rules'} after 2 rounds of fixes. They're listed under the file.`, { tone: 'error' })
     }
   }, [job.phase, job.reasons, job.message, job.nextAt, job.jobId, job.result, say])
 
-  // -------- The job's own actions: choose, run, resume, start again --------
-  const run = useCallback(() => {
-    const steps = job.plan?.steps ?? []
-    // Stops you have need their SKILL.md, unless it went with the request already.
-    const owned = kind === 'workflow' ? steps.filter((s) => have.has(s.skill) && !sentWithPlan.current.includes(s.skill)) : []
-    const missing = owned.find((s) => !pasted[s.skill]?.trim())
-    if (missing) return setFormError(`Attach the SKILL.md for ${missing.skill}, or switch that stop to "write it".`)
-    setFormError('')
-    setStarted(Date.now())
-    setStage('write') // the skill streams onto the same board
-    const forRun = Object.fromEntries(owned.map((s) => [s.skill, pasted[s.skill]]))
-    streamInto('running', () => api.run(job.jobId!, kind, forRun, listen))
-  }, [have, job.jobId, job.plan, kind, listen, pasted, streamInto])
-
-  const resume = useCallback(() => {
-    setJob((s) => ({ ...s, drafts: '', runTasks: [] }))
-    setStarted(Date.now())
-    setStage('write')
-    streamInto('running', () => api.resume(job.jobId!, listen))
-  }, [job.jobId, listen, streamInto])
+  // -------- The job's own actions: run it, or start again --------
+  const run = useCallback(
+    (chosen: Kind) => {
+      setKind(chosen)
+      const steps = job.plan?.steps ?? []
+      // Stops you have need their SKILL.md, unless it went with the request already.
+      const owned = chosen === 'workflow' ? steps.filter((s) => have.has(s.skill) && !sentWithPlan.current.includes(s.skill)) : []
+      const missing = owned.find((s) => !pasted[s.skill]?.trim())
+      if (missing) return setFormError(`Attach the SKILL.md for ${missing.skill}, or switch that stop to "write it".`)
+      setFormError('')
+      const forRun = Object.fromEntries(owned.map((s) => [s.skill, pasted[s.skill]]))
+      streamInto('running', () => api.run(job.jobId!, chosen, forRun, listen))
+    },
+    [have, job.jobId, job.plan, listen, pasted, streamInto],
+  )
 
   const reset = useCallback(() => {
+    latest.current = []
+    setMessages([])
     setJob(initialJob)
     setPasted({})
     setShown(null)
     setFormError('')
-    setStage('talk')
+    setDraft('')
   }, [])
 
   const attach = useCallback(async (file: File) => {
@@ -248,8 +235,6 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
 
   const value: Conversation = {
     messages,
-    stage,
-    setStage,
     talking,
     job,
     request,
@@ -257,15 +242,15 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
     have,
     pasted,
     formError,
-    started,
     shown,
     busy,
     draft,
     setDraft,
     reword: () => {
-      reset()
+      setJob(initialJob)
+      setShown(null)
       setDraft(request)
-      document.getElementById('message-box')?.focus()
+      document.getElementById('in')?.focus()
     },
     send,
     attach,

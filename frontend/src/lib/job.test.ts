@@ -1,5 +1,6 @@
-import { expect, test } from 'vitest'
-import { filesOf, initialJob, onEvent, type JobState } from './job'
+import type { Task } from './types'
+import { describe, expect, it, test } from 'vitest'
+import { filesOf, initialJob, onEvent, type JobState, progressOf, stepsOf } from './job'
 import type { ApiEvent } from './sse'
 
 const play = (start: JobState, events: ApiEvent[]) => events.reduce(onEvent, start)
@@ -35,4 +36,21 @@ test('a run streams the file, tracks which file is being written, then finishes'
 test('a stopped run keeps the API message', () => {
   const s = onEvent({ ...initialJob, phase: 'running' }, { type: 'error', message: 'The job stopped. Resume it.' })
   expect([s.phase, s.message]).toEqual(['stopped', 'The job stopped. Resume it.'])
+})
+
+describe('the checklist and the sky follow the real tasks', () => {
+  const task = (id: string, status: Task['status']): Task => ({ id, label: id, status })
+
+  it('shows the writing stages in outline until the run sends its own tasks', () => {
+    expect(stepsOf(initialJob).map((t) => t.label)).toEqual(['Safety check', 'Plan', 'Write', 'Check the rules'])
+    const run = { ...initialJob, planTasks: [task('safety', 'done')], runTasks: [task('write:SKILL.md', 'running'), task('fix', 'skipped')] }
+    expect(stepsOf(run).map((t) => t.id)).toEqual(['safety', 'write:SKILL.md'])
+  })
+
+  it('never goes backwards from planning to writing, and ends at 1', () => {
+    const planned = { ...initialJob, phase: 'plan' as const, planTasks: [task('safety', 'done'), task('plan', 'done')] }
+    const started = { ...planned, phase: 'running' as const }
+    const written = { ...started, runTasks: [task('write:SKILL.md', 'done'), task('validate', 'running')] }
+    expect([initialJob, planned, started, written, { ...written, phase: 'done' as const }].map(progressOf)).toEqual([0, 0.4, 0.4, 0.85, 1])
+  })
 })

@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shorthand</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#efefef;--ink:#000;--head:"Barlow Condensed","Arial Narrow",sans-serif}
+  *{box-sizing:border-box;margin:0}
+  body{height:100dvh;display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);grid-template-rows:minmax(0,1fr);color:#fff;background:#101820;font:20px/1.35 "Old Standard TT",Georgia,serif}
+  button,textarea{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:3px solid #ff8a4c;outline-offset:2px}
+  h1,h2,h3,nav button,.quota,.send{font-family:var(--head);font-weight:700;letter-spacing:.01em}
+  #left{position:relative;display:flex;flex-direction:column;min-height:0;padding:16px 24px 14px;isolation:isolate}
+  canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+  h1{font-size:34px;line-height:1;text-transform:uppercase}
+  #thread{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:16px;padding:24px 0;text-shadow:0 1px 8px #0008}
+  #thread::before{content:"";margin-top:auto}
+  .hello{font-family:var(--head);font-weight:700;font-size:clamp(48px,6.4vw,104px);line-height:.95}
+  .msg{max-width:30ch;font-size:clamp(20px,2vw,28px);overflow-wrap:anywhere}
+  .me{color:#ffffffa6;font-style:italic}
+  form{display:flex;align-items:flex-end;gap:14px;border-bottom:2px solid #fff;padding-bottom:8px}
+  textarea{flex:1;resize:none;cursor:text;outline:0;font-size:22px;max-height:110px;field-sizing:content}
+  textarea::placeholder{color:#ffffffa0}
+  form:focus-within{border-color:#ff8a4c}
+  .send{font-size:22px}
+  .foot{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:12px;align-items:baseline}
+  nav{display:contents}
+  nav button{font-size:21px}
+  nav button:hover,.send:hover{color:#ff8a4c}
+  .quota{margin-left:auto;font-size:19px}
+  #attach{position:absolute;width:1px;height:1px;opacity:0}
+  label{font-size:15px;cursor:pointer;text-decoration:underline}
+  label:focus-within{outline:3px solid #ff8a4c}
+  #right{background:var(--paper);color:var(--ink);overflow:auto;padding:16px 26px 26px;min-height:0}
+  h2{font-size:34px;line-height:1;text-transform:uppercase;margin-bottom:22px}
+  .steps{list-style:none;padding:0;font:700 clamp(24px,2.6vw,36px)/1.15 var(--head);margin-bottom:22px}
+  .steps li{color:#999}
+  .steps li.now,.steps li.done{color:#000}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.55 "Old Standard TT",Georgia,serif}
+  .acts{display:flex;gap:24px;margin-top:20px;border-top:2px solid #000;padding-top:10px}
+  .acts button,.row{font:700 24px var(--head)}
+  .row{display:block;width:100%;text-align:left;border-top:1px solid #0003;padding:10px 0}
+  .row small{display:block;font:16px "Old Standard TT",Georgia,serif;color:#555}
+  .row:hover,.acts button:hover{color:#b8400a}
+  dialog{margin:auto;width:min(620px,calc(100% - 32px));max-height:80dvh;border:0;padding:24px;background:var(--paper);color:#000;font:inherit}
+  dialog::backdrop{background:#000b}
+  dialog form{border:0;margin-top:16px}
+  @media (max-width:760px){body{grid-template-columns:1fr;grid-template-rows:minmax(0,60fr) minmax(0,40fr)}h1{font-size:26px}nav button{font-size:18px}.quota{margin-left:0;width:100%;font-size:15px}.foot{gap:4px 18px}}
+
+  /* ---------- buttons ---------- */
+  :root{--hot:#ff7a3d}
+  nav button{position:relative;overflow:hidden;line-height:1.25;height:1.25em}
+  nav button span{display:block;transition:translate .35s cubic-bezier(.7,0,.2,1)}
+  nav button span::after{content:attr(data-t);display:block;color:var(--hot)}
+  nav button:is(:hover,:focus-visible) span{translate:0 -50%}
+  nav button:hover{color:inherit}
+  label{text-decoration:none;font-size:16px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}
+  label:hover{background-size:100% 1px}
+  .send{display:flex;align-items:center;gap:8px;border:2px solid #fff;border-radius:99px;padding:5px 18px;background:linear-gradient(var(--hot),var(--hot)) 0 100%/100% 0 no-repeat;transition:background-size .3s,border-color .3s,color .3s,scale .15s}
+  .send i{font-style:normal;display:inline-block;transition:translate .3s}
+  .send:hover{background-size:100% 100%;border-color:var(--hot);color:#000}
+  .send:hover i{translate:5px 0}
+  .send:active{scale:.92}
+  .send.go i{animation:fly .5s cubic-bezier(.6,0,.3,1)}
+  @keyframes fly{45%{translate:34px -18px;opacity:0}46%{translate:-28px 14px;opacity:0}}
+  .acts button{padding:4px 16px;border:2px solid #000;background:linear-gradient(#000,#000) 0 0/0 100% no-repeat;transition:background-size .3s,color .3s}
+  .acts button:hover{background-size:100% 100%;color:#fff}
+  .acts button:active,.row:active{scale:.97}
+  .row{transition:padding .3s,background .3s}
+  .row:is(:hover,:focus-visible){padding-left:22px;background:#0000000a}
+  .row::after{content:"\2192";float:right;margin-top:-34px;opacity:0;translate:-12px 0;transition:.3s}
+  .row:is(:hover,:focus-visible)::after{opacity:1;translate:0}
+  /* ---------- checklist: ink pours across each word, then a ring is drawn round its tick ---------- */
+  .steps{font-size:clamp(28px,3.4vw,50px);line-height:1.12;text-transform:uppercase;transition:font-size .6s}
+  .steps li{display:flex;align-items:center;gap:14px;color:#0000}
+  .steps b{background:linear-gradient(90deg,#000 50%,#0000 50%) 100% 0/200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:1px #0006;transition:background-position .9s cubic-bezier(.6,0,.3,1)}
+  .steps li.now b{background-position:35% 0;transition-duration:1.4s}
+  .steps li.done b{background-position:0 0;transition-duration:.35s}
+  .steps svg{width:.8em;height:.8em;flex:none;fill:none;stroke:#e0481f;stroke-width:2.5;stroke-linecap:round}
+  .steps svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s}
+  .steps li.now svg circle{animation:orbit 1s linear infinite;stroke-dasharray:.25 .75;stroke-dashoffset:0}
+  .steps li.done svg *{stroke-dashoffset:0}
+  .steps li.done svg path{transition-delay:.3s}
+  @keyframes orbit{to{stroke-dashoffset:-1}}
+  .steps.folded{font-size:19px;display:flex;flex-wrap:wrap;gap:4px 16px}
+  .steps.folded li{gap:6px}
+  /* ---------- the reply arrives word by word ---------- */
+  .msg .w{display:inline-block;animation:word .55s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes word{from{opacity:0;translate:0 14px;filter:blur(8px)}}
+  .wait{display:flex;gap:6px;height:26px;align-items:center}
+  .wait i{width:4px;height:100%;background:var(--hot);border-radius:2px;animation:wave .8s ease-in-out infinite alternate}
+  .wait i:nth-child(2){animation-delay:.12s}.wait i:nth-child(3){animation-delay:.24s}.wait i:nth-child(4){animation-delay:.36s}
+  @keyframes wave{from{scale:1 .2}}
+  /* ---------- the skill prints line by line ---------- */
+  pre div{min-height:1.55em;animation:print .45s steps(18) both}
+  pre div.h{font:700 24px var(--head)}
+  @keyframes print{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  .acts{animation:word .6s both}
+  #right>*{animation:word .5s both}
+  @media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+
+  #left::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#070b14b8,#070b1466 70%,#070b1433)}
+  .me{color:#ffffffd9}
+  .demo{font:15px "Old Standard TT",Georgia,serif;color:#666;margin-bottom:14px}
+  .choices{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0}
+  .choices button,.big{font:700 26px var(--head);border:2px solid #000;padding:10px 22px;text-align:left;background:linear-gradient(#000,#000) 0 0/0 100% no-repeat;transition:background-size .3s,color .3s}
+  .choices button:hover,.big:hover{background-size:100% 100%;color:#fff}
+  .choices small{display:block;font:15px "Old Standard TT",Georgia,serif}
+  .alert{border-left:6px solid #e0481f;padding-left:16px}
+  .alert h3{font-size:34px;line-height:1.05;margin-bottom:8px}
+  .alert p{margin-bottom:16px}
+  dialog input{width:100%;font:inherit;padding:8px 0;margin-bottom:14px;border:0;border-bottom:2px solid #000;background:none}
+  .tabs{display:flex;gap:18px;margin-bottom:18px}
+  .tabs button{font:700 22px var(--head);color:#888}
+  .tabs button[aria-pressed="true"]{color:#000;text-decoration:underline}
+  #close{display:none}
+  /* 5. phones: the chat gets the whole screen; the paper slides up only when it has something */
+  @media (max-width:760px){
+    body{display:block}
+    #left{height:100dvh;padding:12px 16px}
+    .hello{font-size:44px}
+    .foot{gap:4px 18px;white-space:nowrap}
+    .quota{width:100%;margin-left:0}
+    #ask{flex-wrap:wrap}
+    #ask textarea{flex-basis:100%}
+    #ask label{margin-right:auto}
+    #right{position:fixed;inset:auto 0 0 0;height:74dvh;translate:0 101%;visibility:hidden;transition:translate .4s cubic-bezier(.2,.8,.2,1),visibility .4s;border-radius:16px 16px 0 0;box-shadow:0 -12px 40px #0008;z-index:5}
+    #right.open{translate:0;visibility:visible}
+    #close{display:block;float:right;font:700 22px var(--head)}
+  }
+</style>
+
+<main id="left">
+  <canvas aria-hidden="true"></canvas>
+  <h1>Shorthand</h1>
+  <div id="thread" role="log"><p class="hello">What should your skill do?</p></div>
+  <form id="ask">
+    <textarea id="in" rows="1" aria-label="Message" placeholder="Describe a task you repeat"></textarea>
+    <label>Attach SKILL.md<input id="attach" type="file" accept=".md"></label>
+    <button class="send">Send <i aria-hidden="true">&#8594;</i></button>
+  </form>
+  <div class="foot">
+    <nav aria-label="Pages"><button id="new"><span data-t="New skill">New skill</span></button><button data-page="skills"><span data-t="My skills">My skills</span></button><button data-page="gallery"><span data-t="Gallery">Gallery</span></button><button data-page="standards"><span data-t="Standards">Standards</span></button><button data-page="paper"><span data-t="Paper">Paper</span></button><button data-page="signin"><span data-t="Sign in">Sign in</span></button></nav>
+    <span class="quota">Next workflow <span id="count"></span></span>
+  </div>
+</main>
+<aside id="right" aria-labelledby="rt"><button id="close">Close</button><h2 id="rt">My skills</h2><div id="body"></div></aside>
+<dialog aria-labelledby="dt"><h2 id="dt"></h2><div id="db"></div><form method="dialog"><button class="row">Close</button></form></dialog>
+
+<script>
+const $ = s => document.querySelector(s);
+const thread = $('#thread'), input = $('#in'), body = $('#body'), dialog = $('dialog');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = ms => new Promise(done => setTimeout(done, ms));
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const sample = (name, what) => ({name, what, text: `---\nname: ${name}\ndescription: ${what}\n---\n\n# ${name}\n\n## Steps\n1. Read what the user gives you.\n2. ${what}.\n3. Show the result before saving it.\n`});
+const FILES = {
+  skills: [sample('meeting-notes', 'Turn meeting notes into actions'), sample('release-checklist', 'Walk through a release checklist')],
+  gallery: [sample('code-review', 'Review a change for bugs'), sample('weekly-report', 'Write the weekly report')],
+};
+let said = [], turn = 0, busy = false, signedIn = false, waiting = null;
+
+function actions(file) {
+  const copy = el('button', {type: 'button', textContent: 'Copy'});
+  copy.onclick = () => navigator.clipboard.writeText(file.text).then(() => copy.textContent = 'Copied', () => copy.textContent = 'Copy failed');
+  const save = el('button', {type: 'button', textContent: 'Download'});
+  save.onclick = () => {
+    const a = el('a', {href: URL.createObjectURL(new Blob([file.text], {type: 'text/markdown'})), download: 'SKILL.md'});
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  return el('div', {className: 'acts'}, copy, save);
+}
+// the paper half: a list of files, or one opened file
+function paper(title, ...nodes) { $('#rt').textContent = title; body.replaceChildren(...nodes); $('#right').scrollTop = 0; }
+const rows = (list, open) => list.map(f => {
+  const row = el('button', {type: 'button', className: 'row'}, f.name, el('small', {textContent: f.what}));
+  row.onclick = () => open(f);
+  return row;
+});
+const openFile = f => paper(f.name, el('pre', {textContent: f.text}), actions(f));
+const EXAMPLE = sample('meeting-notes', 'Turn meeting notes into a list of actions with owners');
+const example = () => paper('An example skill', el('p', {className: 'demo', textContent: 'This is what you get. Yours appears here as it is written.'}), el('pre', {textContent: EXAMPLE.text}), actions(EXAMPLE));
+// on a phone the paper is a sheet that opens over the chat
+const sheet = open => $('#right').classList.toggle('open', open);
+const show = file => { openFile(file); sheet(true); };
+
+// every other page pops up over the screen
+function popup(name) {
+  const titles = {skills: 'My skills', gallery: 'Gallery', standards: 'Standards', paper: 'Paper', signin: 'Sign in'};
+  $('#dt').textContent = titles[name];
+  if (name === 'signin') return signIn();
+  $('#db').replaceChildren(...(FILES[name] ? rows(FILES[name], f => { dialog.close(); show(f); })
+    : [el('p', {textContent: {standards: 'The rules and scores show here.', paper: 'The research paper shows here.'}[name]})]));
+  dialog.showModal();
+}
+
+const add = node => { thread.append(node); thread.scrollTop = thread.scrollHeight; return node; };
+function say(text, me, from) {
+  const p = el('p', {className: me ? 'msg me' : 'msg'});
+  if (me || still) p.textContent = text;
+  else text.split(' ').forEach((word, i) => p.append(el('span', {className: 'w', textContent: word, style: `animation-delay:${i * 55}ms`}), ' '));
+  add(p);
+  if (from && !still) { // start where it was typed, land where it belongs
+    const to = p.getBoundingClientRect();
+    p.animate([{transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(.85)`, opacity: .4}, {transform: 'none', opacity: 1}], {duration: 520, easing: 'cubic-bezier(.2,.9,.2,1)'});
+  }
+  return p;
+}
+const thinking = () => add(el('div', {className: 'wait', ariaLabel: 'Writing a reply'}, el('i'), el('i'), el('i'), el('i')));
+
+const ring = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" pathLength="1"/><path d="M7 12.5l3.5 3.5L17 9" pathLength="1"/></svg>';
+
+// Demo form: nothing is sent or stored. The real app uses Supabase Auth here.
+function signIn(mode = 'Sign in') {
+  $('#dt').textContent = mode === 'Sign in' && waiting ? 'Sign in to send' : mode;
+  const tabs = el('div', {className: 'tabs'}, ...['Sign in', 'Create account', 'Reset password'].map(name => {
+    const b = el('button', {type: 'button', textContent: name, ariaPressed: String(name === mode)});
+    b.onclick = () => signIn(name);
+    return b;
+  }));
+  const fields = [el('input', {type: 'email', required: true, placeholder: 'Email', ariaLabel: 'Email', autocomplete: 'email'})];
+  if (mode !== 'Reset password') fields.push(el('input', {type: 'password', required: true, minLength: 8, placeholder: 'Password (8 or more)', ariaLabel: 'Password', autocomplete: 'off'}));
+  const note = el('p', {className: 'demo', textContent: 'Demo only. Nothing is sent or stored.'});
+  const form = el('form', {}, ...fields, el('button', {className: 'big', textContent: mode === 'Reset password' ? 'Send reset link' : mode}), note);
+  form.onsubmit = e => {
+    e.preventDefault();
+    form.reset();
+    if (mode !== 'Sign in') return void (note.textContent = 'Check your email for the link. (Demo: no email is sent.)');
+    signedIn = true;
+    $('[data-page=signin] span').textContent = 'Signed in';
+    dialog.close();
+    if (waiting) { input.value = waiting; waiting = null; $('#ask').requestSubmit(); }
+  };
+  $('#db').replaceChildren(tabs, form);
+  if (!dialog.open) dialog.showModal();
+}
+
+function alertCard(title, text, label, act) {
+  const button = el('button', {type: 'button', className: 'big', textContent: label});
+  button.onclick = act;
+  paper('Stopped', el('div', {className: 'alert', role: 'alert'}, el('h3', {textContent: title}), el('p', {textContent: text}), button));
+  sheet(true);
+}
+// the same trigger words as the app's demo mode
+const PROBLEMS = {
+  blocked: ['Request blocked', 'The safety check stopped this request. Change the wording and send it again.', 'Edit my message'],
+  quota: ['Limit reached', 'You can make one skill a day. The next one frees up in 14h 02m.', 'See my skills'],
+  fail: ['Writing stopped', 'The connection to the model dropped. Your progress is saved.', 'Resume'],
+};
+const pick = () => new Promise(done => {
+  const option = (name, note, value) => {
+    const b = el('button', {type: 'button'}, name, el('small', {textContent: note}));
+    b.onclick = () => { b.parentElement.remove(); done(value); };
+    return b;
+  };
+  body.append(el('div', {className: 'choices'}, option('Single skill', 'Recommended: the plan has one job', 'single'), option('Workflow', 'Several skills, run in order', 'workflow')));
+});
+
+// Scripted stand-in for the real job: safety check, plan, then the text as it arrives.
+async function write() {
+  const items = ['Safety check', 'Understand', 'Plan', 'Write', 'Check the rules'].map(t => {
+    const li = el('li', {innerHTML: ring});
+    li.append(el('b', {textContent: t}));
+    return li;
+  });
+  const list = el('ul', {className: 'steps'}, ...items), pre = el('pre');
+  paper('Your skill', list, pre);
+  sheet(true);
+  const step = async (i, ms) => { items[i].className = 'now'; dawn = (i + .5) / 5; await wait(ms); items[i].className = 'done'; dawn = (i + 1) / 5; };
+  for (const i of [0, 1, 2]) await step(i, 1100);
+  await pick();
+  items[3].className = 'now';
+  await wait(700);
+  list.classList.add('folded'); // make room for the file
+  const [goal, ...notes] = said;
+  const name = goal.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'new-skill';
+  const file = {name, what: goal, text: `---\nname: ${name}\ndescription: ${JSON.stringify(goal)}\n---\n\n# ${goal}\n\n## Notes from our chat\n${notes.map(n => '- ' + n).join('\n')}\n`};
+  for (const line of file.text.split('\n')) {
+    pre.append(el('div', {textContent: line, className: line.startsWith('#') ? 'h' : ''}));
+    $('#right').scrollTop = 1e9;
+    await wait(still ? 0 : 260);
+  }
+  items[3].className = 'done';
+  await step(4, 900);
+  FILES.skills = [...FILES.skills.filter(f => f.name !== name), file];
+  body.append(actions(file));
+  say('Your skill is on the page.');
+}
+
+const REPLIES = ['Tell me more. What does a good result look like?', 'Got it. Anything it should never do?', 'I can draft that. Want to see a first version?'];
+$('#ask').onsubmit = async e => {
+  e.preventDefault();
+  const v = input.value.trim();
+  if (!v || busy) return;
+  if (!signedIn) { waiting = v; return signIn(); } // the message is kept and sent after sign-in
+  const problem = Object.keys(PROBLEMS).find(word => v.toLowerCase() === word);
+  if (problem) {
+    const [title, text, label] = PROBLEMS[problem];
+    input.value = '';
+    $('.hello')?.remove();
+    say(v, true);
+    return alertCard(title, text, label, () => {
+      sheet(false);
+      if (problem === 'quota') popup('skills');
+      else if (problem === 'fail') { said = said.length ? said : ['My skill']; write(); }
+      else { input.value = v; input.focus(); }
+    });
+  }
+  busy = true;
+  input.value = '';
+  const from = input.getBoundingClientRect();
+  $('.hello')?.remove();
+  said.push(v);
+  say(v, true, from);
+  $('.send').classList.add('go');
+  setTimeout(() => $('.send').classList.remove('go'), 500);
+  const dots = thinking();
+  await wait(900);
+  dots.remove();
+  if (turn < REPLIES.length) say(REPLIES[turn++]);
+  else await write();
+  busy = false;
+};
+input.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('#ask').requestSubmit(); } };
+$('#attach').onchange = e => { const f = e.target.files[0]; if (f) { $('.hello')?.remove(); say(`Attached ${f.name}`, true); } };
+$('#close').onclick = () => sheet(false);
+$('#new').onclick = () => { if (busy) return; said = []; turn = 0; dawn = 0; thread.replaceChildren(el('p', {className: 'hello', textContent: 'What should your skill do?'})); example(); sheet(false); input.focus(); };
+document.querySelectorAll('[data-page]').forEach(b => b.onclick = () => popup(b.dataset.page));
+
+const until = Date.now() + 187860000;
+const count = () => { const m = Math.max(0, (until - Date.now()) / 60000 | 0); $('#count').textContent = `${m / 1440 | 0}d ${String(m / 60 % 24 | 0).padStart(2, '0')}h ${String(m % 60).padStart(2, '0')}'`; };
+count(); setInterval(count, 30000);
+
+// a living landscape: the sky warms toward sunrise as your skill gets made
+const cv = $('canvas'), g = cv.getContext('2d');
+let W, H, t = 0, dawn = 0, warm = 0, mx = 0;
+const rnd = n => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
+const mix = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+function glow(x, y, r, color) { const l = g.createRadialGradient(x, y, 0, x, y, r); l.addColorStop(0, color); l.addColorStop(1, color.slice(0, 7) + '00'); g.fillStyle = l; g.fillRect(x - r, y - r, r * 2, r * 2); }
+
+function paint() {
+  if (!W || !H) return; // not laid out yet
+  warm += (dawn - warm) * .04;
+  const sky = g.createLinearGradient(0, 0, 0, H * .85);
+  [[0, '#070b17', '#1d3052'], [.45, '#1b2c4a', '#5f5078'], [.72, '#5b4f6e', '#c4755f'], [1, '#d0785a', '#e8ab6c']].forEach(([at, night, day]) => sky.addColorStop(at, mix(night, day, warm)));
+  g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 130; i++) {
+    g.globalAlpha = Math.max(0, (.35 + .65 * Math.sin(t / 26 + i * 7)) * (1 - warm * 1.2));
+    g.fillStyle = '#fff'; g.fillRect(rnd(i) * W, rnd(i + 3) * H * .55, rnd(i + 9) * 1.8 + .4, rnd(i + 9) * 1.8 + .4);
+  }
+  g.globalAlpha = 1;
+  const sx = W * .7 + mx * 10, sy = H * (.74 - warm * .34);
+  glow(sx, sy, H * .42, '#ffb26b66'); glow(sx, sy, H * .14, '#ffe0a8aa');
+  g.fillStyle = '#fff1d0'; g.beginPath(); g.arc(sx, sy, H * .045, 0, 7); g.fill();
+  [['#4a4a68', '#b27d80'], ['#353a55', '#87627a'], ['#222b40', '#594665'], ['#131b29', '#332c47'], ['#070c12', '#141522']].forEach(([night, day], i) => {
+    const shift = mx * (i + 1) * 7, base = H * (.64 + i * .082);
+    const top = x => base - Math.abs(Math.sin((x + shift) / (190 - i * 20) + i * 1.7)) * H * (.15 - i * .024) - Math.sin((x + shift) / 43 + i * 4) * 5;
+    g.fillStyle = mix(night, day, warm); g.beginPath(); g.moveTo(0, H);
+    for (let x = 0; x <= W + 5; x += 5) g.lineTo(x, top(x));
+    g.lineTo(W, H); g.fill();
+    if (i >= 3) for (let n = 0; n < W / 17; n++) { // pines on the near ridges
+      const x = n * 17 + rnd(n + i * 50) * 12 - shift % 17, h = 9 + rnd(n + i) * 26 * (i - 2), y = top(x) + 4, sway = Math.sin(t / 30 + n) * 1.2;
+      g.beginPath(); g.moveTo(x + sway, y - h); g.lineTo(x + h * .22, y); g.lineTo(x - h * .22, y); g.fill();
+    }
+    if (i < 4) glow(W * (.5 + Math.sin(t / 220 + i * 2) * .45), base + 6, W * .34, '#dbe4ee1c');
+  });
+}
+new ResizeObserver(() => { W = cv.width = cv.clientWidth; H = cv.height = cv.clientHeight; paint(); }).observe(cv);
+if (!still) {
+  $('#left').onpointermove = e => mx = e.clientX / innerWidth - .5;
+  setInterval(() => { t++; paint(); }, 33);
+}
+example();
+</script>
+</html>

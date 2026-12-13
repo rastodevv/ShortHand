@@ -1,264 +1,43 @@
-@import '@fontsource/overpass/400.css';
-@import '@fontsource/overpass/700.css';
-@import '@fontsource/press-start-2p/400.css';
-@import '@fontsource/vt323/400.css';
-
-/* -------- Colours: the station (docs/reference/station.html) -------- */
-:root {
-  --chalk: #f4eedc; /* text on enamel and on the flaps */
-  --amber: #ffc23d; /* your words, the lamps, focus */
-  --enamel: #173f38; /* signs and the board case */
-  --brass: #c99a45; /* frames and chains */
-  --brass-dark: #5a4320;
-  --ink: #1a1410; /* text on paper */
-  --flap: #15161a;
-  --paper: #fffaf0; /* posters and the printed ticket */
-
-  /* Every reading surface is paper, so these are paper colours (all 5.3:1 or more). */
-  --fg: var(--ink);
-  --muted: #5c4f3f;
-  --rule: #c9b48a;
-  --signal: #a8341f; /* errors and live marks, on paper */
-  --on-signal: #fffaf0;
-  --bg: #1b1236; /* behind the station canvas, until it draws */
-
-  --font: 'Overpass', system-ui, sans-serif;
-  --pixel: 'Press Start 2P', ui-monospace, monospace; /* signs and headings */
-  --vt: 'VT323', ui-monospace, monospace; /* the tiles, headings and footer on the board */
-  --mono: ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace; /* files, names */
-  --display: var(--pixel);
-  color-scheme: dark;
+/* -------- What the pages inside the pop-ups share: tables, links, text -------- */
+dialog {
+  --fg: #000;
+  --bg: var(--paper);
+  --muted: #555;
+  --rule: #0003;
+  --signal: #a8341f;
+  --display: var(--head);
+  --mono: ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace;
+  font-size: 16px;
+  line-height: 1.5;
 }
-
-/* The daytime station: the scene changes; the paper and enamel stay readable as they are. */
-:root[data-theme='light'] {
-  --bg: #6fb3e8;
-  color-scheme: light;
+dialog h3 {
+  font-size: 22px;
 }
-
-/* -------- Base -------- */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+dialog pre,
+dialog code,
+.attached code {
+  font-family: var(--mono, ui-monospace, monospace);
 }
-
-html {
-  background: var(--bg);
-}
-body {
-  margin: 0;
-  color: var(--chalk);
-  font: 16px/1.5 var(--font);
-  -webkit-font-smoothing: antialiased;
-}
-
-#root {
-  height: 100dvh;
+.page {
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  gap: 24px;
+  align-content: start;
+  padding-right: 16px; /* clear of the scroll rail */
 }
-
-a {
-  color: inherit;
-  text-underline-offset: 3px;
-}
-
-:focus-visible {
-  outline: 3px solid var(--focus, var(--amber));
-  outline-offset: 3px;
-}
-::placeholder {
-  color: var(--muted);
-  opacity: 1;
-}
-
-h1,
-h2,
-h3,
-p {
-  margin: 0;
-  font-weight: 400;
-}
-
-pre,
-code,
-kbd {
-  font-family: var(--mono);
-}
-
-em,
-.yours {
-  font-style: italic; /* italic means the user's own words */
-}
-
-/* -------- Type -------- */
-.title {
-  font-family: var(--pixel);
-  font-size: clamp(16px, 2.2vw, 22px);
-  line-height: 1.5;
-}
-.display {
-  font-family: var(--pixel);
-  font-size: clamp(18px, 3vw, 28px);
-  line-height: 1.4;
-}
-.heading {
-  font-size: 20px;
-  line-height: 1.4;
-  font-weight: 700;
-}
-.meta,
-.small {
-  font-size: 14px;
-  line-height: 1.5;
+.list {
+  list-style: none;
+  padding: 0;
 }
 .muted {
   color: var(--muted);
 }
-.signal,
 .error {
   color: var(--signal);
 }
-
-/* -------- Controls: 44 px targets, ink on paper -------- */
-button,
-input,
-textarea {
-  font: inherit;
-  color: inherit;
+.yours {
+  font-style: italic; /* italic means the user's own words */
 }
-
-.btn,
-.btn-line,
 .btn-text {
   min-height: 44px;
-  padding: 0 18px;
-  border: 3px solid transparent;
-  background: none;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  white-space: nowrap;
-  font-weight: 700;
-}
-.btn {
-  background: var(--enamel);
-  color: var(--chalk);
-  border-color: var(--brass);
-}
-.btn:hover {
-  background: var(--amber);
-  color: var(--ink);
-}
-.btn-line {
-  border-color: var(--ink);
-}
-.btn-line[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--paper);
-}
-.btn-line[aria-pressed='false'] {
-  color: var(--muted);
-  border-color: var(--rule);
-}
-.btn-text {
-  padding: 0;
   text-decoration: underline;
-}
-button:disabled {
-  cursor: default;
-  opacity: 0.5;
-}
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 16px;
-  align-items: center;
-}
-
-.field {
-  display: grid;
-  gap: 6px;
-}
-.field input,
-.field textarea {
-  min-height: 44px;
-  padding: 10px 12px;
-  background: var(--paper);
-  color: var(--ink);
-  border: 2px solid var(--ink);
-}
-.field textarea {
-  resize: vertical;
-  font-family: var(--mono);
-  font-size: 14px;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-.dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background: var(--signal);
-  flex: none;
-}
-
-.issues {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 6px;
-}
-.live {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
-  font-variant-numeric: tabular-nums;
-}
-
-/* -------- Tabs: views on the review page -------- */
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
-  border-bottom: 2px solid var(--rule);
-}
-.tab {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -2px;
-  background: none;
-  color: var(--muted);
-  cursor: pointer;
-  font-family: var(--mono);
-  font-size: 14px;
-}
-.tab[aria-selected='true'] {
-  color: var(--ink);
-  border-bottom-color: var(--signal);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
 }

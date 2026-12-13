@@ -73,3 +73,20 @@ export function onEvent(state: JobState, e: ApiEvent): JobState {
 
 /** The files written so far: the sheet shows one at a time. */
 export const filesOf = (state: JobState) => parseDrafts(state.drafts)
+
+/** The checklist: the job's real tasks. Before a run sends its own, its two stages wait in outline. */
+export function stepsOf(job: JobState): Task[] {
+  const wait = (id: string, label: string): Task => ({ id, label, status: 'pending' })
+  const plan = job.planTasks.length ? job.planTasks : [wait('safety', 'Safety check'), wait('plan', 'Plan')]
+  const run = job.runTasks.length ? job.runTasks.filter((t) => t.status !== 'skipped') : [wait('write', 'Write'), wait('check', 'Check the rules')]
+  return [...plan, ...run]
+}
+
+/** How far the job is, 0 to 1, from its tasks: planning is the first 40%, writing the rest. */
+export function progressOf(job: JobState): number {
+  if (job.phase === 'done') return 1
+  if (job.phase === 'compose') return 0
+  const part = (tasks: Task[]) =>
+    tasks.length ? tasks.reduce((n, t) => n + (t.status === 'done' || t.status === 'skipped' ? 1 : t.status === 'running' ? 0.5 : 0), 0) / tasks.length : 0
+  return job.runTasks.length || job.phase === 'running' ? 0.4 + 0.6 * part(job.runTasks) : 0.4 * part(job.planTasks)
+}

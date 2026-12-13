@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from 'react'
 import { RULE_COUNT, RULE_GROUPS } from '../content/rules'
 import { useTitle } from '../lib/useTitle'
 import './Standards.css'
-import { Board } from '../station/Board'
+import { Popup } from '../screen/Popup'
 
 // -------- Standards: the rules, where each comes from, and every score with the file behind it --------
 const REPO = 'https://github.com/rastodevv/ShortHand/blob/main/'
@@ -89,10 +89,9 @@ const SCORES: Score[] = [
 export function Standards() {
   useTitle('Standards')
   return (
-    <Board title="Standards">
+    <Popup title="Standards" wide>
       <article className="standards page">
         <header className="std-head">
-          <h1 className="title">Standards</h1>
           <p className="std-lede">
             Every skill Shorthand writes is checked against {RULE_COUNT} rules before you get it. Some rules come from the
             open Agent Skills specification, some from our research, and some are our own. Below are the rules, where
@@ -217,6 +216,6 @@ export function Standards() {
           </ul>
         </section>
       </article>
-    </Board>
+    </Popup>
   )
 }
