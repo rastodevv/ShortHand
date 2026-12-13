@@ -1,5 +1,6 @@
 """Shorthand server: FastAPI serves the API, Django serves the pages, in one ASGI app."""
 
+import logging
 import os
 
 import api.config  # noqa: E402, F401  (loads .env before Django reads its settings)
@@ -30,6 +31,8 @@ async def lifespan(app: FastAPI):
         print(f"Recovered {len(interrupted)} interrupted job(s); they can be resumed.")
     except RuntimeError:  # no database configured (e.g. a fresh checkout): nothing to recover
         pass
+    except Exception as error:  # noqa: BLE001  the database is away: still serve the pages
+        logging.getLogger(__name__).error("crash recovery skipped: %s", type(error).__name__)
     yield
 
 

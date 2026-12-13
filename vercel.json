@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "cd frontend && npm ci --include=dev && npm run build",
+  "functions": {
+    "api/main.py": {
+      "maxDuration": 300,
+      "includeFiles": "{frontend/dist/**,skills/**,web/templates/**}",
+      "excludeFiles": "{docs/**,tests/**,out/**,supabase/**,frontend/src/**,frontend/e2e/**,frontend/test-results/**}"
+    }
+  }
+}

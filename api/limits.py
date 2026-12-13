@@ -89,7 +89,8 @@ def client_ip(request: Request) -> str:
     # Behind Vercel's proxy the visitor's address is the first X-Forwarded-For entry; anywhere
     # else that header could be forged, so it's only trusted when TRUST_PROXY is set.
     forwarded = request.headers.get("x-forwarded-for", "")
-    if os.getenv("TRUST_PROXY") and forwarded:
+    # VERCEL is set there by Vercel itself: without this every visitor would share one limit.
+    if (os.getenv("TRUST_PROXY") or os.getenv("VERCEL")) and forwarded:
         return forwarded.split(",")[0].strip()
     return request.client.host if request.client else "unknown"
 

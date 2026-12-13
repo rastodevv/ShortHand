@@ -1,12 +1,9 @@
-[tool.ruff]
+# Settings live here, not in a pyproject.toml: Vercel reads dependencies from whichever
+# manifest it finds, and requirements.txt must be the only one.
 line-length = 100
 # docs/ holds archived research scripts, kept as they were run; Phase 1 ports them properly
 extend-exclude = ["docs"]
 
-[tool.ruff.lint]
+[lint]
 # E/W: PEP 8 style, F: real errors, I: sorted imports
 select = ["E", "W", "F", "I"]
-
-[tool.pytest.ini_options]
-pythonpath = ["."]
-testpaths = ["tests"]
