@@ -20,6 +20,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from api import storage
+from api.agent.chat import MAX_MESSAGES, MAX_TOTAL, ChatMessage, chat_reply, history_text
 from api.agent.planner import DraftPlan, draft_plan
 from api.agent.session import Session
 from api.auth import user_id_from_token
@@ -41,6 +42,10 @@ OUTAGE = "The writing model isn't answering right now. Try again in a few minute
 class NewJob(BaseModel):
     request: str = Field(min_length=1, max_length=MAX_REQUEST)
     pasted: dict[str, str] = Field(default_factory=dict)  # skill name -> SKILL.md text
+
+
+class ChatTurn(BaseModel):
+    messages: list[ChatMessage] = Field(min_length=1, max_length=MAX_MESSAGES)
 
 
 class RunChoice(BaseModel):
@@ -166,6 +171,47 @@ async def new_job(
         )
 
     return stream(events())
+
+
+# -------- Chat: talk until the task is clear (one model call per message) --------
+@router.post("/chat")
+async def chat(
+    body: ChatTurn,
+    user: str = Depends(get_user),
+    opener=Depends(get_store_opener),
+    svc: Services = Depends(get_services),
+):
+    messages = body.messages
+    if messages[-1].role != "user":
+        raise HTTPException(422, "The last message must be yours.")
+    if sum(len(m.content) for m in messages) > MAX_TOTAL:
+        raise HTTPException(422, "The conversation is too long. Start a new one.")
+    with opener() as store:
+        require_quota(store, user, ["chat"])
+
+    def log(*args):  # a connection only while writing, not during the guard call
+        with opener() as store:
+            store.log_flagged(user, *args)
+
+    # The whole history is checked: the website sends it, so any line could have been edited.
+    safety = await asyncio.to_thread(
+        check_input, history_text(messages), {}, svc.moderation, svc.guard_model, log
+    )
+    if not safety.allowed:
+        with opener() as store:
+            store.record_usage(user, "chat", "blocked")  # so the guard can't be probed free
+        return {"type": "blocked", "layer": safety.layer, "reasons": safety.reasons}
+    try:
+        answer = (await asyncio.to_thread(chat_reply, svc.model, messages)).model_dump()
+    except Exception as exc:  # an outage or an empty answer: a clear message, never the raw error
+        logger.error("chat stopped: %s", type(exc).__name__)
+        raise HTTPException(503, OUTAGE) from None
+    try:
+        with opener() as store:
+            store.record_usage(user, "chat", "sent")
+    except Exception as exc:  # the reply is already paid for: give it, and log the miss
+        logger.error("chat not counted: %s", type(exc).__name__)
+    return {"type": "reply", **answer}
 
 
 # -------- Step 2: the user's choice, then the agent (also used to resume) --------

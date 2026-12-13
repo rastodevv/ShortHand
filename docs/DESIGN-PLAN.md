@@ -245,3 +245,18 @@ This section replaces the colours, type and Home layout above; everything else s
 | **Home** | A dithered planet (cream land, ink night side, orange rim light) turns slowly, with skill names on tilted dotted orbits that pass behind it. The words sit on the left. Signing in is a message that's already written: "Sign me in as [email] [password]", with a round send button; signed in, the same bar takes the request and sends it straight to planning. |
 | **New** | Same layout as before (steps on the left, paper on the right), restyled: pill buttons, cream paper, orange caret. The workflow orbit now shows the run: the step being written turns orange with a flickering halo and an orange name; written steps get a ✓. |
 | **Kept** | The cursor, the scroll rail, the paper sheet and its margin marks, the strip with quota and clock, both themes, 44 px targets, reduced motion. |
+
+## Station redesign (2026-12-13)
+
+Replaces the Orbit design. The approved prototype is `docs/reference/station.html`.
+
+| What | Now |
+|---|---|
+| **Screen** | One screen, no landing page: the visitor lands in the chat. The station behind, signs above, the page in the middle, the ticket to type on below. |
+| **Colours** | Flap black `#15161a`, chalk `#f4eedc`, amber `#ffc23d` (your words, focus on enamel), enamel `#173f38`, brass `#c99a45`, ink `#1a1410`, ticket `#f6e7c1`, stub `#e9836a`, paper `#fffaf0`. Every reading surface is paper with ink text (5.3:1 or more); focus on paper is an ink ring, because amber is too faint there. |
+| **Type** | Press Start 2P for the signs and headings, Barlow Condensed for the flaps, Overpass for reading, the system monospace for files. All bundled (`@fontsource`). |
+| **Board** | Short uppercase lines only: your message if it fits, then a status ("Plan ready: 3 stops") or a short reply. Anything longer says "Reply on the notice below". Hidden from screen readers. |
+| **Notice** | Cream paper under the board, as tall as its words: every line of the conversation in normal case (a live log), the plan, the stops and the task list. |
+| **Workflow** | Stops on a rail line, the result as the terminus; each stop to write, yours, being written or written. |
+| **Ticket** | The skill prints from the bottom (a modal dialog at `/ticket`), streaming as it's written, then its rule marks, Copy and Download. |
+| **Motion** | Flaps ripple when the board changes; a train passes on Send. Reduced motion: no flips, no train, no printing slide. |

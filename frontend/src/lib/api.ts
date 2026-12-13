@@ -2,7 +2,7 @@ import { demoApi } from './demo'
 import { ApiError } from './errors'
 import { sseParser, type ApiEvent } from './sse'
 import { DEMO, supabase } from './supabase'
-import type { Flagged, Generation, Kind, Me } from './types'
+import type { ChatAnswer, ChatLine, Flagged, Generation, Kind, Me } from './types'
 
 async function call(path: string, init: RequestInit = {}): Promise<Response> {
   const { data } = await supabase().auth.getSession()
@@ -44,6 +44,8 @@ async function file(path: string): Promise<{ blob: Blob; filename: string }> {
 // -------- The API, one function per endpoint --------
 const realApi = {
   me: () => json<Me>('/api/me'),
+  chat: async (messages: ChatLine[]): Promise<ChatAnswer> =>
+    (await call('/api/chat', { method: 'POST', body: JSON.stringify({ messages }) })).json(),
   generations: () => json<Generation[]>('/api/generations'),
   allGenerations: () => json<Generation[]>('/api/admin/generations'),
   flagged: () => json<Flagged[]>('/api/admin/flagged'),

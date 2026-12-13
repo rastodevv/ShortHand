@@ -15,10 +15,16 @@ test('a rule row keeps its check, severity and source', () => {
 })
 
 test('paper links open the files on GitHub, other links stay as they are', async () => {
-  const { toDocsLink } = await import('../pages/Paper')
+  const { toDocsLink } = await import('../lib/docsLinks')
   expect(toDocsLink('research/phase9-similarity/README.md')).toBe(
     'https://github.com/rastodevv/ShortHand/blob/main/docs/research/phase9-similarity/README.md',
   )
   expect(toDocsLink('https://agentskills.io')).toBe('https://agentskills.io')
   expect(toDocsLink('#limits')).toBe('#limits')
+})
+
+test('paper links never become javascript: links', async () => {
+  const { paperLink } = await import('../lib/docsLinks')
+  expect(paperLink('javascript:alert(1)')).toBe('')
+  expect(paperLink('research/README.md')).toBe('https://github.com/rastodevv/ShortHand/blob/main/docs/research/README.md')
 })

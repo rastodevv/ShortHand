@@ -10,6 +10,7 @@ type State = {
   email: string | null
   me: Me | null
   refreshMe: () => void
+  demoSignIn: () => void // demo mode only: there's no real account to sign in to
   signOut: () => Promise<void>
 }
 
@@ -19,7 +20,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [ready, setReady] = useState(DEMO)
   const [me, setMe] = useState<Me | null>(null)
-  const email = DEMO ? 'demo@shorthand.dev' : (session?.user.email ?? null)
+  // Demo mode starts signed in; signing out is remembered for the tab, so the signed-out
+  // flow (type, send, sign in, message kept) can be tried and tested without an account.
+  const [demoOut, setDemoOut] = useState(() => DEMO && sessionStorage.getItem('shorthand.demo.out') === '1')
+  const email = DEMO ? (demoOut ? null : 'demo@shorthand.dev') : (session?.user.email ?? null)
 
   useEffect(() => {
     if (DEMO) return
@@ -43,10 +47,16 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, [email, refreshMe])
 
   const signOut = async () => {
-    if (!DEMO) await supabase().auth.signOut()
+    if (!DEMO) return void (await supabase().auth.signOut())
+    sessionStorage.setItem('shorthand.demo.out', '1')
+    setDemoOut(true)
+  }
+  const demoSignIn = () => {
+    sessionStorage.removeItem('shorthand.demo.out')
+    setDemoOut(false)
   }
 
-  return <Context value={{ ready, email, me, refreshMe, signOut }}>{children}</Context>
+  return <Context value={{ ready, email, me, refreshMe, signOut, demoSignIn }}>{children}</Context>
 }
 
 export function useSession(): State {

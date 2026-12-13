@@ -17,6 +17,7 @@ export type JobState = {
   reasons: string[] // why the safety check stopped it
   result: Result | null
   message: string // why it stopped, in the API's words
+  nextAt: string | null // when a used-up quota frees up again
 }
 
 export const initialJob: JobState = {
@@ -31,6 +32,7 @@ export const initialJob: JobState = {
   reasons: [],
   result: null,
   message: '',
+  nextAt: null,
 }
 
 const setTask = (tasks: Task[], e: ApiEvent): Task[] =>

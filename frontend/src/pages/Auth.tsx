@@ -86,8 +86,8 @@ export function SignIn() {
   const navigate = useNavigate()
   const wanted = (useLocation().state as { from?: string } | null)?.from ?? ''
   // Only return to a page of this site ("/skills"), never to another address ("//x.com").
-  const from = /^\/(?!\/)/.test(wanted) ? wanted : '/create'
-  const { email: signedIn } = useSession()
+  const from = /^\/(?![/\\])/.test(wanted) ? wanted : '/' // not "//x" or "/\x": both leave the site
+  const { email: signedIn, demoSignIn } = useSession()
 
   useEffect(() => {
     if (signedIn) navigate(from, { replace: true })
@@ -101,7 +101,8 @@ export function SignIn() {
       error={error}
       onSubmit={() =>
         run(
-          () => supabase().auth.signInWithPassword({ email, password }),
+          // Demo mode has no accounts: any email and password sign in.
+          DEMO ? async () => (demoSignIn(), { error: null }) : () => supabase().auth.signInWithPassword({ email, password }),
           () => navigate(from, { replace: true }),
         )
       }
@@ -147,7 +148,7 @@ export function SignUp() {
             supabase().auth.signUp({
               email,
               password,
-              options: { emailRedirectTo: `${location.origin}/create` },
+              options: { emailRedirectTo: `${location.origin}/` },
             }),
           () => navigate('/check-email', { state: { email } }),
         )
@@ -255,7 +256,7 @@ export function NewPassword() {
         }
         return run(
           () => supabase().auth.updateUser({ password }),
-          () => navigate('/create', { replace: true }),
+          () => navigate('/', { replace: true }),
         )
       }}
     >

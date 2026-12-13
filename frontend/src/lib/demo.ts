@@ -11,6 +11,7 @@ import type { Kind, Plan } from './types'
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 const inHours = (h: number) => new Date(Date.now() + h * 3600_000).toISOString()
 let lastRequest = ''
+let crashed = false // the "crash" demo stops once, then resume runs to the end
 
 const MANY = [
   'fetch-git-commits', 'closed-ticket-digest', 'incident-log-reader', 'release-notes-drafter',
@@ -59,8 +60,23 @@ export const demoApi: Api = {
     quota: {
       single: { used: 0, limit: 1, left: 1, next_at: null },
       workflow: { used: 1, limit: 1, left: 0, next_at: inHours(52.2) },
+      chat: { used: 3, limit: 40, left: 37, next_at: null },
     },
   }),
+  // Demo chat: a short message gets a question back; a task description (six words or
+  // more) is ready to plan. "jailbreak" shows the blocked reply, "chatcap" the daily cap.
+  chat: async (messages) => {
+    const last = messages[messages.length - 1].content
+    await sleep(500)
+    if (/chatcap/i.test(last)) throw new ApiError(429, { message: "You've sent today's 40 messages.", next_at: inHours(9.5) })
+    if (/ratelimit/i.test(last)) throw new ApiError(429, { message: 'Too many requests from your network. Try again shortly.', next_at: inHours(0.2) })
+    if (/outage/i.test(last)) throw new ApiError(503, "The writing model isn't answering right now. Try again in a few minutes.")
+    if (/jailbreak/i.test(last)) return { type: 'blocked', layer: 'guard', reasons: ['It tries to change the assistant’s rules.'] }
+    if (last.trim().split(/\s+/).length < 6)
+      return { type: 'reply', reply: 'Hi. What task do you repeat? Describe it in a sentence, and I’ll plan a skill for it.', ready: false, task: '' }
+    const task = messages.filter((m) => m.role === 'user').map((m) => m.content).join(' ')
+    return { type: 'reply', reply: 'Clear enough. I’ll plan it now.', ready: true, task }
+  },
   generations: async () => [
     { id: 'g1', kind: 'single', name: 'weekly-git-changelog', created_at: inHours(-3), user_id: 'demo' },
     { id: 'g2', kind: 'workflow', name: 'weekly-team-update', created_at: inHours(-50), user_id: 'demo' },
@@ -98,6 +114,10 @@ export const demoApi: Api = {
   },
 
   run: async (_jobId, kind, pasted, onEvent) => {
+    // "expired": the job is past its time; "crash": the first run stops halfway, resume works.
+    if (lastRequest.includes('expired'))
+      throw new ApiError(409, "This job can't run now: it's running, finished, expired or out of attempts.")
+    const crash = lastRequest.includes('crash') && !crashed
     const fail = lastRequest.includes('fail')
     const plan = lastRequest.includes('many') ? MANY_PLAN : PLANS.workflow
     const subSkills = kind === 'workflow' ? plan.steps.filter((s) => !(s.skill in pasted)) : []
@@ -115,6 +135,12 @@ export const demoApi: Api = {
     if (Object.keys(pasted).length) onEvent({ type: 'task', id: 'read', status: 'done' })
     for (const s of subSkills) {
       await typeFile(`skills/${s.skill}/SKILL.md`, sampleSkill.replaceAll('weekly-git-changelog', s.skill).slice(0, 900), onEvent)
+    }
+    if (crash) {
+      crashed = true
+      onEvent({ type: 'task', id: 'write:SKILL.md', status: 'running' })
+      onEvent({ type: 'error', message: 'The job stopped (TimeoutError). Resume it.' })
+      return
     }
     await typeFile('SKILL.md', kind === 'workflow' ? sampleWorkflow : sampleSkill, onEvent)
     await sleep(500)

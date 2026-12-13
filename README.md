@@ -15,8 +15,11 @@ npm --prefix frontend run demo
 ```
 
 Demo mode runs at http://localhost:5173 with no account, no database and no AI cost: it replays
-real event shapes. Words in the request switch its paths: "quota", "blocked", "fail", "many"
-(an 11-step workflow), and "tickets" or "then" for a workflow. `npm --prefix frontend run dev` uses the real API on port
+real event shapes. A short message gets a question back; six words or more is a task, planned at
+once. Words switch its paths: "quota", "blocked", "fail", "crash" (stops, then resumes), "expired",
+"many" (an 11-stop workflow), "tickets" or "then" for a workflow; in the chat, "jailbreak"
+(blocked), "chatcap" (daily cap), "ratelimit" (per-IP limit) and "outage" (model down). Sign out
+to try the signed-out flow; any email and password sign back in. `npm --prefix frontend run dev` uses the real API on port
 8000 instead; `npm --prefix frontend run build` rebuilds what the server serves.
 
 ## Run the agent from the command line
@@ -51,6 +54,7 @@ All endpoints need a Supabase login token (`Authorization: Bearer <token>`). Lon
 
 | Endpoint | Does |
 |---|---|
+| `POST /api/chat` `{messages}` | One chat reply; when the task is clear, `ready` and the task to plan (safety-checked, 40 a day) |
 | `POST /api/jobs` `{request, pasted}` | Safety check, then the plan |
 | `POST /api/jobs/{id}/run` `{kind, pasted}` | The user's Single/Workflow choice, then the agent |
 | `POST /api/jobs/{id}/resume` | Continue an interrupted job (max 3 attempts, expires after 15 min) |
@@ -60,7 +64,7 @@ All endpoints need a Supabase login token (`Authorization: Bearer <token>`). Lon
 | `GET /api/generations` | Your saved skills and workflows (`/{id}/download` for each) |
 | `GET /api/admin/generations`, `GET /api/admin/flagged` | Admins only: everyone's work and the blocked requests |
 
-Quotas: 1 skill a day and 1 workflow every 3 days. A 429 response says when the next one frees up. Sign-up settings and making yourself an admin: [`docs/AUTH_SETUP.md`](docs/AUTH_SETUP.md).
+Quotas: 1 skill a day, 1 workflow every 3 days and 40 chat messages a day; per IP, 120 API calls a minute, 12 jobs and 60 chat messages an hour. A 429 response says when the next one frees up. Sign-up settings and making yourself an admin: [`docs/AUTH_SETUP.md`](docs/AUTH_SETUP.md).
 
 ## RAG and evaluation
 
@@ -105,7 +109,7 @@ the Chrome already installed.
 | `api/eval/` | RAGAS evaluation and the comparison with Claude's skills |
 | `web/` | Django settings and the page route that serves the website (with its security headers) |
 | `api/gallery.py` | Builds the website's gallery of ready-made skills from a study run |
-| `frontend/` | The website: React + TypeScript (Vite). `src/lib/` talks to the API, `src/components/` holds the sheet, task list and workflow map, `src/pages/` the pages |
+| `frontend/` | The website: React + TypeScript (Vite), one screen: a pixel railway station (`src/station/`: the scene, the flap board, the hanging signs, the ticket input, the workflow as stops on a rail line). `src/lib/` talks to the API and holds the conversation, `src/pages/` the chat, the printed ticket and the pages the signs open |
 | `supabase/` | SQL migrations (tables, RLS, Storage) and the Supabase CLI config |
 | `tests/` | pytest tests (`tests/db/` runs against the database, opt-in) |
 | `skills/workflow-creator/` | Our workflow-writing skill: the agent's instructions for workflows, with its YAML spec and test cases |

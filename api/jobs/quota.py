@@ -1,4 +1,5 @@
-"""Usage limits per account (MY_INSTRUCTIONS.md): 1 skill a day, 1 workflow every 3 days.
+"""Usage limits per account (MY_INSTRUCTIONS.md): 1 skill a day, 1 workflow every 3 days,
+and 40 chat messages a day (each costs one small model call).
 
 Counted: delivered results and requests the safety check blocked (so the guard can't be
 probed for free). Not counted: jobs that failed. Admins have no limit (they test the app).
@@ -8,7 +9,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
 # -------- Limits: (requests allowed, per this many days) --------
-LIMITS = {"single": (1, 1), "workflow": (1, 3)}
+LIMITS = {"single": (1, 1), "workflow": (1, 3), "chat": (40, 1)}
 BLOCKED_KIND = "single"  # a blocked request has no kind yet; it counts against the daily one
 
 

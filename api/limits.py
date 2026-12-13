@@ -1,7 +1,8 @@
 """Per-IP rate limits for the API, on top of the per-account quotas.
 
-Two windows: every /api call, and the calls that start model work (new job, run, resume),
-which cost money. Over a limit, the API answers 429 with the time to try again.
+Three windows: every /api call, the calls that start model work (new job, run, resume),
+and chat messages; the last two cost money. Over a limit, the API answers 429 with the
+time to try again.
 """
 
 import os
@@ -15,6 +16,7 @@ from fastapi.responses import JSONResponse
 # (limit, window in seconds)
 ANY_CALL = (120, 60)
 MODEL_WORK = (12, 3600)
+CHAT = (60, 3600)
 STARTS_WORK = ("/api/jobs", "/run", "/resume")
 
 
@@ -71,5 +73,8 @@ async def rate_limit(request: Request, call_next):
         return _too_many(wait)
     starts = request.method == "POST" and (path == "/api/jobs" or path.endswith(STARTS_WORK[1:]))
     if starts and (wait := limiter.wait(f"work:{ip}", *MODEL_WORK)):
+        return _too_many(wait)
+    talks = request.method == "POST" and path == "/api/chat"
+    if talks and (wait := limiter.wait(f"chat:{ip}", *CHAT)):
         return _too_many(wait)
     return await call_next(request)

@@ -210,6 +210,16 @@ _Progress 2026-12-12:_
 - _☑ Six drafts on a design canvas; the user chose **Orbit**: deep starfield, dithered planet, Doto/Geist type, one warm signal colour (`docs/DESIGN-PLAN.md`)._
 - _☑ Built: starfield on every page, the planet home where signing in is a ready-to-send message, the orbit lighting each step as it's written. Tests: 234 backend, 15 unit, 44 browser (desktop and phone)._
 
+## Phase 9c: Station redesign ☐
+**Goal:** the approved "station" design (`docs/reference/station.html`) on one screen, as a normal chat, with every feature still working.
+- A pixel station at dusk (daytime in the light theme), a split-flap board for short lines, a cream notice for every word, hanging signs with a URL each (one menu sign on a phone), a punched ticket to type on, and the skill printing as a ticket.
+- `POST /api/chat`: talk until the task is clear, then the usual job flow; behind sign-in, the safety check, per-IP limits and a daily cap.
+
+_Progress 2026-12-13:_
+- _☑ Built and tested: 246 backend tests, 33 database security tests, 24 unit tests, 80 browser tests (desktop and phone), no CSP violations or console errors on the built site. The signs hang top right: four main ones, the rest under More._
+- _☑ Accessibility pass, XSS scan, security review and code review, with their fixes._
+- _☐ Apply the chat migration to the dev database (needs a yes), and test sign-up, sign-in and reset against the real Supabase project._
+
 ## Phase 10: Operations and deployment ☐
 **Goal:** run safely in public.
 - TTL-based fallback: jobs and requests expire after their TTL (no infinite loops), and crash recovery resumes in priority order.

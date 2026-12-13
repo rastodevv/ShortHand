@@ -16,7 +16,13 @@ export type Result = {
 }
 
 export type Quota = { used: number; limit: number; left: number | null; next_at: string | null }
-export type Me = { user_id: string; role: 'admin' | 'user'; quota: Record<Kind, Quota> }
+export type Me = { user_id: string; role: 'admin' | 'user'; quota: Record<Kind, Quota> & { chat?: Quota } }
+
+// -------- Chat (POST /api/chat): talk until the task is clear, then plan it --------
+export type ChatLine = { role: 'user' | 'assistant'; content: string }
+export type ChatAnswer =
+  | { type: 'reply'; reply: string; ready: boolean; task: string }
+  | { type: 'blocked'; layer: string; reasons: string[] }
 
 export type Generation = { id: string; kind: Kind; name: string; created_at: string; user_id: string }
 export type Flagged = {
