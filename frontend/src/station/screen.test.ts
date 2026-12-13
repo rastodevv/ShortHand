@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { centred, chatRows, exchange, fileRows, inView, wrap, type Said } from './screen'
+import { centred, chatRows, exchange, fileRows, wrap, type Said } from './screen'
 
 describe('the departures board', () => {
   it('wraps conversation into capital lines, word by word', () => {
@@ -30,11 +30,5 @@ describe('the departures board', () => {
   it('shows a file with its case and indentation, splitting only long lines', () => {
     expect(fileRows('---\nname: Weekly-Report\n  - keep me', 40).map((r) => r.text)).toEqual(['---', 'name: Weekly-Report', '  - keep me'])
     expect(fileRows('one two three four', 9).map((r) => r.text)).toEqual(['one two ', 'three ', 'four'])
-  })
-
-  it('scrolls within the rows that exist', () => {
-    const all = Array.from({ length: 20 }, (_, i) => ({ text: String(i) }))
-    expect(inView(all, 100, 8)).toEqual({ rows: all.slice(12), top: 12 })
-    expect(inView(all, -5, 8).top).toBe(0)
   })
 })

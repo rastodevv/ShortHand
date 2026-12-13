@@ -31,12 +31,17 @@ async function ask(page: Page, request: string, planned = true) {
 
 const conversation = (page: Page) => page.getByRole('log', { name: 'Conversation' })
 
-/** The board's tiles as lines of text (textContent: innerText would break between tiles). */
+/** The board's rows in view, as lines of text (textContent: innerText would break between tiles). */
 const board = (page: Page) =>
   page.locator('.terminal-screen').evaluate((screen) => {
-    const cols = getComputedStyle(screen).gridTemplateColumns.split(' ').length
-    const text = [...screen.children].map((tile) => tile.textContent).join('')
-    return Array.from({ length: Math.ceil(text.length / cols) }, (_, i) => text.slice(i * cols, (i + 1) * cols).trimEnd()).join('\n')
+    const box = screen.getBoundingClientRect()
+    return [...screen.children]
+      .filter((row) => {
+        const r = row.getBoundingClientRect()
+        return r.bottom > box.top + 1 && r.top < box.bottom - 1
+      })
+      .map((row) => (row.textContent ?? '').trimEnd())
+      .join('\n')
   })
 
 /** On a phone every sign is in the Menu sign; on a desktop they all hang in view. */
@@ -103,9 +108,13 @@ test('a single skill streams onto the board, then prints with its rules, Copy an
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect.poll(() => board(page)).toContain('RULES: 10 OF 10 PASS')
   await expect(page.getByRole('region', { name: 'Your skill' }).locator('pre')).toContainText('name: weekly-git-changelog')
-  // Only now can you scroll back up to the conversation.
-  for (let i = 0; i < 20; i++) await box(page).press('PageUp')
-  await expect.poll(() => board(page)).toContain('WHAT ARE WE MAKING?')
+  // Scrolling up brings the conversation down from above.
+  await expect
+    .poll(async () => {
+      await box(page).press('PageUp')
+      return board(page)
+    })
+    .toContain('WHAT ARE WE MAKING?')
   await page.getByRole('button', { name: 'Copy' }).click()
   await expect(page.getByRole('status').filter({ hasText: /Copied|Copying is blocked/ })).toBeAttached()
   const [file] = await Promise.all([page.waitForEvent('download'), download.click()])
@@ -251,7 +260,7 @@ test('focus is visible: an ink ring on paper, an amber frame around the typing r
   expect(await page.locator('.terminal-entry').evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid')
 })
 
-test('on a desktop the signs hang top right as sketched: four columns, some hanging below others', async ({ page, isMobile }) => {
+test('on a desktop the signs hang top right in one row, as in the reference', async ({ page, isMobile }) => {
   test.skip(isMobile, 'phones fold every sign into the Menu sign')
   await page.goto('/')
   const nav = page.getByRole('navigation', { name: 'Station signs' })
@@ -260,21 +269,19 @@ test('on a desktop the signs hang top right as sketched: four columns, some hang
   const chat = (await at('Chat'))!
   expect(chat.x).toBeGreaterThan(title.x + title.width) // beside the name, on the right
   expect(chat.y).toBeLessThan(title.y + title.height) // on the same row, not below it
-  for (const [top, below] of [['Sign out', 'Daytime'], ['Gallery', 'Standards'], ['Standards', 'Paper']]) {
-    const a = (await at(top))!
-    const b = (await at(below))!
-    expect(Math.abs(a.x - b.x)).toBeLessThan(2) // the same column
-    expect(b.y).toBeGreaterThan(a.y + a.height) // hanging below it
-  }
-  // Chat | My skills | Sign out, Daytime | Gallery, Standards, Paper (signed in, before a ticket)
-  const columns = await nav.locator('.sign-stack').evaluateAll((ls) => ls.map((l) => l.children.length))
-  expect(columns).toEqual([1, 1, 2, 3])
+  // Every sign hangs in one row, as in the reference.
+  const tops = await nav.locator('#sign-list .sign').evaluateAll((ls) => ls.map((l) => Math.round(l.getBoundingClientRect().top)))
+  expect(new Set(tops).size).toBe(1)
 })
 
 test('the board is medium-sized: the station stays in view below it', async ({ page }) => {
   await page.goto('/')
   const frame = (await page.locator('.terminal-case').boundingBox())!
-  expect(frame.y + frame.height).toBeLessThan(page.viewportSize()!.height)
+  const view = page.viewportSize()!
+  expect(frame.y + frame.height).toBeLessThan(view.height * 0.85) // the platform shows below it
+  // It hangs below the signs, not over them.
+  const signs = await page.locator('#sign-list').boundingBox() // hidden in the phone's menu
+  if (signs) expect(frame.y).toBeGreaterThanOrEqual(signs.y + signs.height)
 })
 
 test('on a phone the signs fold into one menu sign', async ({ page, isMobile }) => {

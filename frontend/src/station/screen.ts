@@ -68,10 +68,3 @@ export function fileRows(text: string, cols: number): Row[] {
     return parts
   })
 }
-
-/** The rows in view, `top` rows down, clamped so the board is never half empty. */
-export function inView(all: Row[], top: number, rows: number): { rows: Row[]; top: number } {
-  const most = Math.max(0, all.length - rows)
-  const at = Math.min(Math.max(top, 0), most)
-  return { rows: all.slice(at, at + rows), top: at }
-}

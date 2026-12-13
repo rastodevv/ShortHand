@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { memo, useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { marksFor } from '../components/marks'
 import { api, save } from '../lib/api'
@@ -8,7 +8,7 @@ import { useSession } from '../lib/session'
 import { countdown } from '../lib/time'
 import type { Kind } from '../lib/types'
 import { useNow } from '../lib/useNow'
-import { centred, chatRows, exchange, fileRows, inView, wrap, type Row } from './screen'
+import { centred, chatRows, exchange, fileRows, wrap, type Row } from './screen'
 
 // -------- The departures board: one medium board you read and type on --------
 // Its tiles are decoration (hidden from screen readers); a hidden mirror below carries the
@@ -19,7 +19,6 @@ export type View =
   | { kind: 'list'; title: string; items: { name: string; note?: string }[]; open: (index: number) => void; status?: string }
   | { kind: 'file'; title: string; text: string; download?: () => void; back: { to: string; label: string }; status?: string }
 
-const FLAPS = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,?!'-:/()[]>#"
 const INPUT_ROWS = 2
 const NAMES: Record<Kind, string> = { single: 'Skill', workflow: 'Workflow' }
 const MARK = { pending: ' ', running: '>', done: 'X', failed: '!', skipped: '-' } as const
@@ -43,11 +42,11 @@ function useSize(box: React.RefObject<HTMLDivElement | null>) {
       const el = box.current
       if (!el) return
       const narrow = innerWidth < 600
-      const width = el.clientWidth
+      const width = el.clientWidth - (narrow ? 16 : 28) // inside the case's padding
       const cols = Math.min(96, Math.floor(width / (narrow ? 11 : 17)))
       const w = (width - (cols - 1) * 2) / cols
       const h = Math.round(Math.max(w * 1.55, narrow ? 20 : 24))
-      const rows = Math.max(8, Math.min(12, Math.floor((innerHeight * (narrow ? 0.42 : 0.36)) / (h + 2))))
+      const rows = Math.max(8, Math.min(12, Math.floor((innerHeight * (narrow ? 0.46 : 0.4)) / (h + 2))))
       setSize({ cols, rows, h, font: Math.min(w * 1.45, h * 0.74), narrow })
     }
     fit()
@@ -62,41 +61,16 @@ function useSize(box: React.RefObject<HTMLDivElement | null>) {
   return size
 }
 
-// -------- Tiles: letters ripple left to right as they land; streamed text lands at once --------
-function useTiles(target: string[], animate: boolean, cols: number) {
-  const key = target.join('\u0000')
-  const still = !animate || matchMedia('(prefers-reduced-motion: reduce)').matches
-  const [flip, setFlip] = useState<{ key: string; tiles: string[] } | null>(null)
-  const last = useRef(target) // what the board showed last: the next flip starts from it
-  useEffect(() => {
-    const next = key.split('\u0000')
-    // Still text (streaming, files) is drawn straight from render: no state, so tokens can't pile up updates.
-    if (still) {
-      last.current = next
-      return
-    }
-    const before = last.current.length === next.length ? last.current : next.map(() => ' ')
-    const queues = next.map((to, n) => {
-      const from = before[n]
-      if (from === to || !FLAPS.includes(to)) return [to]
-      const at = FLAPS.indexOf(to)
-      const wait = Array<string>((n % cols) >> 3).fill(from)
-      return [from, ...wait, ...[2, 1, 0].map((k) => FLAPS[(at - k + FLAPS.length) % FLAPS.length])]
-    })
-    const longest = Math.max(1, ...queues.map((q) => q.length))
-    let tick = 0
-    const id = setInterval(() => {
-      tick++
-      const now = queues.map((q) => q[Math.min(tick, q.length - 1)])
-      last.current = now
-      setFlip({ key, tiles: now })
-      if (tick >= longest - 1) clearInterval(id)
-    }, 45)
-    return () => clearInterval(id)
-  }, [key, still, cols])
-  if (still) return target
-  return flip?.key === key ? flip.tiles : last.current
-}
+// -------- One row of tiles; memo, so a streamed word redraws only the rows it changed --------
+const TileRow = memo(function TileRow({ row, n, cols }: { row: Row; n: number; cols: number }) {
+  return (
+    <div className={`t-row${row.yours ? ' t-yours' : ''}${row.pick ? ' t-pick' : ''}`} data-row={n}>
+      {Array.from({ length: cols }, (_, i) => (
+        <span key={i} className="t">{row.text[i] ?? ' '}</span>
+      ))}
+    </div>
+  )
+})
 
 export function Terminal({ view }: { view: View }) {
   const c = useConversation()
@@ -104,11 +78,10 @@ export function Terminal({ view }: { view: View }) {
   const now = useNow()
   const box = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
-  const { cols, rows, h, font, narrow } = useSize(box)
-  // Where you scrolled to, kept until the screen changes.
-  const [scrolled, setScrolled] = useState({ screen: '', top: 0 })
+  const screen = useRef<HTMLDivElement>(null)
+  const stuck = useRef(true) // the board is at its newest line, so new lines keep it there
+  const { cols, rows, h, font } = useSize(box)
   const [note, setNote] = useState('')
-  const [focused, setFocused] = useState(false)
   const [caret, setCaret] = useState(0)
   const { job, stage, kind } = c
   const steps = job.plan?.steps ?? []
@@ -128,16 +101,17 @@ export function Terminal({ view }: { view: View }) {
   // -------- What the board shows, by view and stage --------
   const sayRows = (list: Message[]) => chatRows(list.map((m) => ({ ...m, text: wordsOf(m, now) })), cols)
   let title = 'Departures'
-  let animate = true
   let all: Row[] = []
   let opensAt = 0 // the row a screen opens at
   let follow = false // while writing, the board follows the newest line
-  let hint = 'Type anything. Enter sends.'
+  let hint = 'Enter sends.'
 
   if (view.kind === 'chat' && stage === 'talk') {
+    // Your latest message and the reply at the top; earlier ones are above, a scroll away.
     const last = exchange(c.messages)
-    all = sayRows(c.talking ? [...last.slice(-1), { id: -1, from: 'shorthand', text: 'One moment', at: '' }] : last)
-    opensAt = all.length - rows
+    const older = sayRows(c.messages.slice(0, c.messages.length - last.length))
+    all = [...older, ...sayRows(c.talking ? [...last.slice(-1), { id: -1, from: 'shorthand', text: 'One moment', at: '' }] : last)]
+    opensAt = older.length
   } else if (view.kind === 'chat' && stage === 'checks') {
     title = job.plan ? 'Your plan' : 'Preparing'
     // While planning: the checklist. Once the plan is ready, it takes the board.
@@ -168,7 +142,6 @@ export function Terminal({ view }: { view: View }) {
   } else if (view.kind === 'chat' || view.kind === 'ticket') {
     // Writing, or the printed ticket: the conversation above, then the rule check and the skill in its own case.
     title = job.phase === 'running' ? `Writing ${current ? fileLabel(current) : 'your skill'}` : job.result?.filename ?? 'Ticket'
-    animate = false
     if (view.kind === 'ticket' && !paths.length)
       all = centred([{ text: 'NO TICKET YET.' }, { text: 'SEND A MESSAGE, AND YOUR SKILL PRINTS HERE.' }], cols, rows)
     else {
@@ -177,7 +150,7 @@ export function Terminal({ view }: { view: View }) {
       follow = view.kind === 'chat' && job.phase === 'running'
       opensAt = follow ? all.length - rows : head.length // the printed ticket opens at its top
     }
-    hint = job.phase === 'running' ? 'Writing. Scroll up for earlier messages once it’s done.' : 'Scroll with the wheel, arrows or Page Up and Down.'
+    hint = job.phase === 'running' ? 'Writing. Scroll up for earlier messages.' : 'Scroll with the wheel, arrows or Page Up and Down.'
   } else if (view.kind === 'list') {
     title = view.title
     all = view.status
@@ -190,30 +163,36 @@ export function Terminal({ view }: { view: View }) {
     hint = 'Type a number to open that skill.'
   } else {
     title = view.title
-    animate = false
     all = view.status ? centred([{ text: view.status.toUpperCase() }], cols, rows) : fileRows(view.text.replace(/\n$/, ''), cols)
     hint = 'Scroll with the wheel, arrows or Page Up and Down.'
   }
 
-  // A new screen (or a new line in it) opens where it should; scrolling moves from there.
+  // Blank rows below, so the screen can open with its first line at the top.
+  while (all.length < Math.max(rows, opensAt + rows)) all.push({ text: '' })
+  const rowH = h + 2
   const screenKey = `${view.kind}:${stage}:${title}:${job.phase}:${current}:${c.messages.length}`
-  const shown = inView(all, follow || scrolled.screen !== screenKey ? opensAt : scrolled.top, rows)
-  const top = shown.top
-  const canScroll = all.length > rows
   const showsChatRows = view.kind === 'chat' && stage === 'talk'
 
-  // `by` rows up (PageUp, wheel up) or down; not while the skill is still being written.
-  const move = (by: number) => {
-    if (canScroll && !follow) setScrolled({ screen: screenKey, top: Math.max(0, Math.min(all.length - rows, top - by)) })
-  }
+  // A new screen opens where it should; after that the board scrolls like any page.
+  useLayoutEffect(() => {
+    screen.current?.scrollTo({ top: opensAt * rowH, behavior: 'instant' })
+    stuck.current = true
+  }, [screenKey, opensAt, rowH])
+  // While the skill is written, the newest line stays in view unless you scrolled up.
+  useLayoutEffect(() => {
+    const el = screen.current
+    if (el && follow && stuck.current) el.scrollTo({ top: el.scrollHeight, behavior: 'instant' })
+  }, [all.length, follow])
 
-  // -------- Tiles: the screen, then the two rows you type on --------
-  const screenChars = Array.from({ length: cols * rows }, (_, n) => shown.rows[Math.floor(n / cols)]?.text[n % cols] ?? ' ')
-  const tiles = useTiles(screenChars, animate, cols)
+  // `by` rows up (Page Up, arrow up) or down, smoothly unless you asked for less motion.
+  const move = (by: number) =>
+    screen.current?.scrollBy({ top: -by * rowH, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+
+  // -------- The two rows you type on --------
   const typed = c.draft.toUpperCase()
   const width = cols * INPUT_ROWS - 2
   const start = Math.max(0, caret - width + 1)
-  const entryText = '> ' + (typed || (focused ? '' : narrow ? 'TAP AND TYPE' : 'CLICK AND TYPE ANYTHING')).slice(start, start + width)
+  const entryText = '> ' + typed.slice(start, start + width)
 
   // -------- Typing: commands for the screen in view, otherwise a chat message --------
   const submit = (event: FormEvent) => {
@@ -349,32 +328,28 @@ export function Terminal({ view }: { view: View }) {
           )}
         </div>
         <div
+          ref={screen}
           className="terminal-screen"
           aria-hidden="true"
+          style={{ height: rows * rowH - 2 }}
+          onScroll={(e) => {
+            const el = e.currentTarget
+            stuck.current = el.scrollTop + el.clientHeight >= el.scrollHeight - rowH
+          }}
           onClick={(e) => {
-            const grid = e.currentTarget.getBoundingClientRect()
-            pick(shown.rows[Math.floor((e.clientY - grid.top) / (h + 2))])
+            const row = (e.target as HTMLElement).closest<HTMLElement>('[data-row]')
+            if (row) pick(all[Number(row.dataset.row)])
             input.current?.focus()
           }}
-          onWheel={(e) => move(e.deltaY < 0 ? 2 : -2)}
         >
-          {tiles.map((ch, n) => (
-            <span key={n} className={`t ${shown.rows[Math.floor(n / cols)]?.yours ? 't-yours' : ''} ${shown.rows[Math.floor(n / cols)]?.pick ? 't-pick' : ''}`}>
-              {/* A new key restarts the flip each time the letter changes. */}
-              {animate ? <b key={ch}>{ch}</b> : ch}
-            </span>
+          {all.map((row, n) => (
+            <TileRow key={n} row={row} n={n} cols={cols} />
           ))}
         </div>
-        {canScroll && (
-          <p className="terminal-more" aria-hidden="true">
-            {top > 0 ? 'More above' : ''}
-            {top + rows < all.length ? `${top > 0 ? ' · ' : ''}More below` : ''}
-          </p>
-        )}
         <form className="terminal-entry" onSubmit={submit}>
           <div className="terminal-typed" aria-hidden="true">
             {Array.from({ length: cols * INPUT_ROWS }, (_, n) => (
-              <span key={n} className={`t t-yours ${focused && n === caret - start + 2 ? 't-cursor' : ''}`}>
+              <span key={n} className={`t t-yours ${n === caret - start + 2 ? 't-cursor' : ''}`}>
                 {entryText[n] ?? ' '}
               </span>
             ))}
@@ -395,8 +370,6 @@ export function Terminal({ view }: { view: View }) {
               setCaret(e.target.selectionStart ?? e.target.value.length)
             }}
             onSelect={(e) => setCaret(e.currentTarget.selectionStart ?? 0)}
-            onFocus={() => setFocused(true)}
-            onBlur={() => setFocused(false)}
             onKeyDown={(e) => {
               const by = { PageUp: rows - 1, PageDown: 1 - rows, ArrowUp: 1, ArrowDown: -1 }[e.key]
               if (by) {

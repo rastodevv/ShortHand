@@ -1,6 +1,6 @@
 /* -------- The departures board (docs/reference/terminal.html): medium, the station around it -------- */
 .terminal {
-  width: min(880px, 100%);
+  width: min(920px, 100%);
   align-self: start;
 }
 .terminal-case {
@@ -23,7 +23,7 @@
   font: 10px/1.6 var(--pixel);
 }
 .terminal-heads,
-.terminal-screen,
+.t-row,
 .terminal-typed {
   display: grid;
   gap: 2px;
@@ -37,6 +37,17 @@
 }
 .terminal-heads[data-off] {
   visibility: hidden;
+}
+
+/* The screen scrolls like a page: earlier lines come down from above. */
+.terminal-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--brass) transparent;
 }
 
 /* One flap: dark, with the split line across the middle. */
@@ -60,16 +71,8 @@
   height: 1px;
   background: #000;
 }
-.t b {
-  font-weight: 600;
-  animation: flap 45ms linear;
-}
-@keyframes flap {
-  from {
-    transform: scaleY(0.2);
-  }
-}
-.t-yours {
+.t-yours,
+.t-yours .t {
   color: var(--amber);
 }
 .t-pick {
@@ -78,18 +81,6 @@
 .t-cursor {
   background: var(--amber);
   color: var(--ink);
-  animation: cursor 1s steps(2, jump-none) infinite;
-}
-@keyframes cursor {
-  to {
-    opacity: 0.25;
-  }
-}
-.terminal-more {
-  margin: -4px 0 0;
-  text-align: right;
-  color: #9fb8ae;
-  font-size: 12px;
 }
 
 /* The two rows you type on: the real box sits invisibly over them. */
@@ -191,9 +182,16 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .t b,
-  .t-cursor {
-    animation: none;
+/* Wide screens: every sign hangs in one row, as in the reference, so the board sits right below them. */
+@media (min-width: 1100px) {
+  .sign-stack {
+    display: contents;
+  }
+  .sign-stack > .sign + .sign {
+    margin-top: 22px;
+  }
+  .sign-stack > .sign + .sign::before,
+  .sign-stack > .sign + .sign::after {
+    height: 22px;
   }
 }
