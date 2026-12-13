@@ -1,0 +1,199 @@
+/* -------- The departures board (docs/reference/terminal.html): medium, the station around it -------- */
+.terminal {
+  width: min(880px, 100%);
+  align-self: start;
+}
+.terminal-case {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px 12px;
+  background: #0c0d10;
+  color: var(--chalk);
+  border: 5px solid var(--brass);
+  box-shadow: 0 0 0 4px var(--ink), 0 12px 0 #0005;
+  cursor: text;
+}
+.terminal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  color: var(--amber);
+  font: 10px/1.6 var(--pixel);
+}
+.terminal-heads,
+.terminal-screen,
+.terminal-typed {
+  display: grid;
+  gap: 2px;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+}
+.terminal-heads {
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--enamel);
+  color: #9fb8ae;
+  font-size: 12px;
+}
+.terminal-heads[data-off] {
+  visibility: hidden;
+}
+
+/* One flap: dark, with the split line across the middle. */
+.t {
+  position: relative;
+  height: var(--h);
+  display: grid;
+  place-items: center;
+  background: var(--flap);
+  border-radius: 2px;
+  color: var(--chalk);
+  font: 600 var(--f) / 1 var(--flapfont);
+  overflow: hidden;
+}
+.t::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: #000;
+}
+.t b {
+  font-weight: 600;
+  animation: flap 45ms linear;
+}
+@keyframes flap {
+  from {
+    transform: scaleY(0.2);
+  }
+}
+.t-yours {
+  color: var(--amber);
+}
+.t-pick {
+  cursor: pointer;
+}
+.t-cursor {
+  background: var(--amber);
+  color: var(--ink);
+  animation: cursor 1s steps(2, jump-none) infinite;
+}
+@keyframes cursor {
+  to {
+    opacity: 0.25;
+  }
+}
+.terminal-more {
+  margin: -4px 0 0;
+  text-align: right;
+  color: #9fb8ae;
+  font-size: 12px;
+}
+
+/* The two rows you type on: the real box sits invisibly over them. */
+.terminal-entry {
+  position: relative;
+  padding-top: 8px;
+  border-top: 2px dashed var(--brass);
+}
+.terminal-entry:focus-within {
+  border-top-color: var(--amber);
+  outline: 3px solid var(--amber); /* the box itself is invisible, so the rows show focus */
+  outline-offset: 3px;
+}
+.terminal-input {
+  position: absolute;
+  inset: 8px 0 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px; /* 16 px: phones don't zoom in when it's focused */
+  cursor: text;
+}
+
+/* The footer: real buttons, in normal case. */
+.terminal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  font-size: 14px;
+}
+.terminal-foot .row {
+  gap: 4px 12px;
+}
+.foot-quota {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: #9fb8ae;
+}
+.foot-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: var(--chalk);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.foot-btn[aria-pressed='true'],
+.foot-go {
+  padding: 0 12px;
+  background: var(--amber);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+}
+.foot-btn[aria-pressed='false'] {
+  color: #9fb8ae;
+}
+.foot-attach:focus-within {
+  outline: 3px solid var(--amber);
+}
+.foot-attached {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.foot-attached li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.foot-error {
+  flex-basis: 100%;
+  color: #ff9d7a; /* 7.6:1 on the board's black */
+}
+.foot-hint {
+  margin-left: auto;
+  color: #9fb8ae;
+}
+
+@media (max-width: 600px) {
+  .terminal-case {
+    padding: 8px;
+    border-width: 4px;
+  }
+  .terminal-bar {
+    font-size: 8px;
+  }
+  .foot-hint {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t b,
+  .t-cursor {
+    animation: none;
+  }
+}

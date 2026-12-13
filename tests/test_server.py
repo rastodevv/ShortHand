@@ -28,6 +28,28 @@ def test_pages_are_the_app_with_a_strict_content_policy(monkeypatch, tmp_path):
     assert "script-src 'self'" in policy and "frame-ancestors 'none'" in policy
 
 
+def test_a_gallery_name_is_the_app_and_a_gallery_file_is_the_file(monkeypatch, tmp_path):
+    from fastapi import FastAPI
+
+    from api.main import Cached
+    from web import urls
+
+    index = tmp_path / "index.html"
+    index.write_text("<title>Shorthand</title>")
+    monkeypatch.setattr(urls, "INDEX", index)
+    files = tmp_path / "gallery"
+    files.mkdir()
+    (files / "notes.md").write_text("---\nname: notes\n---\n")
+    site = FastAPI()
+    site.mount("/gallery", Cached(3600, pages=True, directory=files))
+    gallery = TestClient(site)
+    assert gallery.get("/gallery/notes.md").text.startswith("---")
+    page = gallery.get("/gallery/notes")  # the page that shows notes.md on the board
+    assert page.status_code == 200 and "Shorthand" in page.text
+    assert "script-src 'self'" in page.headers["Content-Security-Policy"]
+    assert gallery.get("/gallery/missing.md").status_code == 404  # a missing file stays missing
+
+
 def test_without_a_build_the_page_says_how_to_make_one(monkeypatch, tmp_path):
     from web import urls
 

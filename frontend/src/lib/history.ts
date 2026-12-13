@@ -7,6 +7,7 @@ export type Message = {
   text: string
   tone?: 'error' // a stop, a block or a limit: shown, but not sent back to the chat model
   nextAt?: string // a limit's end, for a live countdown
+  at?: string // the time it was said, as the board shows it ("14:05")
 }
 
 const MAX_LINES = 12 // what the chat endpoint accepts (api/agent/chat.py)

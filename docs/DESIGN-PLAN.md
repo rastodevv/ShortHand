@@ -248,15 +248,16 @@ This section replaces the colours, type and Home layout above; everything else s
 
 ## Station redesign (2026-12-13)
 
-Replaces the Orbit design. The approved prototype is `docs/reference/station.html`.
+Replaces the Orbit design. The approved prototypes are `docs/reference/station.html` (the station) and `docs/reference/terminal.html` (the departures board you type on).
 
 | What | Now |
 |---|---|
-| **Screen** | One screen, no landing page: the visitor lands in the chat. The station behind, signs above, the page in the middle, the ticket to type on below. |
-| **Colours** | Flap black `#15161a`, chalk `#f4eedc`, amber `#ffc23d` (your words, focus on enamel), enamel `#173f38`, brass `#c99a45`, ink `#1a1410`, ticket `#f6e7c1`, stub `#e9836a`, paper `#fffaf0`. Every reading surface is paper with ink text (5.3:1 or more); focus on paper is an ink ring, because amber is too faint there. |
+| **Screen** | One screen, no landing page: the visitor lands in the chat. The station behind, signs above, a medium departures board in the middle that leaves the station in view. |
+| **Colours** | Board black `#0c0d10`, flap black `#15161a`, chalk `#f4eedc`, amber `#ffc23d` (your words, focus on the board), enamel `#173f38`, brass `#c99a45`, ink `#1a1410`, paper `#fffaf0`. The other pages are paper with ink text (5.3:1 or more); focus on paper is an ink ring, because amber is too faint there. |
 | **Type** | Press Start 2P for the signs and headings, Barlow Condensed for the flaps, Overpass for reading, the system monospace for files. All bundled (`@fontsource`). |
-| **Board** | Short uppercase lines only: your message if it fits, then a status ("Plan ready: 3 stops") or a short reply. Anything longer says "Reply on the notice below". Hidden from screen readers. |
-| **Notice** | Cream paper under the board, as tall as its words: every line of the conversation in normal case (a live log), the plan, the stops and the task list. |
-| **Workflow** | Stops on a rail line, the result as the terminus; each stop to write, yours, being written or written. |
-| **Ticket** | The skill prints from the bottom (a modal dialog at `/ticket`), streaming as it's written, then its rule marks, Copy and Download. |
-| **Motion** | Flaps ripple when the board changes; a train passes on Send. Reduced motion: no flips, no train, no printing slide. |
+| **Board** | One board for everything (`src/station/Terminal.tsx`). Columns Time, From, Message; long lines wrap onto the next row, never cut. You type on its two bottom rows (a real text box sits invisibly over them); Enter sends. Real buttons for every action sit in its footer, in normal case. |
+| **Chat** | While talking, only your latest message and the reply. When the request is ready, the board clears to the safety check and plan checklist, then the plan: `1 One skill`, `2 Workflow`, and for a workflow the stops numbered from 3 on a rail line (`=O=`), the result as the terminus (`=#=`). Type a number to choose or switch a stop, `go` to write. |
+| **Writing** | The skill streams onto the same board in its own letter case; only once it's written can you scroll up to the earlier messages. Then it prints there: the rule result, the file, Copy and Download, a button per file for a workflow. No popups. |
+| **Lists** | My skills and the Gallery are numbered lists on the board: click a name or type its number, and the file opens on the board, scrollable, case kept, with Copy and Download below. |
+| **Screen readers** | The tiles are hidden; a hidden mirror carries the same words as text: the conversation as a live log, the plan and stops as a status, the file in a `pre`, the lists as lists. |
+| **Motion** | Letters ripple when the board changes (streamed text and files land at once); a train passes on Send. Reduced motion: no flips, no blinking cursor, no train. |

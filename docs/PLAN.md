@@ -212,12 +212,13 @@ _Progress 2026-12-12:_
 
 ## Phase 9c: Station redesign ☐
 **Goal:** the approved "station" design (`docs/reference/station.html`) on one screen, as a normal chat, with every feature still working.
-- A pixel station at dusk (daytime in the light theme), a split-flap board for short lines, a cream notice for every word, hanging signs with a URL each (one menu sign on a phone), a punched ticket to type on, and the skill printing as a ticket.
+- A pixel station at dusk (daytime in the light theme), hanging signs with a URL each (one menu sign on a phone), and one medium departures board (`docs/reference/terminal.html`) you type on: the chat, the plan, the skill being written and printed, My skills and the Gallery all show on it.
 - `POST /api/chat`: talk until the task is clear, then the usual job flow; behind sign-in, the safety check, per-IP limits and a daily cap.
 
 _Progress 2026-12-13:_
 - _☑ Built and tested: 246 backend tests, 33 database security tests, 24 unit tests, 80 browser tests (desktop and phone), no CSP violations or console errors on the built site. The signs hang top right: four main ones, the rest under More._
 - _☑ Accessibility pass, XSS scan, security review and code review, with their fixes._
+- _☑ The departures board replaces the big board, the notice, the ticket input and the ticket dialog: 23 unit tests, 87 browser tests (desktop and phone), each failing on any React error in the console._
 - _☐ Apply the chat migration to the dev database (needs a yes), and test sign-up, sign-in and reset against the real Supabase project._
 
 ## Phase 10: Operations and deployment ☐

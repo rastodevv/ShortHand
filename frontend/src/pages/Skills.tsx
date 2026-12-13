@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { Sheet } from '../components/Sheet'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, ApiError, save } from '../lib/api'
 import { shortDate } from '../lib/time'
 import { useTitle } from '../lib/useTitle'
 import type { Generation } from '../lib/types'
+import { Terminal } from '../station/Terminal'
 import './Lists.css'
 
-// -------- Your skills: an index list, newest first --------
+// -------- My skills: a numbered list on the board; a number or a click opens the file --------
 export function Skills() {
-  useTitle('Your skills')
+  useTitle('My skills')
+  const navigate = useNavigate()
   const [rows, setRows] = useState<Generation[] | null>(null)
   const [error, setError] = useState('')
 
@@ -17,29 +18,17 @@ export function Skills() {
     api.generations().then(setRows, (e: ApiError) => setError(e.message))
   }, [])
 
+  const status = error || (!rows ? 'Loading your skills' : rows.length ? undefined : 'No skills yet. Your skills and workflows are kept here.')
   return (
-    <section className="page">
-      <h1 className="title">
-        Your skills {rows && rows.length > 0 && <span className="count">{rows.length}</span>}
-      </h1>
-      {error && (
-        <p className="error" role="alert">
-          {error}
-        </p>
-      )}
-      {!rows && !error && <p className="muted">Loading your skills…</p>}
-      {rows && rows.length === 0 && (
-        <div className="empty">
-          <p>Your skills and workflows are kept here, ready to download again.</p>
-          <div>
-            <Link to="/create" className="btn">
-              Write your first skill
-            </Link>
-          </div>
-        </div>
-      )}
-      {rows && rows.length > 0 && <GenerationTable rows={rows} onError={setError} />}
-    </section>
+    <Terminal
+      view={{
+        kind: 'list',
+        title: 'My skills',
+        status,
+        items: (rows ?? []).map((g) => ({ name: g.name, note: g.kind === 'single' ? 'skill' : 'workflow' })),
+        open: (i) => navigate(`/skills/${encodeURIComponent(rows![i].id)}`),
+      }}
+    />
   )
 }
 
@@ -84,7 +73,7 @@ export function GenerationTable({
   )
 }
 
-// -------- One saved skill, on its sheet --------
+// -------- One saved skill, on the board: its own letter case, Copy and Download below --------
 export function SkillView() {
   const { id = '' } = useParams()
   useTitle('Saved skill')
@@ -96,37 +85,24 @@ export function SkillView() {
     api.generationFile(id).then(
       async (f) => {
         setFile(f)
-        setText(await f.blob.text())
+        // A workflow is a .zip: it can't be read on the board, only downloaded.
+        setText(f.filename.endsWith('.zip') ? '' : await f.blob.text())
       },
       (e: ApiError) => setError(e.status === 404 ? "This skill isn't in your list." : e.message),
     )
   }, [id])
 
+  const zip = file?.filename.endsWith('.zip')
   return (
-    <section className="page">
-      <p>
-        <Link to="/skills" className="btn-text">
-          Your skills
-        </Link>
-      </p>
-      {!file && !error && <p className="muted">Opening the skill…</p>}
-      {error ? (
-        <p className="error" role="alert">
-          {error}
-        </p>
-      ) : (
-        file && (
-          <Sheet
-            text={text}
-            label={<span>{file.filename}</span>}
-            footer={
-              <button type="button" className="btn" onClick={() => save(file)}>
-                Download {file.filename}
-              </button>
-            }
-          />
-        )
-      )}
-    </section>
+    <Terminal
+      view={{
+        kind: 'file',
+        title: file?.filename ?? 'My skills',
+        text,
+        status: error || (!file ? 'Opening the skill' : zip ? `${file.filename} is a workflow package. Download it below.` : undefined),
+        download: file ? () => save(file) : undefined,
+        back: { to: '/skills', label: 'Back to my skills' },
+      }}
+    />
   )
 }

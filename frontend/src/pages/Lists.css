@@ -3,19 +3,6 @@
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
-/* After Lebedev's index: a counted list, the current row marked, columns spread wide. */
-.count {
-  display: inline-block;
-  vertical-align: top;
-  margin-left: 6px;
-  padding: 0 5px;
-  font-size: 12px;
-  line-height: 18px;
-  background: var(--ink);
-  color: var(--paper);
-  font-family: var(--mono);
-  letter-spacing: 0;
-}
 .index th:first-child {
   width: 45%;
 }
@@ -67,11 +54,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.empty {
-  display: grid;
-  gap: 16px;
-  max-width: 56ch;
-}
 @media (max-width: 720px) {
   .index thead {
     display: none;
@@ -89,13 +71,4 @@
   .index-clip {
     white-space: normal;
   }
-}
-.gallery-name {
-  color: var(--fg);
-  min-height: 44px;
-}
-.gallery-desc {
-  max-width: 60ch;
-  padding-top: 10px;
-  padding-bottom: 10px;
 }

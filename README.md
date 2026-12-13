@@ -109,7 +109,7 @@ the Chrome already installed.
 | `api/eval/` | RAGAS evaluation and the comparison with Claude's skills |
 | `web/` | Django settings and the page route that serves the website (with its security headers) |
 | `api/gallery.py` | Builds the website's gallery of ready-made skills from a study run |
-| `frontend/` | The website: React + TypeScript (Vite), one screen: a pixel railway station (`src/station/`: the scene, the flap board, the hanging signs, the ticket input, the workflow as stops on a rail line). `src/lib/` talks to the API and holds the conversation, `src/pages/` the chat, the printed ticket and the pages the signs open |
+| `frontend/` | The website: React + TypeScript (Vite), one screen: a pixel railway station (`src/station/`: the scene, the hanging signs, and the departures board you type on, where the chat, the plan, the written skill, My skills and the Gallery all show). `src/lib/` talks to the API and holds the conversation, `src/pages/` the pages the signs open |
 | `supabase/` | SQL migrations (tables, RLS, Storage) and the Supabase CLI config |
 | `tests/` | pytest tests (`tests/db/` runs against the database, opt-in) |
 | `skills/workflow-creator/` | Our workflow-writing skill: the agent's instructions for workflows, with its YAML spec and test cases |

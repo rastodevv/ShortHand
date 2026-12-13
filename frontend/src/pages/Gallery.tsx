@@ -1,80 +1,71 @@
 import { useEffect, useState } from 'react'
-import { Sheet } from '../components/Sheet'
+import { useNavigate, useParams } from 'react-router-dom'
+import { save } from '../lib/api'
 import { useTitle } from '../lib/useTitle'
-import './Lists.css'
+import { Terminal } from '../station/Terminal'
 
-// -------- Gallery: ready-made skills Shorthand wrote, each passing every rule (api/gallery.py) --------
+// -------- Gallery: ready-made skills Shorthand wrote (api/gallery.py), listed on the board --------
 type Entry = { name: string; description: string; kind: string; file: string; files: string[]; request: string }
 
-export function Gallery() {
-  useTitle('Gallery')
+function useEntries() {
   const [entries, setEntries] = useState<Entry[] | null>(null)
   const [error, setError] = useState('')
-  const [open, setOpen] = useState<{ entry: Entry; text: string } | null>(null)
-
   useEffect(() => {
     fetch('/gallery/manifest.json')
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then(setEntries, () => setError("Couldn't load the gallery. Try again."))
   }, [])
+  return { entries, error }
+}
 
-  const view = (entry: Entry) =>
-    fetch(`/gallery/${encodeURIComponent(entry.file)}`)
-      .then((r) => r.text())
-      .then((text) => setOpen({ entry, text }), () => setError(`Couldn't open ${entry.name}.`))
+const fetchBlob = (file: string) =>
+  fetch(`/gallery/${encodeURIComponent(file)}`).then((r) => (r.ok ? r.blob() : Promise.reject()))
 
+export function Gallery() {
+  useTitle('Gallery')
+  const navigate = useNavigate()
+  const { entries, error } = useEntries()
   return (
-    <section className="page">
-      <h1 className="title">
-        Gallery {entries && entries.length > 0 && <span className="count">{entries.length}</span>}
-      </h1>
-      <p className="muted" style={{ maxWidth: '64ch' }}>
-        Skills Shorthand wrote for the requests in our comparison study. Each passes every rule. Download one, unzip
-        it if needed, and put its folder where your agent loads skills.
-      </p>
-      {error && (
-        <p className="error" role="alert">
-          {error}
-        </p>
-      )}
-      {!entries && !error && <p className="muted">Loading the gallery…</p>}
-      {entries && (
-        <table className="index">
-          <thead>
-            <tr>
-              <th scope="col">Skill</th>
-              <th scope="col">What it does</th>
-              <th scope="col">Files</th>
-              <th scope="col">
-                <span className="sr-only">Actions</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {entries.map((e) => (
-              <tr key={e.file}>
-                <td>
-                  {e.file.endsWith('.md') ? (
-                    <button type="button" className="btn-text gallery-name" onClick={() => view(e)}>
-                      {e.name}
-                    </button>
-                  ) : (
-                    e.name
-                  )}
-                </td>
-                <td className="muted gallery-desc">{e.description}</td>
-                <td className="muted">{e.files.length}</td>
-                <td className="index-action">
-                  <a href={`/gallery/${encodeURIComponent(e.file)}`} download className="btn-text">
-                    Download<span className="sr-only"> {e.name}</span>
-                  </a>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-      {open && <Sheet text={open.text} label={<span>{open.entry.file}</span>} />}
-    </section>
+    <Terminal
+      view={{
+        kind: 'list',
+        title: 'Gallery',
+        status: error || (!entries ? 'Loading the gallery' : undefined),
+        items: (entries ?? []).map((e) => ({ name: e.name, note: e.file.endsWith('.zip') ? `${e.files.length} files` : undefined })),
+        // By name: /gallery/<file> is the file itself, served as it is.
+        open: (i) => navigate(`/gallery/${encodeURIComponent(entries![i].name)}`),
+      }}
+    />
+  )
+}
+
+// -------- One gallery skill on the board; a .zip has several files, so it's downloaded --------
+export function GalleryFile() {
+  const { name = '' } = useParams()
+  useTitle('Gallery')
+  const { entries, error } = useEntries()
+  const entry = entries?.find((e) => e.name === name)
+  const [text, setText] = useState('')
+  const [failed, setFailed] = useState('')
+
+  useEffect(() => {
+    if (!entry || entry.file.endsWith('.zip')) return
+    fetchBlob(entry.file).then((b) => b.text()).then(setText, () => setFailed(`Couldn't open ${entry.name}.`))
+  }, [entry])
+
+  const zip = entry?.file.endsWith('.zip')
+  const status =
+    error || failed || (!entries ? 'Opening the skill' : !entry ? "That skill isn't in the gallery." : zip ? `${entry.file} holds ${entry.files.length} files: ${entry.files.join(', ')}. Download it below.` : !text ? 'Opening the skill' : undefined)
+  return (
+    <Terminal
+      view={{
+        kind: 'file',
+        title: entry?.file ?? 'Gallery',
+        text,
+        status,
+        download: entry ? () => fetchBlob(entry.file).then((blob) => save({ blob, filename: entry.file }), () => setFailed(`Couldn't download ${entry.file}.`)) : undefined,
+        back: { to: '/gallery', label: 'Back to the gallery' },
+      }}
+    />
   )
 }

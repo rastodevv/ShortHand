@@ -27,14 +27,19 @@ def csp() -> str:
     )
 
 
+def page_headers() -> dict[str, str]:
+    return {
+        "Content-Security-Policy": csp(),
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "same-origin",
+    }
+
+
 def app(request):
     if not INDEX.exists():  # no build yet: say how to make one
         return render(request, "home.html", status=503)
-    response = HttpResponse(INDEX.read_bytes(), content_type="text/html; charset=utf-8")
-    response["Content-Security-Policy"] = csp()
-    response["X-Content-Type-Options"] = "nosniff"
-    response["Referrer-Policy"] = "same-origin"
-    return response
+    html = INDEX.read_bytes()
+    return HttpResponse(html, content_type="text/html; charset=utf-8", headers=page_headers())
 
 
 # Unknown /api/ paths stay 404s, so a typo in the API never returns a web page.

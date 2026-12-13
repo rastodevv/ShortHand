@@ -13,15 +13,20 @@ import type { Kind, Plan } from './types'
 export type { Message }
 
 const PENDING = 'shorthand.pending' // a message typed while signed out, kept until sign-in
+const now = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+
+/** What the chat board shows: one exchange, the checklist and plan, or the skill being written. */
+export type Stage = 'talk' | 'checks' | 'write'
 
 type Conversation = {
   messages: Message[]
+  stage: Stage
+  setStage: (stage: Stage) => void
   talking: boolean
   job: JobState
   request: string
   kind: Kind
   have: Set<string>
-  stepPaste: Record<string, string>
   pasted: Record<string, string>
   formError: string
   started: number
@@ -35,7 +40,6 @@ type Conversation = {
   unattach: (name: string) => void
   setKind: (kind: Kind) => void
   toggleHave: (skill: string, owned: boolean) => void
-  setStepPaste: (skill: string, text: string) => void
   run: () => void
   resume: () => void
   reset: () => void
@@ -50,15 +54,16 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate()
   const location = useLocation()
   const [messages, setMessages] = useState<Message[]>([
-    { id: nextId++, from: 'shorthand', text: 'Hi. What are we making? Describe a task you repeat.' },
+    { id: nextId++, from: 'shorthand', text: 'Hi. What are we making? Describe a task you repeat.', at: now() },
   ])
+  const [stage, setStage] = useState<Stage>('talk')
   const [talking, setTalking] = useState(false)
   const [job, setJob] = useState<JobState>(initialJob)
   const [request, setRequest] = useState('')
   const [kind, setKind] = useState<Kind>('single')
   const [have, setHave] = useState<Set<string>>(new Set())
-  const [stepPaste, setStepPasteState] = useState<Record<string, string>>({})
   const [pasted, setPasted] = useState<Record<string, string>>({})
+  const sentWithPlan = useRef<string[]>([]) // skills attached before planning went with the request
   const [formError, setFormError] = useState('')
   const [started, setStarted] = useState(0)
   const [shown, setShown] = useState<string | null>(null)
@@ -72,7 +77,7 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
   })
 
   const say = useCallback((text: string, extra: Partial<Message> = {}) => {
-    setMessages((list) => [...list, { id: nextId++, from: 'shorthand', text, ...extra }])
+    setMessages((list) => [...list, { id: nextId++, from: 'shorthand', text, at: now(), ...extra }])
   }, [])
 
   // -------- The job stream: fold each event in; turn failures into a stopped job --------
@@ -113,8 +118,9 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
       setRequest(task)
       setJob(initialJob)
       setShown(null)
-      setStepPasteState({})
       setFormError('')
+      setStage('checks') // the board clears to the safety check and the plan
+      sentWithPlan.current = Object.keys(pastedRef.current)
       streamInto('planning', () => api.newJob(task, pastedRef.current, listen))
     },
     [listen, streamInto],
@@ -146,9 +152,10 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
     (text: string) => {
       const words = text.trim()
       if (!words || talking || busy) return
-      const mine = { id: nextId++, from: 'you' as const, text: words }
+      const mine = { id: nextId++, from: 'you' as const, text: words, at: now() }
       latest.current = [...latest.current, mine]
       setMessages((list) => [...list, mine])
+      setStage('talk')
       trainArrives()
       if (!email) {
         // Signed out: keep the message, ask them to sign in, and send it once they're in.
@@ -169,7 +176,7 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
     if (!email || !waiting) return
     sessionStorage.removeItem(PENDING) // removed at once, so it's sent only once
     if (!latest.current.some((m) => m.from === 'you' && m.text === waiting)) {
-      const mine = { id: nextId++, from: 'you' as const, text: waiting }
+      const mine = { id: nextId++, from: 'you' as const, text: waiting, at: now() }
       latest.current = [...latest.current, mine]
       setMessages((list) => [...list, mine])
     }
@@ -177,34 +184,56 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
     talk()
   }, [email, navigate, talk])
 
+  // -------- Job outcomes become Shorthand's lines on the board, in the chat --------
+  const phaseBefore = useRef(job.phase)
+  useEffect(() => {
+    if (phaseBefore.current === job.phase) return
+    phaseBefore.current = job.phase
+    if (job.phase === 'blocked') {
+      say(`Stopped by the safety check: ${job.reasons.join(' ')} Blocked requests count toward today's limit.`, { tone: 'error' })
+      setStage('talk')
+    } else if (job.phase === 'stopped') {
+      if (job.message === 'quota')
+        say("You've used your requests for now. The limits are one skill a day and one workflow every three days; requests that fail don't count.", {
+          tone: 'error',
+          nextAt: job.nextAt ?? undefined,
+        })
+      else say(job.jobId ? `${job.message} Type resume, or use Resume below.` : job.message, { tone: 'error' })
+      setStage('talk')
+    } else if (job.phase === 'done' && job.result) {
+      const failed = job.result.issues?.filter((i) => i.severity === 'error').length ?? 0
+      if (job.result.ok) say(`Your ticket is printed: ${job.result.filename}. Copy or download it below.`)
+      else say(`It still broke ${failed} ${failed === 1 ? 'rule' : 'rules'} after 2 rounds of fixes. They're listed under the file.`, { tone: 'error' })
+    }
+  }, [job.phase, job.reasons, job.message, job.nextAt, job.jobId, job.result, say])
+
   // -------- The job's own actions: choose, run, resume, start again --------
   const run = useCallback(() => {
     const steps = job.plan?.steps ?? []
-    const forRun =
-      kind === 'workflow'
-        ? Object.fromEntries(steps.filter((s) => have.has(s.skill) && !(s.skill in pasted)).map((s) => [s.skill, stepPaste[s.skill] ?? '']))
-        : {}
-    const missing = Object.entries(forRun).find(([, text]) => !text.trim())
-    if (missing) return setFormError(`Paste the SKILL.md for ${missing[0]}, or choose "Write it".`)
+    // Stops you have need their SKILL.md, unless it went with the request already.
+    const owned = kind === 'workflow' ? steps.filter((s) => have.has(s.skill) && !sentWithPlan.current.includes(s.skill)) : []
+    const missing = owned.find((s) => !pasted[s.skill]?.trim())
+    if (missing) return setFormError(`Attach the SKILL.md for ${missing.skill}, or switch that stop to "write it".`)
     setFormError('')
     setStarted(Date.now())
-    navigate('/ticket') // the ticket prints while the skill is written
+    setStage('write') // the skill streams onto the same board
+    const forRun = Object.fromEntries(owned.map((s) => [s.skill, pasted[s.skill]]))
     streamInto('running', () => api.run(job.jobId!, kind, forRun, listen))
-  }, [have, job.jobId, job.plan, kind, listen, navigate, pasted, stepPaste, streamInto])
+  }, [have, job.jobId, job.plan, kind, listen, pasted, streamInto])
 
   const resume = useCallback(() => {
     setJob((s) => ({ ...s, drafts: '', runTasks: [] }))
     setStarted(Date.now())
-    navigate('/ticket')
+    setStage('write')
     streamInto('running', () => api.resume(job.jobId!, listen))
-  }, [job.jobId, listen, navigate, streamInto])
+  }, [job.jobId, listen, streamInto])
 
   const reset = useCallback(() => {
     setJob(initialJob)
     setPasted({})
-    setStepPasteState({})
     setShown(null)
     setFormError('')
+    setStage('talk')
   }, [])
 
   const attach = useCallback(async (file: File) => {
@@ -219,12 +248,13 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
 
   const value: Conversation = {
     messages,
+    stage,
+    setStage,
     talking,
     job,
     request,
     kind,
     have,
-    stepPaste,
     pasted,
     formError,
     started,
@@ -248,7 +278,6 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
         else next.delete(skill)
         return next
       }),
-    setStepPaste: (skill, text) => setStepPasteState((p) => ({ ...p, [skill]: text })),
     run,
     resume,
     reset,
