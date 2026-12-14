@@ -20,3 +20,7 @@ logs/
 
 # Screenshots of other people's sites: for our reference only, not ours to publish
 docs/reference/sites/
+
+# Keys prepared for the live site: never commit
+.env.*
+!.env.example
