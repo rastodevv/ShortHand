@@ -35,20 +35,27 @@ function Layout() {
 
   // On a phone the paper is a sheet: it opens when it has something new, until you close it.
   const stage = { compose: null, planning: 'plan', plan: 'plan', running: 'running', done: 'done', blocked: 'stopped', stopped: 'stopped' }[job.phase]
-  const content = opened ? pathname : stage
-  const [closed, setClosed] = useState<string | null>(null)
-  const open = content !== null && closed !== content
+  const file = opened ? pathname : null
+  const [closed, setClosed] = useState(false)
+  // Something new (the job moved on, or a skill was opened) opens the sheet again.
+  const [seen, setSeen] = useState({ stage, file })
+  if (seen.stage !== stage || seen.file !== file) {
+    setSeen({ stage, file })
+    if (seen.stage !== stage || file) setClosed(false)
+  }
+  const something = file !== null || stage !== null
+  const open = something && !closed
 
   return (
     <>
       <a className="skip" href="#in">
         Skip to the message box
       </a>
-      <Chat onShowPanel={content !== null && !open ? () => setClosed(null) : null} />
+      <Chat onShowPanel={something && !open ? () => setClosed(false) : null} />
       <Panel
         open={open}
         onClose={() => {
-          setClosed(content)
+          setClosed(true)
           if (opened) navigate('/')
         }}
       />

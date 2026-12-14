@@ -313,6 +313,32 @@ test('on a phone the paper is a sheet: it slides up, closes, and comes back', as
   await expect(single(page)).toBeVisible()
 })
 
+test('on a phone, closing the sheet once does not hide what comes next', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'only the phone has a sheet')
+  const close = () => paper(page).getByRole('button', { name: 'Close' }).click()
+  const write = async () => {
+    await say(page, 'Turn my commits into a changelog for the team')
+    await single(page).click()
+    await expect(page.getByRole('button', { name: /^Download/ })).toBeVisible(WRITING)
+  }
+  await home(page)
+  await write()
+  await close()
+  await page.getByRole('button', { name: 'New skill' }).click()
+  await write()
+  await page.waitForTimeout(600) // the sheet's slide: it must still be there afterwards
+  await expect(paper(page)).toBeVisible()
+  await close()
+  // A gallery skill opens the sheet, and opens it again after you close it.
+  for (let i = 0; i < 2; i++) {
+    await link(page, 'Gallery').click()
+    await page.getByRole('link', { name: /^github-issue-triage/ }).click()
+    await expect(paper(page)).toContainText('name: github-issue-triage')
+    await close()
+    await expect(paper(page)).toBeHidden()
+  }
+})
+
 test('old addresses lead to the one screen', async ({ page }) => {
   for (const path of ['/ticket', '/earlier', '/create']) {
     await page.goto(path)
