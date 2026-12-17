@@ -55,7 +55,7 @@ The requirements and working rules I set for Shorthand on 9 December 2026, rewri
 ## 5. Frontend design process
 
 19. **Skills to use:** `/frontend-ui-dark-ts`, `/frontend-design:frontend-design`, `/frontend-mobile-security-xss-scan`, `/frontend-developer`, `/unslop:unslop`.
-20. **No blind building.** Decide the design and gather references first, using the method from the YouTube video practised in the Ezz project (copied to `reference/design-method/`).
+20. **No blind building.** Decide the design and gather references first, using the method from the YouTube video practised in the Ezz project (copied here at first, removed once the design was settled).
 21. **References I like:**
     - https://under10archive.com (via https://www.siteinspire.com/website/13662-under10archive): **most liked**
     - https://artemiilebedev.com/: **really liked**

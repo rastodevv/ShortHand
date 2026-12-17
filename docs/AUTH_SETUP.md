@@ -9,12 +9,12 @@ Shorthand uses Supabase Auth: email and password, with an email confirmation. Th
 | Authentication → Sign In / Providers → Email | Email provider | On |
 | Same page | Confirm email | **On** (new accounts must click the link in their email) |
 | Same page | Minimum password length | 8 or more |
-| Authentication → URL Configuration | Site URL | `http://127.0.0.1:<port>` while developing; the live address later |
-| Same page | Redirect URLs | Add `http://127.0.0.1:*/**` for local development |
+| Authentication → URL Configuration | Site URL | `https://www.shorthand.cfd` (the live site) |
+| Same page | Redirect URLs | `https://www.shorthand.cfd/**`, and `http://127.0.0.1:*/**` for local development |
 
 ## 2. Emails: the built-in sender is for testing only
 
-Supabase's built-in email sender only sends a few emails per hour, and only to addresses in your Supabase team. Before real users sign up (Phase 10), connect your own email sender under **Authentication → Emails → SMTP Settings**, for example Resend (free tier). The confirmation and password-reset templates can be edited on the same page.
+Supabase's built-in email sender only sends a few emails per hour, and only to addresses in your Supabase team. Now that the site is live, connect your own email sender under **Authentication → Emails → SMTP Settings**, for example Resend (free tier). The confirmation and password-reset templates can be edited on the same page.
 
 ## 3. Make yourself an admin
 

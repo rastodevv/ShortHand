@@ -162,7 +162,7 @@ _Done 2026-12-10:_
 
 ## Phase 8: Frontend ☑
 **Goal:** the site, designed on purpose and never built blind.
-- Follow `reference/design-method/`:
+- Follow the design method from the Ezz project (since removed from this repo):
   - brief (`DESIGN.md`) and references;
   - plan in plan mode, then approve;
   - build version 1;
@@ -174,10 +174,10 @@ _Done 2026-12-10:_
 - **Done when:** every page works on desktop and phone, in both themes, and passes the XSS scan.
 
 _Progress 2026-12-10:_
-- _☑ References studied (`DESIGN.md`), page plan approved (`DESIGN-PLAN.md`)._
+- _☑ References studied and the page plan approved (since replaced)._
 - _☑ Framework: **React** (Vite, TypeScript, Motion for animation), chosen for richer UI animation._
 - _☑ Version 1 in `frontend/`: Home, sign-up/in/reset, Create (live run, plan choices, workflow map, sheet with rule marks), Your skills, Review. A demo mode replays real event shapes with no AI cost. Django serves the built app with a strict Content Security Policy._
-- _☑ References pass: paper half edge to edge, one-screen Home, Lebedev-style index (`DESIGN-PLAN.md`)._
+- _☑ References pass: paper half edge to edge, one-screen Home, Lebedev-style index._
 - _☑ Added at your request: eased scrolling with our own scroll rail, the workflow map as an animated pixel-art orbit, and a pixel cursor whose brackets lock onto what you can press._
 - _☑ Details pass (`/unslop`, polish mode): loading states, download errors, page titles, plurals, caption punctuation._
 - _☑ XSS scan: no HTML sinks; sign-in only returns to pages of this site; the Content Security Policy no longer needs `'unsafe-inline'` for styles._
@@ -207,21 +207,29 @@ _Progress 2026-12-11:_
 - **Done when:** the approved design is built on every page, on desktop and phone, in both themes, with all tests passing.
 
 _Progress 2026-12-12:_
-- _☑ Six drafts on a design canvas; the user chose **Orbit**: deep starfield, dithered planet, Doto/Geist type, one warm signal colour (`docs/DESIGN-PLAN.md`)._
+- _☑ Six drafts on a design canvas; the user chose **Orbit**: deep starfield, dithered planet, Doto/Geist type, one warm signal colour._
 - _☑ Built: starfield on every page, the planet home where signing in is a ready-to-send message, the orbit lighting each step as it's written. Tests: 234 backend, 15 unit, 44 browser (desktop and phone)._
 
-## Phase 9c: Station redesign ☐
-**Goal:** the approved "station" design (`docs/reference/station.html`) on one screen, as a normal chat, with every feature still working.
-- A pixel station at dusk (daytime in the light theme), hanging signs with a URL each (one menu sign on a phone), and one medium departures board (`docs/reference/terminal.html`) you type on: the chat, the plan, the skill being written and printed, My skills and the Gallery all show on it.
+## Phase 9c: Station redesign (replaced by 9d)
+**Goal:** the approved "station" design (removed; in git history) on one screen, as a normal chat, with every feature still working.
+- A pixel station at dusk (daytime in the light theme), hanging signs with a URL each (one menu sign on a phone), and one medium departures board you type on: the chat, the plan, the skill being written and printed, My skills and the Gallery all show on it.
 - `POST /api/chat`: talk until the task is clear, then the usual job flow; behind sign-in, the safety check, per-IP limits and a daily cap.
 
 _Progress 2026-12-13:_
 - _☑ Built and tested: 246 backend tests, 33 database security tests, 24 unit tests, 80 browser tests (desktop and phone), no CSP violations or console errors on the built site. The signs hang top right: four main ones, the rest under More._
 - _☑ Accessibility pass, XSS scan, security review and code review, with their fixes._
 - _☑ The departures board replaces the big board, the notice, the ticket input and the ticket dialog: 23 unit tests, 87 browser tests (desktop and phone), each failing on any React error in the console._
-- _☐ Apply the chat migration to the dev database (needs a yes), and test sign-up, sign-in and reset against the real Supabase project._
+- _☑ The chat migration and the shared rate-limit table are applied to the Supabase project; its 36 database tests pass against it._
 
-## Phase 10: Operations and deployment ☐
+## Phase 9d: Final design (`docs/reference/ide.html`) ☑
+
+- _☑ An app window over a 3D background: sidebar, chat, composer, and a file panel beside them (`DESIGN.md`)._
+- _☑ The job lives in the chat: real tasks as steps with timers, files streaming with line numbers, the choice and stop cards in place._
+- _☑ Ctrl+K search, a slash menu, toasts, drag and drop for SKILL.md, Stop, Edit and Retry._
+- _☑ The chat knows the user's latest job result and searches the same knowledge base as the writer (now 25 sources)._
+- _☑ Tests: 251 backend, 20 unit, about 100 browser tests on desktop and phone._
+
+## Phase 10: Operations and deployment ◐
 **Goal:** run safely in public.
 - TTL-based fallback: jobs and requests expire after their TTL (no infinite loops), and crash recovery resumes in priority order.
 - Deploy: Vercel, and wherever Phase 0 put the workers.
@@ -232,9 +240,11 @@ _Progress 2026-12-12:_
 - _☑ TTL and crash recovery (from Phase 4): jobs expire after 15 minutes, stop after 3 attempts, and interrupted jobs are listed for resuming by priority, then age._
 - _☑ Per-IP rate limits (`api/limits.py`): 120 API calls a minute, 12 model jobs an hour, answered with 429 and a retry time. `TRUST_PROXY` makes it read the visitor's address from Vercel's proxy header._
 - _☑ Model outage: the planning step now ends with a clear message instead of a broken stream (runs already did); pages and built files need no model, and built files are cached for a year (the gallery for an hour). Errors go to the server log by type only._
-- _☐ Next: deploy to Vercel, spending caps on both OpenAI keys (set in the OpenAI dashboard), and the live outage check._
+- _☑ Deployed on Vercel, live at https://www.shorthand.cfd (`vercel.json`, `docs/DEPLOY.md`): one Python function serves the API and the website, 300 s per request._
+- _☑ Ready for several servers: rate limits counted in Supabase, crash recovery only touches jobs idle for 15 minutes, connections work through Supabase's pooler._
+- _☐ Spending caps on both OpenAI keys (set in the OpenAI dashboard), an email sender for sign-up, and the live outage check._
 
-## Phase 11: Share it ☐
+## Phase 11: Share it ◐
 **Goal:** turn the project into CV and LinkedIn material.
 - Write the LinkedIn post from `LINKEDIN_NOTES.md`.
 - Update the CV and portfolio:
