@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 876" width="1280" height="876" role="img" aria-label="Every score: Skills with no rule errors, same 10 tasks: 10 of 10; Meaning match with Claude Opus 5.5 + skill-creator: 88.0%; Pairs won, three blind judges: 1 of 10; Workflow checks from our test cases: 29 of 29; Workflow features, against the best open-source workflow skill: 8 of 8; Knowledge search, RAGAS: context precision: 97%; Knowledge search, RAGAS: recall, relevancy, faithfulness: 92%  76%  94%; Safety check: attacks blocked, normal requests allowed: 11 of 11, 12 of 12; One real request, through the website: 35.4 s">
+  <rect x=".5" y=".5" width="1279" height="875" rx="16" fill="#101318" stroke="#2a2d33"/>
+  <text x="40" y="44" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="14" fill="#8d929c">Measure</text>
+  <text x="470" y="44" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="14" fill="#8d929c">Shorthand</text>
+  <text x="720" y="44" font-family="ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace" font-size="14" fill="#8d929c">Compared with</text>
+  <line x1="24" y1="70" x2="1256" y2="70" stroke="#3a3e46"/>
+    <rect x="24" y="84" width="4" height="54" rx="2" fill="#4c8dff"/>
+  <text x="40" y="105.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="17" fill="#e7e8ea"><tspan x="40" dy="0">Skills with no rule errors, same 10</tspan><tspan x="40" dy="24">tasks</tspan></text>
+  <text x="470" y="122.9" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#4c8dff">10 of 10</text>
+  <text x="720" y="116.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" fill="#9aa0aa"><tspan x="720" dy="0">Claude Opus 5.5 + skill-creator: 9 of 10</tspan></text>
+  <line x1="24" y1="152" x2="1256" y2="152" stroke="#2a2d33"/>
+  <rect x="24" y="166" width="4" height="54" rx="2" fill="#4c8dff"/>
+  <text x="40" y="187.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="17" fill="#e7e8ea"><tspan x="40" dy="0">Meaning match with Claude Opus 5.5 +</tspan><tspan x="40" dy="24">skill-creator</tspan></text>
+  <text x="470" y="204.9" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#4c8dff">88.0%</text>
+  <text x="720" y="186.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" fill="#9aa0aa"><tspan x="720" dy="0">First version: 82.6%. Skills for unrelated tasks: 44.5%.</tspan><tspan x="720" dy="24">Right counterpart 10 of 10.</tspan></text>
+  <line x1="24" y1="234" x2="1256" y2="234" stroke="#2a2d33"/>
+  <rect x="24" y="248" width="4" height="102" rx="2" fill="#f0716a"/>
+  <text x="40" y="305.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="17" fill="#e7e8ea"><tspan x="40" dy="0">Pairs won, three blind judges</tspan></text>
+  <text x="470" y="310.9" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#f0716a">1 of 10</text>
+  <text x="720" y="268.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" fill="#9aa0aa"><tspan x="720" dy="0">Best version (v3): Claude + skill-creator won 9 of 10 with</tspan><tspan x="720" dy="24">the Claude Opus 5.5 judge and with Kimi K3, an outside</tspan><tspan x="720" dy="24">judge. GPT-6 Luna judge: Shorthand 7, ties 3. Shorthand</tspan><tspan x="720" dy="24">scored highest on safety (10 of 10).</tspan></text>
+  <line x1="24" y1="364" x2="1256" y2="364" stroke="#2a2d33"/>
+  <rect x="24" y="378" width="4" height="54" rx="2" fill="#3fb950"/>
+  <text x="40" y="411.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="17" fill="#e7e8ea"><tspan x="40" dy="0">Workflow checks from our test cases</tspan></text>
+  <text x="470" y="416.9" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#3fb950">29 of 29</text>
+  <text x="720" y="398.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" fill="#9aa0aa"><tspan x="720" dy="0">Claude following our method: 29 of 29 too, in 122–203 s</tspan><tspan x="720" dy="24">per job against 47–87 s</tspan></text>
+  <line x1="24" y1="446" x2="1256" y2="446" stroke="#2a2d33"/>
+  <rect x="24" y="460" width="4" height="54" rx="2" fill="#3fb950"/>
+  <text x="40" y="481.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="17" fill="#e7e8ea"><tspan x="40" dy="0">Workflow features, against the best</tspan><tspan x="40" dy="24">open-source workflow skill</tspan></text>
+  <text x="470" y="498.9" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#3fb950">8 of 8</text>
+  <text x="720" y="492.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" fill="#9aa0aa"><tspan x="720" dy="0">antigravity-workflows: 1 of 8, and 4 partly</tspan></text>
+  <line x1="24" y1="528" x2="1256" y2="528" stroke="#2a2d33"/>
+  <rect x="24" y="542" width="4" height="54" rx="2" fill="#2dd4bf"/>
+  <text x="40" y="563.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="17" fill="#e7e8ea"><tspan x="40" dy="0">Knowledge search, RAGAS: context</tspan><tspan x="40" dy="24">precision</tspan></text>
+  <text x="470" y="580.9" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#2dd4bf">97%</text>
+  <text x="720" y="574.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" fill="#9aa0aa"><tspan x="720" dy="0">76% before the reranker</tspan></text>
+  <line x1="24" y1="610" x2="1256" y2="610" stroke="#2a2d33"/>
+  <rect x="24" y="624" width="4" height="54" rx="2" fill="#2dd4bf"/>
+  <text x="40" y="645.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="17" fill="#e7e8ea"><tspan x="40" dy="0">Knowledge search, RAGAS: recall,</tspan><tspan x="40" dy="24">relevancy, faithfulness</tspan></text>
+  <text x="470" y="660.1" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#2dd4bf">92%  76%  94%</text>
+  <text x="720" y="656.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" fill="#9aa0aa"><tspan x="720" dy="0">Same 12 questions, run 5</tspan></text>
+  <line x1="24" y1="692" x2="1256" y2="692" stroke="#2a2d33"/>
+  <rect x="24" y="706" width="4" height="54" rx="2" fill="#a371f7"/>
+  <text x="40" y="727.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="17" fill="#e7e8ea"><tspan x="40" dy="0">Safety check: attacks blocked,</tspan><tspan x="40" dy="24">normal requests allowed</tspan></text>
+  <text x="470" y="742.1" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#a371f7">11 of 11, 12 of 12</text>
+  <text x="720" y="738.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" fill="#9aa0aa"><tspan x="720" dy="0">Run 1 wrongly blocked 2 defensive-security requests; fixed</tspan></text>
+  <line x1="24" y1="774" x2="1256" y2="774" stroke="#2a2d33"/>
+  <rect x="24" y="788" width="4" height="54" rx="2" fill="#f5b13d"/>
+  <text x="40" y="809.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="17" fill="#e7e8ea"><tspan x="40" dy="0">One real request, through the</tspan><tspan x="40" dy="24">website</tspan></text>
+  <text x="470" y="826.9" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="34" font-weight="700" fill="#f5b13d">35.4 s</text>
+  <text x="720" y="820.0" font-family="'Segoe UI', -apple-system, Helvetica, Arial, sans-serif" font-size="15" fill="#9aa0aa"><tspan x="720" dy="0">From &quot;Write&quot; to a valid file; 10 of 10 rules passed</tspan></text>
+</svg>

@@ -69,22 +69,11 @@ flowchart LR
 
 > **The honest number.** Blind judges compared Shorthand's skills with Claude Opus 5.5 + skill-creator on the same 10 tasks. Two of the three judges (Claude Opus 5.5 and Kimi K3) preferred Claude's in 9 of 10 pairs; the third (GPT-6 Luna) preferred Shorthand's in 7, with 3 ties. Shorthand scored highest on safety, 10 of 10. It wins on **passing the rules every time**, not on prose. Every score, and the file it came from, is on the [Standards page](https://www.shorthand.cfd/standards).
 
-<details>
-<summary><b>All the numbers</b></summary>
+### Every score, and where it came from
 
-| Measure | Shorthand | Compared with |
-|---|---|---|
-| Skills with no rule errors, same 10 tasks | **10 of 10** | Claude Opus 5.5 + skill-creator: 9 of 10 |
-| Meaning match with Claude Opus 5.5 + skill-creator | **88.0%** | Skills for unrelated tasks: 44.5% |
-| Pairs won, three blind judges | **1 of 10** | Claude + skill-creator won 9 of 10 with two judges; the third judge: Shorthand 7, ties 3 |
-| Workflow checks from our test cases | **29 of 29** | Claude following our method: 29 of 29 too, but 122–203 s per job against our 47–87 s |
-| Workflow features, against the best open-source workflow skill | **8 of 8** | antigravity-workflows: 1 of 8, and 4 partly |
-| Knowledge search (RAGAS): context precision | **97%** | |
-| Knowledge search (RAGAS): recall, relevancy, faithfulness | **92%, 76%, 94%** | |
-| Safety check: attacks blocked, normal requests allowed | **11 of 11, 12 of 12** | |
-| One real request, through the website | **35.4 s** | |
+<img src="docs/readme/table.svg" alt="Every score: rule errors 10 of 10, meaning match 88.0%, pairs won 1 of 10, workflow checks 29 of 29, workflow features 8 of 8, context precision 97%, recall 92%, relevancy 76%, faithfulness 94%, safety 11 of 11 and 12 of 12, one real request 35.4 seconds." width="100%">
 
-</details>
+<sub>**Sources:** [Rule errors](docs/research/phase9-similarity/README.md) · [Meaning match](docs/research/phase9-similarity/results-v4.json) · [Blind judges](docs/research/phase9-similarity/README.md) · [Workflow checks](docs/research/phase2-runs/README.md) · [Workflow features](docs/research/phase5-compare/README.md) · [Context precision](docs/research/phase5-rag/README.md) · [RAGAS run 5](docs/research/phase5-rag/ragas-report-run5.md) · [Safety](docs/research/phase3-safety/README.md) · [Real request](docs/research/phase8-e2e.md)</sub>
 
 ## Inside the app
 
