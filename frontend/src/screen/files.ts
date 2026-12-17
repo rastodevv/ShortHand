@@ -8,7 +8,7 @@ export const fileLabel = (path: string) =>
 /** "key: value" lines; an indented line continues the value above it (YAML's ">-" blocks). */
 export function frontMatter(text: string): [string, string][] {
   const pairs: [string, string][] = []
-  for (const line of text.split('\n')) {
+  for (const line of text.replace(/\r/g, '').split('\n')) {
     const at = line.indexOf(':')
     if (/^\s/.test(line) || at < 0) {
       if (pairs.length) pairs[pairs.length - 1][1] = `${pairs[pairs.length - 1][1]} ${line.trim()}`.trim()

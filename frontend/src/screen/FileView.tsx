@@ -27,7 +27,8 @@ export const Code = memo(function Code({ text, label }: { text: string; label?: 
 })
 
 /** The front matter as a table, then the rest as markdown (react-markdown never runs HTML). */
-function Preview({ text }: { text: string }) {
+function Preview({ text: raw }: { text: string }) {
+  const text = raw.replace(/\r\n/g, '\n') // a file saved on Windows
   const front = /^---\n([\s\S]*?)\n---\n?/.exec(text)
   const pairs = front ? frontMatter(front[1]) : []
   return (

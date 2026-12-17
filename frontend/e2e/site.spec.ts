@@ -139,7 +139,10 @@ test('a workflow: stops you switch, one button per file', async ({ page }) => {
   await expect(mine).toHaveText('Write it')
   await page.getByRole('button', { name: 'Write the workflow' }).click()
   await expect(conversation(page).getByRole('button', { name: 'Download weekly-team-update.zip' })).toBeVisible(WRITING)
-  // A finished workflow opens its files in the panel, one tab each.
+  // Pressing buttons in the chat isn't scrolling: it kept following, so nothing to jump to.
+  await expect(page.getByRole('button', { name: 'Jump to latest' })).toHaveCount(0)
+  // A finished workflow opens its files in the panel, one tab each, its header as a table.
+  await expect(paper(page).locator('.md dt').first()).toHaveText('name')
   const files = paper(page).getByRole('tablist', { name: 'Files' })
   await expect(files.getByRole('tab')).toHaveCount(4)
   await files.getByRole('tab', { name: 'closed-ticket-digest' }).click()
@@ -455,7 +458,7 @@ test('a touch screen keeps the system cursor', async ({ page, isMobile }) => {
   await expect(page.locator('html')).not.toHaveClass(/own-cursor/)
 })
 
-test('while a skill streams the paper follows it, until you scroll up; then you can jump back', async ({ page }) => {
+test('while a skill streams the paper follows it, until you scroll up; then you can jump back', async ({ page, isMobile }) => {
   // Eleven files take long enough that there is still more coming while we scroll about.
   await ask(page, 'a weekly report from many sources and teams')
   await page.getByRole('button', { name: 'I have weekly-git-changelog' }).click()
@@ -464,10 +467,18 @@ test('while a skill streams the paper follows it, until you scroll up; then you 
   await expect.poll(() => scroller(page).evaluate((v) => v.querySelectorAll('.file').length >= 2 && v.scrollTop > 100), { ...WRITING, intervals: [100] }).toBe(true)
   // Scroll up the way a person does: press the top of the rail. (Only your own scrolling stops
   // the follow; a layout shift moving the view must not.)
-  const rail = (await page.locator('#thread').locator('xpath=..').locator('.rail').boundingBox())!
-  await page.mouse.move(rail.x + rail.width / 2, rail.y + 4)
-  await page.mouse.down()
-  await page.mouse.up()
+  if (isMobile)
+    // A swipe: touch moves, and the view goes up with them.
+    await scroller(page).evaluate((v) => {
+      v.dispatchEvent(new TouchEvent('touchmove', { bubbles: true }))
+      v.scrollTop = 0
+    })
+  else {
+    const rail = (await page.locator('#thread').locator('xpath=..').locator('.rail').boundingBox())!
+    await page.mouse.move(rail.x + rail.width / 2, rail.y + 4)
+    await page.mouse.down()
+    await page.mouse.up()
+  }
   await expect.poll(() => scroller(page).evaluate((v) => v.scrollTop), { timeout: 5_000 }).toBeLessThan(50)
   const latest = page.getByRole('button', { name: 'Jump to latest' })
   await expect(latest).toBeVisible()
