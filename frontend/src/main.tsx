@@ -2,7 +2,7 @@ import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useMatch, useNavigate } from 'react-router-dom'
 import { ConversationProvider, useConversation } from './lib/conversation'
-import { progressOf } from './lib/job'
+import { filesOf, progressOf } from './lib/job'
 import { SessionProvider, useSession } from './lib/session'
 import { Admin } from './pages/Admin'
 import { CheckEmail, NewPassword, ResetPassword, SignIn, SignUp } from './pages/Auth'
@@ -16,13 +16,17 @@ import { Background } from './screen/Background'
 import { setProgress } from './screen/progress'
 import { Sidebar } from './screen/Sidebar'
 import { Panel } from './screen/Panel'
+import { Palette } from './screen/Palette'
 import { Popup } from './screen/Popup'
+import { toast } from './screen/notify'
+import { Toasts } from './screen/toast'
 import './screen/screen.css'
 import './styles.css'
 
 // -------- Layout: the app window over the 3D background; the file panel opens beside the chat --------
 function Layout() {
-  const { job, busy, talking } = useConversation()
+  const c = useConversation()
+  const { job, busy, talking } = c
   const { email } = useSession()
   const { pathname } = useLocation()
   const navigate = useNavigate()
@@ -30,23 +34,21 @@ function Layout() {
   const gallery = useMatch('/gallery/:name')
   const opened = (email && skill) || gallery
   const [drawer, setDrawer] = useState(false)
+  const [jobPath, setJobPath] = useState<string | null>(null)
+  const [dragging, setDragging] = useState(false)
 
   useEffect(() => setProgress(progressOf(job), busy || talking), [job, busy, talking])
   useEffect(() => {
     if (pathname === '/') document.title = 'Shorthand'
   }, [pathname])
-
-  // The panel opens when it has something new (the job moved on, a skill was opened), until you close it.
-  const stage = { compose: null, planning: 'plan', plan: 'plan', running: 'running', done: 'done', blocked: 'stopped', stopped: 'stopped' }[job.phase]
-  const file = opened ? pathname : null
-  const [closed, setClosed] = useState(false)
-  const [seen, setSeen] = useState({ stage, file })
-  if (seen.stage !== stage || seen.file !== file) {
-    setSeen({ stage, file })
-    if (seen.stage !== stage || file) setClosed(false)
+  // A new skill closes the files of the last one; a finished workflow opens its files.
+  const [phase, setPhase] = useState(job.phase)
+  if (phase !== job.phase) {
+    setPhase(job.phase)
+    if (job.phase === 'compose' || job.phase === 'planning') setJobPath(null)
+    if (job.phase === 'done' && Object.keys(filesOf(job)).length > 1) setJobPath('SKILL.md')
   }
-  const something = file !== null || stage !== null
-  const open = something && !closed
+  const split = !!opened || jobPath !== null
 
   return (
     <>
@@ -54,18 +56,44 @@ function Layout() {
         Skip to the message box
       </a>
       <Background />
-      <div id="app" className={open ? 'split' : undefined}>
+      <div
+        id="app"
+        className={split ? 'split' : undefined}
+        // A SKILL.md dropped anywhere goes through the same checks as Attach.
+        onDragOver={(e) => {
+          if (!e.dataTransfer.types.includes('Files')) return
+          e.preventDefault()
+          setDragging(true)
+        }}
+        onDragLeave={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node)) setDragging(false)
+        }}
+        onDrop={(e) => {
+          e.preventDefault()
+          setDragging(false)
+          const file = e.dataTransfer.files[0]
+          if (file) c.attach(file).then((ok) => ok && toast(`${file.name} attached`))
+        }}
+      >
         <Sidebar open={drawer} onClose={() => setDrawer(false)} />
-        <Chat onMenu={() => setDrawer(!drawer)} onShowPanel={something && !open ? () => setClosed(false) : null} />
+        <Chat onMenu={() => setDrawer(!drawer)} onOpen={setJobPath} />
         <Panel
-          open={open}
+          jobPath={opened ? null : jobPath}
+          onTab={setJobPath}
           onClose={() => {
-            setClosed(true)
+            setJobPath(null)
             if (opened) navigate('/')
           }}
         />
+        {dragging && (
+          <div id="drop" aria-hidden="true">
+            Drop your SKILL.md here
+          </div>
+        )}
       </div>
       <Outlet />
+      <Palette />
+      <Toasts />
       <Cursor />
     </>
   )

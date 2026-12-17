@@ -1,4 +1,5 @@
 import { useConversation } from '../lib/conversation'
+import { toast } from './notify'
 
 // -------- Choose a SKILL.md: read as text in the browser, never run --------
 export function Attach({ label }: { label: string }) {
@@ -11,7 +12,7 @@ export function Attach({ label }: { label: string }) {
         accept=".md,text/markdown,text/plain"
         onChange={(e) => {
           const file = e.target.files?.[0]
-          if (file) attach(file)
+          if (file) attach(file).then((ok) => ok && toast(`${file.name} attached`))
           e.target.value = ''
         }}
       />

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { save } from '../lib/api'
 import { useTitle } from '../lib/useTitle'
 import { Popup } from '../screen/Popup'
-import { Actions, Lines } from '../screen/Skill'
+import { FileView } from '../screen/FileView'
 
 // -------- Gallery: ready-made skills Shorthand wrote (api/gallery.py) --------
 type Entry = { name: string; description: string; kind: string; file: string; files: string[]; request: string }
@@ -67,25 +67,20 @@ export function GalleryFile({ name }: { name: string }) {
   const zip = entry?.file.endsWith('.zip')
   const problem = error || failed || (entries && !entry ? "That skill isn't in the gallery." : '')
   return (
-    <>
-      <h2 id="rt" tabIndex={-1}>
-        {entry?.file ?? 'Gallery'}
-      </h2>
-      {problem && <p role="alert">{problem}</p>}
-      {!problem && (!entries || (!zip && !text)) && <p className="demo">Opening the skill…</p>}
-      {zip && (
-        <p>
-          {entry!.file} holds {entry!.files.length} files: {entry!.files.join(', ')}. Download it below.
-        </p>
-      )}
-      {text && <Lines text={text} />}
-      <Actions
-        text={text || undefined}
-        filename={entry?.file}
-        download={entry ? () => fetchBlob(entry.file).then((blob) => save({ blob, filename: entry.file }), () => setFailed(`Couldn't download ${entry.file}.`)) : undefined}
-      >
+    <FileView
+      tabs={text ? [{ path: entry!.file, label: entry!.file, text }] : []}
+      current={entry?.file ?? null}
+      onTab={() => {}}
+      filename={entry?.file}
+      download={entry ? () => fetchBlob(entry.file).then((blob) => save({ blob, filename: entry.file }), () => setFailed(`Couldn't download ${entry.file}.`)) : undefined}
+      note={
+        problem ||
+        (!entries || (!zip && !text) ? 'Opening the skill…' : zip ? `${entry!.file} holds ${entry!.files.length} files: ${entry!.files.join(', ')}. Download it below.` : undefined)
+      }
+    >
+      <p className="note">
         <Link to="/gallery">Back to the gallery</Link>
-      </Actions>
-    </>
+      </p>
+    </FileView>
   )
 }

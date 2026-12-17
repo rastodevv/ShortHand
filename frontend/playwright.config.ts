@@ -5,6 +5,7 @@ import { defineConfig, devices } from '@playwright/test'
 export default defineConfig({
   testDir: 'e2e',
   timeout: 45_000,
+  workers: '75%',
   expect: { timeout: 10_000 },
   use: { baseURL: 'http://localhost:5174', channel: 'chrome' },
   projects: [
@@ -14,6 +15,7 @@ export default defineConfig({
   webServer: {
     // --bypass-lock: a second dev server on its own port, so tests run while you work on 5173
     command: 'npx vite --mode demo --port 5174 --strictPort --bypass-lock',
+    env: { VITE_DEMO_FAST: '1' },
     url: 'http://localhost:5174',
     reuseExistingServer: false,
   },

@@ -46,7 +46,7 @@ const home = async (page: Page) => {
   await page.goto('/')
   await expect(box(page)).toBeVisible()
 }
-const scroller = (page: Page) => page.locator('#panel .scroll-view')
+const scroller = (page: Page) => page.locator('#thread')
 const atBottom = (page: Page) => scroller(page).evaluate((v) => v.scrollHeight - v.clientHeight - v.scrollTop < 8)
 
 // -------- The chat --------
@@ -72,8 +72,7 @@ test('a ready request shows the checklist from real tasks, then the plan and the
   const checklist = page.getByRole('status', { name: 'Your request' })
   await expect(checklist).toContainText('Safety check: done')
   await expect(checklist).toContainText('Plan: done')
-  await expect(checklist).toContainText('Write: pending')
-  await expect(paper(page)).toContainText('One skill reads the week')
+  await expect(conversation(page)).toContainText('One skill reads the week')
   await workflow(page).click()
   await expect(workflow(page)).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByRole('list', { name: 'Stops' })).toContainText('weekly-git-changelog')
@@ -110,10 +109,10 @@ test('a single skill streams onto the paper, then shows its rules, Copy and Down
   await expect(download).toBeVisible(WRITING)
   await expect(page).toHaveURL(/\/$/) // no pop-up, no other page
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  await expect(paper(page)).toContainText('Rules: 10 of 10 pass')
+  await expect(conversation(page)).toContainText('Rules: 10 of 10 pass')
   await expect(page.getByRole('region', { name: 'Your skill' }).locator('pre')).toContainText('name: weekly-git-changelog')
-  await expect(page.getByRole('status', { name: 'Your request' })).toContainText('Ready to download: done')
-  await page.getByRole('button', { name: 'Copy' }).click()
+  await expect(page.locator('.tool.done', { hasText: 'Ready to download' })).toBeVisible()
+  await page.getByRole('button', { name: 'Copy SKILL.md' }).click()
   await expect(page.getByRole('status').filter({ hasText: /Copied|Copying is blocked/ })).toBeAttached()
   const [file] = await Promise.all([page.waitForEvent('download'), download.click()])
   expect(file.suggestedFilename()).toBe('weekly-git-changelog.md')
@@ -124,17 +123,20 @@ test('a workflow: stops you switch, one button per file', async ({ page }) => {
   await ask(page, 'Combine my commits and closed tickets into one update')
   const mine = page.getByRole('button', { name: 'I have weekly-git-changelog' })
   await expect(mine).toHaveText('Yours')
-  await expect(paper(page)).toContainText('It arrives at team-update.')
+  await expect(conversation(page)).toContainText('It arrives at team-update.')
   await page.getByRole('button', { name: 'Write the workflow' }).click()
   await expect(page.getByRole('alert')).toContainText('Attach the SKILL.md for weekly-git-changelog')
   await mine.click()
   await expect(mine).toHaveText('Write it')
   await page.getByRole('button', { name: 'Write the workflow' }).click()
-  await expect(page.getByRole('button', { name: 'Download weekly-team-update.zip' })).toBeVisible(WRITING)
-  const files = page.getByRole('group', { name: 'Files' })
-  await expect(files.getByRole('button')).toHaveCount(4)
-  await files.getByRole('button', { name: 'closed-ticket-digest' }).click()
-  await expect(page.getByRole('region', { name: 'Your skill' }).locator('pre')).toContainText('name: closed-ticket-digest')
+  await expect(conversation(page).getByRole('button', { name: 'Download weekly-team-update.zip' })).toBeVisible(WRITING)
+  // A finished workflow opens its files in the panel, one tab each.
+  const files = paper(page).getByRole('tablist', { name: 'Files' })
+  await expect(files.getByRole('tab')).toHaveCount(4)
+  await files.getByRole('tab', { name: 'closed-ticket-digest' }).click()
+  await expect(files.getByRole('tab', { name: 'closed-ticket-digest' })).toHaveAttribute('aria-selected', 'true')
+  await paper(page).getByRole('button', { name: 'Raw' }).click()
+  await expect(paper(page).locator('pre')).toContainText('name: closed-ticket-digest')
 })
 
 test('a stop you already have takes the SKILL.md you attach', async ({ page }) => {
@@ -142,7 +144,7 @@ test('a stop you already have takes the SKILL.md you attach', async ({ page }) =
   await page.getByLabel('Attach the SKILL.md for weekly-git-changelog').setInputFiles({ name: 'SKILL.md', mimeType: 'text/markdown', buffer: Buffer.from('---\nname: weekly-git-changelog\ndescription: mine\n---\n') })
   await expect(page.getByRole('button', { name: 'I have weekly-git-changelog' })).toHaveText('Yours, attached')
   await page.getByRole('button', { name: 'Write the workflow' }).click()
-  await expect(page.getByRole('group', { name: 'Files' }).getByRole('button')).toHaveCount(3, WRITING)
+  await expect(paper(page).getByRole('tablist', { name: 'Files' }).getByRole('tab')).toHaveCount(3, WRITING)
 })
 
 test('a big workflow: eleven stops, each named once', async ({ page }) => {
@@ -167,7 +169,7 @@ test('failed rules are named, and rewording puts the request back in the box', a
   await ask(page, 'a changelog skill that will fail please')
   await single(page).click()
   await expect(conversation(page)).toContainText('It still broke 2 rules after 2 rounds of fixes.', WRITING)
-  await expect(page.getByRole('region', { name: 'Your skill' })).toContainText('SK10 fails:')
+  await expect(conversation(page)).toContainText('SK10 fails:')
   await page.getByRole('button', { name: 'Reword and try again' }).click()
   await expect(box(page)).toHaveValue('a changelog skill that will fail please')
 })
@@ -309,43 +311,86 @@ test('the page itself never scrolls', async ({ page }) => {
   expect(await page.evaluate(() => [document.documentElement.scrollHeight - innerHeight, document.documentElement.scrollWidth - innerWidth])).toEqual([0, 0])
 })
 
-test('on a phone the paper is a sheet: it slides up, closes, and comes back', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'only the phone has a sheet')
-  await home(page)
-  await expect(paper(page)).toBeHidden()
-  await say(page, 'Turn my commits into a changelog for the team')
+test('the file panel opens from the chat, closes, and opens again; a gallery skill opens it too', async ({ page }) => {
+  await ask(page, 'Turn my commits into a changelog for the team')
+  await single(page).click()
+  await expect(page.getByRole('button', { name: /^Download/ })).toBeVisible(WRITING)
+  await expect(paper(page)).toHaveCount(0) // a single skill stays in the chat until you open it
+  await page.getByRole('button', { name: 'Open in the panel' }).click()
+  await expect(paper(page)).toContainText('Turns a week')
+  await paper(page).getByRole('button', { name: 'Close panel' }).click()
+  await expect(paper(page)).toHaveCount(0)
+  await page.getByRole('button', { name: 'Open SKILL.md' }).click()
   await expect(paper(page)).toBeVisible()
-  await expect(single(page)).toBeVisible({ timeout: 10_000 })
-  await paper(page).getByRole('button', { name: 'Close' }).click()
-  await expect(paper(page)).toBeHidden()
-  await page.getByRole('button', { name: 'Show skill' }).click()
-  await expect(single(page)).toBeVisible()
-})
-
-test('on a phone, closing the sheet once does not hide what comes next', async ({ page, isMobile }) => {
-  test.skip(!isMobile, 'only the phone has a sheet')
-  const close = () => paper(page).getByRole('button', { name: 'Close' }).click()
-  const write = async () => {
-    await say(page, 'Turn my commits into a changelog for the team')
-    await single(page).click()
-    await expect(page.getByRole('button', { name: /^Download/ })).toBeVisible(WRITING)
-  }
-  await home(page)
-  await write()
-  await close()
-  await side(page, '+ New skill', 'button')
-  await write()
-  await page.waitForTimeout(600) // the sheet's slide: it must still be there afterwards
-  await expect(paper(page)).toBeVisible()
-  await close()
-  // A gallery skill opens the sheet, and opens it again after you close it.
+  await paper(page).getByRole('button', { name: 'Close panel' }).click()
   for (let i = 0; i < 2; i++) {
     await side(page, 'Gallery')
     await page.getByRole('link', { name: /^github-issue-triage/ }).click()
-    await expect(paper(page)).toContainText('name: github-issue-triage')
-    await close()
-    await expect(paper(page)).toBeHidden()
+    await expect(paper(page)).toContainText('github-issue-triage')
+    await paper(page).getByRole('button', { name: 'Close panel' }).click()
+    await expect(paper(page)).toHaveCount(0)
   }
+})
+
+// -------- Palette, slash menu, drag and drop, toasts --------
+test('Ctrl+K searches pages and skills, and opens what you pick', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a phone has no keyboard shortcut')
+  await home(page)
+  await page.keyboard.press('Control+k')
+  const search = page.getByRole('dialog', { name: 'Search' })
+  await expect(search).toBeVisible()
+  await search.getByRole('combobox', { name: 'Search' }).fill('triage')
+  await expect(search.getByRole('option')).toHaveCount(1)
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/gallery\/github-issue-triage$/)
+  await expect(paper(page)).toContainText('github-issue-triage')
+})
+
+test('the / menu runs commands from the message box', async ({ page }) => {
+  await home(page)
+  await box(page).fill('/')
+  await expect(page.getByRole('listbox', { name: 'Commands' }).getByRole('option')).toHaveCount(5)
+  await box(page).fill('/gal')
+  await box(page).press('Enter')
+  await expect(page).toHaveURL(/\/gallery$/)
+  await expect(box(page)).toHaveValue('')
+})
+
+test('a SKILL.md dropped on the window goes through the same checks as Attach', async ({ page }) => {
+  await home(page)
+  const drop = async (name: string, text: string) => {
+    const data = await page.evaluateHandle(([n, t]) => {
+      const d = new DataTransfer()
+      d.items.add(new File([t], n, { type: 'text/markdown' }))
+      return d
+    }, [name, text])
+    await page.locator('#app').dispatchEvent('dragover', { dataTransfer: data })
+    await expect(page.locator('#drop')).toBeVisible()
+    await page.locator('#app').dispatchEvent('drop', { dataTransfer: data })
+  }
+  await drop('SKILL.md', '---\nname: dropped-notes\ndescription: x\n---\n')
+  await expect(page.getByRole('list', { name: 'Skills you attached' })).toContainText('dropped-notes')
+  await expect(page.locator('#toasts')).toContainText('SKILL.md attached')
+  await drop('x.md', 'no header')
+  await expect(page.getByRole('alert')).toContainText('no name in its header')
+})
+
+// -------- Stop, edit, retry --------
+test('Stop drops the plan on its way; Edit puts your message back; Retry asks again', async ({ page }) => {
+  await home(page)
+  await say(page, 'Turn my commits into a changelog for the team')
+  await page.getByRole('button', { name: 'Stop' }).click()
+  await expect(conversation(page)).toContainText('Stopped.')
+  await expect(single(page)).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Send' })).toBeVisible()
+
+  await say(page, 'hi')
+  await expect(conversation(page)).toContainText('What task do you repeat?')
+  await page.getByRole('button', { name: 'Retry the last reply' }).click()
+  await expect(conversation(page).getByText(/What task do you repeat\?/)).toHaveCount(1)
+  await page.getByRole('button', { name: 'Edit your last message' }).click()
+  await expect(box(page)).toHaveValue('hi')
+  await expect(conversation(page)).not.toContainText('You: hi')
 })
 
 test('old addresses lead to the one screen', async ({ page }) => {
@@ -403,7 +448,7 @@ test('while a skill streams the paper follows it, until you scroll up; then you 
   await ask(page, 'a weekly report from many sources and teams')
   await page.getByRole('button', { name: 'I have weekly-git-changelog' }).click()
   await page.getByRole('button', { name: 'Write the workflow' }).click()
-  // Writing, with a second file on the paper (the plan screen before it was tall too).
+  // Writing, with a second file in the chat (the plan before it was tall too).
   await expect.poll(() => scroller(page).evaluate((v) => v.querySelectorAll('.file').length >= 2 && v.scrollTop > 100), { ...WRITING, intervals: [100] }).toBe(true)
   await scroller(page).evaluate((v) => (v.scrollTop = 0))
   const latest = page.getByRole('button', { name: 'Jump to latest' })
@@ -415,15 +460,17 @@ test('while a skill streams the paper follows it, until you scroll up; then you 
   await expect(latest).toHaveCount(0)
 })
 
-test('the paper scrolls by keyboard, with our rail in place of the browser bar', async ({ page, isMobile }) => {
+test('the file panel scrolls by keyboard, with our rail in place of the browser bar', async ({ page, isMobile }) => {
   test.skip(isMobile, 'a phone has no keyboard here')
   await page.goto('/gallery/github-issue-triage')
+  await paper(page).getByRole('button', { name: 'Raw' }).click()
   await expect(paper(page)).toContainText('name: github-issue-triage')
+  const view = page.locator('#panel .scroll-view')
   await expect(page.locator('#panel .scroller')).toHaveClass(/scrollable/)
-  expect(await scroller(page).evaluate((v) => getComputedStyle(v).scrollbarWidth)).toBe('none')
-  await scroller(page).focus()
+  expect(await view.evaluate((v) => getComputedStyle(v).scrollbarWidth)).toBe('none')
+  await view.focus()
   await page.keyboard.press('PageDown')
-  await expect.poll(() => scroller(page).evaluate((v) => v.scrollTop)).toBeGreaterThan(50)
+  await expect.poll(() => view.evaluate((v) => v.scrollTop)).toBeGreaterThan(50)
 })
 
 // -------- My skills, the gallery, review --------
@@ -434,7 +481,9 @@ test('my skills: a list in a pop-up; one opens on the paper with its case kept',
   await list.getByRole('link', { name: /^weekly-git-changelog/ }).click()
   await expect(page).toHaveURL(/\/skills\/g1$/)
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  await expect(paper(page)).toContainText('name: weekly-git-changelog')
+  await expect(paper(page)).toContainText('weekly-git-changelog')
+  await paper(page).getByRole('button', { name: 'Raw' }).click()
+  await expect(paper(page).locator('pre')).toContainText('name: weekly-git-changelog')
   const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download weekly-git-changelog.md' }).click()])
   expect(file.suggestedFilename()).toBe('weekly-git-changelog.md')
   await page.getByRole('link', { name: 'Back to my skills' }).click()
@@ -445,8 +494,9 @@ test('the gallery: a skill opens on the paper; a package is downloaded', async (
   await page.goto('/gallery')
   await page.getByRole('link', { name: /^github-issue-triage/ }).click()
   await expect(page).toHaveURL(/\/gallery\/github-issue-triage$/)
-  await expect(paper(page)).toContainText('name: github-issue-triage')
-  await expect(page.getByRole('button', { name: 'Copy' })).toBeVisible()
+  await paper(page).getByRole('button', { name: 'Raw' }).click()
+  await expect(paper(page).locator('pre')).toContainText('name: github-issue-triage')
+  await expect(paper(page).getByRole('button', { name: 'Copy', exact: true })).toBeVisible()
   await page.goto('/gallery/weekly-sales-report')
   await expect(paper(page)).toContainText('Download it below.')
   const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download weekly-sales-report.zip' }).click()])

@@ -29,13 +29,17 @@ type Conversation = {
   setDraft: (text: string) => void
   reword: () => void // start again with the request back in the message box
   send: (text: string) => void
-  attach: (file: File) => void
+  attach: (file: File) => Promise<boolean> // false: it didn't pass the checks (see formError)
   unattach: (name: string) => void
   setKind: (kind: Kind) => void
   toggleHave: (skill: string, owned: boolean) => void
   run: (kind: Kind) => void
   resume: () => void
   reset: () => void // a new skill: an empty chat
+  stoppable: boolean // a reply or a plan is on its way and can be stopped
+  stop: () => void // drop the reply or plan on its way (a run that writes can't be stopped: see conversation.tsx)
+  editLast: () => void // your last message back in the box, and the chat from there undone
+  retry: () => void // ask again for the last reply
   setShown: (path: string | null) => void
 }
 
@@ -57,6 +61,16 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
   const [formError, setFormError] = useState('')
   const [shown, setShown] = useState<string | null>(null)
   const [draft, setDraft] = useState('')
+  // Each reply or plan belongs to a turn; Stop starts a new turn, and the old answer is dropped.
+  // shortcut: a skill being written can't be stopped, because the server would keep the job
+  // claimed for 15 minutes; that needs a cancel endpoint.
+  const turn = useRef(0)
+  const abort = useRef<AbortController | null>(null)
+  const begin = () => {
+    abort.current?.abort()
+    abort.current = new AbortController()
+    return { id: ++turn.current, signal: abort.current.signal }
+  }
   // The latest values, for callbacks that run after a render (streams, the chat call).
   const latest = useRef(messages)
   const pastedRef = useRef(pasted)
@@ -84,13 +98,15 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
   )
 
   const streamInto = useCallback(
-    async (phase: JobState['phase'], call: () => Promise<void>) => {
+    async (phase: JobState['phase'], call: () => Promise<void>, id = turn.current) => {
       setJob((s) => ({ ...s, phase }))
       try {
         await call()
+        if (id !== turn.current) return // stopped: its end is not ours to report
         // A stream that ends while still in this phase ended without a result: the connection dropped.
         setJob((s) => (s.phase === phase ? { ...s, phase: 'stopped', message: 'Lost the connection. Your job is saved; resume it.' } : s))
       } catch (err) {
+        if (id !== turn.current) return
         const e = err instanceof ApiError ? err : new ApiError(0, 'Lost the connection. Your job is saved; resume it.')
         if (e.status === 429) setJob((s) => ({ ...s, phase: 'stopped', message: 'quota', nextAt: e.nextAt ?? null }))
         else if (e.status === 403) setJob((s) => ({ ...s, phase: 'blocked', reasons: ["One of the skills you pasted didn't pass the safety check."] }))
@@ -109,7 +125,9 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
       setShown(null)
       setFormError('')
       sentWithPlan.current = Object.keys(pastedRef.current)
-      streamInto('planning', () => api.newJob(task, pastedRef.current, listen))
+      const { id, signal } = begin()
+      const mine = (e: ApiEvent) => id === turn.current && listen(e)
+      streamInto('planning', () => api.newJob(task, pastedRef.current, mine, signal), id)
     },
     [listen, streamInto],
   )
@@ -117,19 +135,25 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
   // -------- Chat: one message, one reply; a clear task goes straight to planning --------
   const talk = useCallback(async () => {
     setTalking(true)
+    const { id, signal } = begin()
     try {
-      const answer = await api.chat(chatHistory(latest.current))
+      const answer = await api.chat(chatHistory(latest.current), signal)
+      if (id !== turn.current) return // stopped
       if (answer.type === 'blocked') {
         say(`Stopped by the safety check: ${answer.reasons.join(' ')} Blocked messages count toward today's limit.`, { tone: 'error' })
         return
       }
       say(answer.reply)
-      if (answer.ready && answer.task) plan(answer.task)
+      if (answer.ready && answer.task) {
+        setTalking(false) // the plan takes over from here, as its own turn
+        plan(answer.task)
+      }
     } catch (err) {
+      if (id !== turn.current) return
       const e = err instanceof ApiError ? err : new ApiError(0, "Can't reach Shorthand. Check your connection and try again.")
       say(e.message, { tone: 'error', nextAt: e.status === 429 ? e.nextAt : undefined })
     } finally {
-      setTalking(false)
+      if (id === turn.current) setTalking(false)
       refreshMe()
     }
   }, [plan, refreshMe, say])
@@ -214,6 +238,9 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
   )
 
   const reset = useCallback(() => {
+    turn.current++
+    abort.current?.abort()
+    setTalking(false)
     latest.current = []
     setMessages([])
     setJob(initialJob)
@@ -225,15 +252,49 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
 
   const attach = useCallback(async (file: File) => {
     // Checked before reading: a skill file is at most 100 KB (rule SK11).
-    if (file.size > 100_000) return setFormError('That file is over 100 KB. A SKILL.md has to be smaller (rule SK11).')
+    if (file.size > 100_000) return (setFormError('That file is over 100 KB. A SKILL.md has to be smaller (rule SK11).'), false)
     const text = await file.text() // read as text only: never run, never rendered as HTML
     const name = nameOf(text)
-    if (!name) return setFormError("That file has no name in its header (a line like 'name: my-skill').")
+    if (!name) return (setFormError("That file has no name in its header (a line like 'name: my-skill')."), false)
     setFormError('')
     setPasted((p) => ({ ...p, [name]: text }))
+    return true
   }, [])
 
+  const stoppable = talking || job.phase === 'planning'
+  const stop = () => {
+    if (!stoppable) return
+    turn.current++
+    abort.current?.abort()
+    setTalking(false)
+    if (job.phase === 'planning') setJob(initialJob)
+    say('Stopped.', { tone: 'error' })
+  }
+  // The chat from your last message on is undone, and the message goes back in the box.
+  const editLast = () => {
+    const at = latest.current.findLastIndex((m) => m.from === 'you')
+    if (at < 0 || busy || talking) return
+    const text = latest.current[at].text
+    latest.current = latest.current.slice(0, at)
+    setMessages(latest.current)
+    setJob(initialJob)
+    setDraft(text)
+    document.getElementById('in')?.focus()
+  }
+  // The last reply is dropped and asked for again (it counts as a chat message).
+  const retry = () => {
+    const last = latest.current.at(-1)
+    if (!last || last.from !== 'shorthand' || busy || talking || job.phase !== 'compose') return
+    latest.current = latest.current.slice(0, -1)
+    setMessages(latest.current)
+    talk()
+  }
+
   const value: Conversation = {
+    stoppable,
+    stop,
+    editLast,
+    retry,
     messages,
     talking,
     job,

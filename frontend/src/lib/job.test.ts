@@ -54,3 +54,14 @@ describe('the checklist and the sky follow the real tasks', () => {
     expect([initialJob, planned, started, written, { ...written, phase: 'done' as const }].map(progressOf)).toEqual([0, 0.4, 0.4, 0.85, 1])
   })
 })
+
+describe('the preview reads the header', () => {
+  it('joins a folded description onto its key', async () => {
+    const { frontMatter } = await import('../screen/files')
+    expect(frontMatter('name: x\ndescription: >-\n  One line\n  and another\nlicense: MIT')).toEqual([
+      ['name', 'x'],
+      ['description', 'One line and another'],
+      ['license', 'MIT'],
+    ])
+  })
+})

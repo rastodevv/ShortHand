@@ -8,7 +8,9 @@ import type { Kind, Plan } from './types'
 // -------- Demo mode (npm run demo): the real event shapes, replayed, with no AI and no cost --------
 // Words in the request switch the demo's paths: "blocked", "quota", "fail", "many" (11 steps).
 
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+// The browser tests run the demo four times faster: the same events, less waiting.
+const SPEED = import.meta.env.VITE_DEMO_FAST ? 0.25 : 1
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms * SPEED))
 const inHours = (h: number) => new Date(Date.now() + h * 3600_000).toISOString()
 let lastRequest = ''
 let crashed = false // the "crash" demo stops once, then resume runs to the end

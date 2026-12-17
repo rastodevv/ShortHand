@@ -12,7 +12,8 @@ async function call(path: string, init: RequestInit = {}): Promise<Response> {
   let response: Response
   try {
     response = await fetch(path, { ...init, headers })
-  } catch {
+  } catch (error) {
+    if (init.signal?.aborted) throw error // stopped on purpose
     throw new ApiError(0, "Can't reach Shorthand. Check your connection and try again.")
   }
   if (!response.ok) {
@@ -24,8 +25,8 @@ async function call(path: string, init: RequestInit = {}): Promise<Response> {
 
 const json = async <T,>(path: string): Promise<T> => (await call(path)).json()
 
-async function stream(path: string, body: unknown, onEvent: (e: ApiEvent) => void) {
-  const response = await call(path, { method: 'POST', body: JSON.stringify(body) })
+async function stream(path: string, body: unknown, onEvent: (e: ApiEvent) => void, signal?: AbortSignal) {
+  const response = await call(path, { method: 'POST', body: JSON.stringify(body), signal })
   const reader = response.body!.pipeThrough(new TextDecoderStream()).getReader()
   const feed = sseParser(onEvent)
   for (;;) {
@@ -44,13 +45,13 @@ async function file(path: string): Promise<{ blob: Blob; filename: string }> {
 // -------- The API, one function per endpoint --------
 const realApi = {
   me: () => json<Me>('/api/me'),
-  chat: async (messages: ChatLine[]): Promise<ChatAnswer> =>
-    (await call('/api/chat', { method: 'POST', body: JSON.stringify({ messages }) })).json(),
+  chat: async (messages: ChatLine[], signal?: AbortSignal): Promise<ChatAnswer> =>
+    (await call('/api/chat', { method: 'POST', body: JSON.stringify({ messages }), signal })).json(),
   generations: () => json<Generation[]>('/api/generations'),
   allGenerations: () => json<Generation[]>('/api/admin/generations'),
   flagged: () => json<Flagged[]>('/api/admin/flagged'),
-  newJob: (request: string, pasted: Record<string, string>, onEvent: (e: ApiEvent) => void) =>
-    stream('/api/jobs', { request, pasted }, onEvent),
+  newJob: (request: string, pasted: Record<string, string>, onEvent: (e: ApiEvent) => void, signal?: AbortSignal) =>
+    stream('/api/jobs', { request, pasted }, onEvent, signal),
   run: (jobId: string, kind: Kind, pasted: Record<string, string>, onEvent: (e: ApiEvent) => void) =>
     stream(`/api/jobs/${jobId}/run`, { kind, pasted }, onEvent),
   resume: (jobId: string, onEvent: (e: ApiEvent) => void) =>

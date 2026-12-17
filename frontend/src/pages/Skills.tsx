@@ -5,7 +5,7 @@ import { shortDate } from '../lib/time'
 import { useTitle } from '../lib/useTitle'
 import type { Generation } from '../lib/types'
 import { Popup } from '../screen/Popup'
-import { Actions, Lines } from '../screen/Skill'
+import { FileView } from '../screen/FileView'
 import './Lists.css'
 
 // -------- My skills: the list pops up; one of them opens on the paper --------
@@ -103,18 +103,19 @@ export function SkillView({ id }: { id: string }) {
     )
   }, [id])
 
+  const zip = file?.filename.endsWith('.zip')
   return (
-    <>
-      <h2 id="rt" tabIndex={-1}>
-        {file?.filename ?? 'My skills'}
-      </h2>
-      {error && <p role="alert">{error}</p>}
-      {!error && !file && <p className="demo">Opening the skill…</p>}
-      {file?.filename.endsWith('.zip') && <p>{file.filename} is a workflow package. Download it below.</p>}
-      {text && <Lines text={text} />}
-      <Actions text={text || undefined} filename={file?.filename} download={file ? () => save(file) : undefined}>
+    <FileView
+      tabs={text ? [{ path: file!.filename, label: file!.filename, text }] : []}
+      current={file?.filename ?? null}
+      onTab={() => {}}
+      filename={file?.filename}
+      download={file ? () => save(file) : undefined}
+      note={error || (!file ? 'Opening the skill…' : zip ? `${file.filename} is a workflow package. Download it below.` : undefined)}
+    >
+      <p className="note">
         <Link to="/skills">Back to my skills</Link>
-      </Actions>
-    </>
+      </p>
+    </FileView>
   )
 }
