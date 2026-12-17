@@ -12,32 +12,34 @@ import { Skills } from './pages/Skills'
 import { Standards } from './pages/Standards'
 import { Chat } from './screen/Chat'
 import { Cursor } from './screen/Cursor'
-import { setDawn } from './screen/dawn'
+import { Background } from './screen/Background'
+import { setProgress } from './screen/progress'
+import { Sidebar } from './screen/Sidebar'
 import { Panel } from './screen/Panel'
 import { Popup } from './screen/Popup'
 import './screen/screen.css'
 import './styles.css'
 
-// -------- Layout: one screen. The chat over the landscape, the paper beside it, pages on top --------
+// -------- Layout: the app window over the 3D background; the file panel opens beside the chat --------
 function Layout() {
-  const { job } = useConversation()
+  const { job, busy, talking } = useConversation()
   const { email } = useSession()
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const skill = useMatch('/skills/:id')
   const gallery = useMatch('/gallery/:name')
   const opened = (email && skill) || gallery
+  const [drawer, setDrawer] = useState(false)
 
-  useEffect(() => setDawn(progressOf(job)), [job])
+  useEffect(() => setProgress(progressOf(job), busy || talking), [job, busy, talking])
   useEffect(() => {
     if (pathname === '/') document.title = 'Shorthand'
   }, [pathname])
 
-  // On a phone the paper is a sheet: it opens when it has something new, until you close it.
+  // The panel opens when it has something new (the job moved on, a skill was opened), until you close it.
   const stage = { compose: null, planning: 'plan', plan: 'plan', running: 'running', done: 'done', blocked: 'stopped', stopped: 'stopped' }[job.phase]
   const file = opened ? pathname : null
   const [closed, setClosed] = useState(false)
-  // Something new (the job moved on, or a skill was opened) opens the sheet again.
   const [seen, setSeen] = useState({ stage, file })
   if (seen.stage !== stage || seen.file !== file) {
     setSeen({ stage, file })
@@ -51,14 +53,18 @@ function Layout() {
       <a className="skip" href="#in">
         Skip to the message box
       </a>
-      <Chat onShowPanel={something && !open ? () => setClosed(false) : null} />
-      <Panel
-        open={open}
-        onClose={() => {
-          setClosed(true)
-          if (opened) navigate('/')
-        }}
-      />
+      <Background />
+      <div id="app" className={open ? 'split' : undefined}>
+        <Sidebar open={drawer} onClose={() => setDrawer(false)} />
+        <Chat onMenu={() => setDrawer(!drawer)} onShowPanel={something && !open ? () => setClosed(false) : null} />
+        <Panel
+          open={open}
+          onClose={() => {
+            setClosed(true)
+            if (opened) navigate('/')
+          }}
+        />
+      </div>
       <Outlet />
       <Cursor />
     </>

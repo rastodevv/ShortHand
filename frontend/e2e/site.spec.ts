@@ -33,14 +33,20 @@ async function ask(page: Page, request: string, planned = true) {
 }
 
 const conversation = (page: Page) => page.getByRole('log', { name: 'Conversation' })
-const paper = (page: Page) => page.locator('#right')
-const link = (page: Page, name: string) => page.getByRole('navigation', { name: 'Pages' }).getByRole('link', { name, exact: true })
+const paper = (page: Page) => page.locator('#panel')
+const link = (page: Page, name: string) => page.locator('#side').getByRole('link', { name, exact: true })
+/** On a phone the sidebar is a drawer: open it, then press what is in it. */
+async function side(page: Page, name: string, role: 'link' | 'button' = 'link') {
+  const menu = page.getByRole('button', { name: 'Menu' })
+  if ((await menu.isVisible()) && !(await page.locator('#side.open').count())) await menu.click()
+  await page.locator('#side').getByRole(role, { name, exact: true }).click()
+}
 /** A full load of the chat: the layout is there before anything is checked. */
 const home = async (page: Page) => {
   await page.goto('/')
   await expect(box(page)).toBeVisible()
 }
-const scroller = (page: Page) => page.locator('#right .scroll-view')
+const scroller = (page: Page) => page.locator('#panel .scroll-view')
 const atBottom = (page: Page) => scroller(page).evaluate((v) => v.scrollHeight - v.clientHeight - v.scrollTop < 8)
 
 // -------- The chat --------
@@ -56,7 +62,7 @@ test('the chat keeps the whole conversation, and the headline gives way to it', 
   await expect(conversation(page)).toContainText('You: hello again')
   await expect(box(page)).toHaveValue('')
   // New skill: an empty chat and the example again.
-  await page.getByRole('button', { name: 'New skill' }).click()
+  await side(page, '+ New skill', 'button')
   await expect(page.getByText('What should your skill do?')).toBeVisible()
   await expect(conversation(page)).not.toContainText('hello again')
 })
@@ -76,9 +82,11 @@ test('a ready request shows the checklist from real tasks, then the plan and the
 
 test('the landscape is decoration; the chat is a live log and every task has its words', async ({ page }) => {
   await home(page)
-  await expect(page.locator('canvas.landscape')).toHaveAttribute('aria-hidden', 'true')
+  await expect(page.locator('canvas#bg')).toHaveAttribute('aria-hidden', 'true')
   await expect(conversation(page)).toHaveAttribute('aria-live', 'polite')
-  await expect(paper(page)).toContainText('An example skill')
+  // A first visit offers three tasks to start from; one sends at once.
+  await page.getByRole('button', { name: 'Turn meeting notes into actions' }).click()
+  await expect(conversation(page)).toContainText('You: Turn meeting notes into actions')
 })
 
 test('a long reply is never cut: every word is in the conversation', async ({ page }) => {
@@ -207,8 +215,8 @@ test('chat limits and outages: the daily cap, the per-IP limit, the model being 
 // -------- Accounts --------
 test('signed out: you can type; sending asks you to sign in, and your message is kept', async ({ page }) => {
   await home(page)
-  await page.getByRole('button', { name: 'Sign out' }).click()
-  await expect(link(page, 'Sign in')).toBeVisible()
+  await side(page, 'Sign out', 'button')
+  await expect(link(page, 'Sign in')).toBeAttached()
   await say(page, 'Turn my commits into a changelog for the team')
   await expect(page).toHaveURL(/\/sign-in$/)
   await expect(page.getByRole('dialog', { name: 'Sign in to send' })).toBeVisible()
@@ -222,8 +230,8 @@ test('signed out: you can type; sending asks you to sign in, and your message is
 
 test('create an account and reset a password, each with its own address', async ({ page }) => {
   await home(page)
-  await page.getByRole('button', { name: 'Sign out' }).click()
-  await link(page, 'Sign in').click()
+  await side(page, 'Sign out', 'button')
+  await side(page, 'Sign in')
   const tabs = page.getByRole('navigation', { name: 'Account' })
   await tabs.getByRole('link', { name: 'Create account' }).click()
   await expect(page).toHaveURL(/\/sign-up$/)
@@ -240,16 +248,16 @@ test('create an account and reset a password, each with its own address', async 
 // -------- Pages: pop-ups, one address each --------
 test('each link opens its page as a pop-up, and Back and Close both return', async ({ page }) => {
   await home(page)
-  await link(page, 'Standards').click()
+  await side(page, 'Standards')
   await expect(page).toHaveURL(/\/standards$/)
   await expect(page.getByRole('dialog', { name: 'Standards' })).toBeVisible()
   await page.goBack()
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  await link(page, 'Gallery').click()
+  await side(page, 'Gallery')
   await expect(page).toHaveURL(/\/gallery$/)
   await page.getByRole('button', { name: 'Close' }).and(page.locator('dialog button')).click()
   await expect(page).toHaveURL(/\/$/)
-  await link(page, 'Paper').click()
+  await side(page, 'Paper')
   await expect(page.getByRole('dialog', { name: 'Paper' })).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(page).toHaveURL(/\/$/)
@@ -257,6 +265,8 @@ test('each link opens its page as a pop-up, and Back and Close both return', asy
 
 test('opening a page puts keyboard focus inside it, and closing gives it back', async ({ page }) => {
   await home(page)
+  if (await page.getByRole('button', { name: 'Menu' }).isVisible()) await page.getByRole('button', { name: 'Menu' }).click()
+  await expect(link(page, 'Paper')).toBeVisible()
   await link(page, 'Paper').focus()
   await page.keyboard.press('Enter')
   await expect(page.getByRole('dialog')).toBeVisible()
@@ -265,32 +275,31 @@ test('opening a page puts keyboard focus inside it, and closing gives it back', 
   await expect(link(page, 'Paper')).toBeFocused()
 })
 
-test('focus is visible: a black ring on the paper, an orange line on the message', async ({ page }) => {
+test('focus is visible: a blue ring in the pop-ups, a blue frame round the composer', async ({ page }) => {
   await page.goto('/standards')
   const first = page.locator('dialog .page a').first()
   await first.focus()
-  expect(await first.evaluate((el) => getComputedStyle(el).outlineColor)).toBe('rgb(0, 0, 0)')
+  expect(await first.evaluate((el) => getComputedStyle(el).outlineColor)).toBe('rgb(76, 141, 255)')
   await page.goto('/')
   await box(page).focus()
-  await expect.poll(() => page.locator('#ask').evaluate((el) => getComputedStyle(el).borderBottomColor)).toBe('rgb(255, 138, 76)')
+  await expect.poll(() => page.locator('#ask').evaluate((el) => getComputedStyle(el).borderBottomColor)).toBe('rgb(76, 141, 255)')
 })
 
 // -------- The screen --------
-test('on a desktop the chat and the paper sit where the design puts them', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'a phone has one column and a sheet')
+test('on a desktop the app window sits where the design puts it', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'a phone has the whole screen and a drawer')
   await page.setViewportSize({ width: 1280, height: 720 })
   await home(page)
   const near = (got: number, want: number) => expect(Math.abs(got - want)).toBeLessThanOrEqual(4)
-  const chat = (await page.locator('#left').boundingBox())!
-  const right = (await paper(page).boundingBox())!
-  near(chat.width, 742) // 58%
-  near(right.x, 742)
-  near(right.width, 538)
-  const name = (await page.getByRole('heading', { name: 'Shorthand' }).boundingBox())!
-  near(name.x, 24)
-  near(name.y, 16)
-  const send = (await page.getByRole('button', { name: 'Send' }).boundingBox())!
-  near(send.x + send.width, 718)
+  const app = (await page.locator('#app').boundingBox())!
+  near(app.x, 90) // 7vw padding, 1100 wide at most
+  near(app.y, 36) // 5vh
+  near(app.width, 1100)
+  near(app.height, 648)
+  const sidebar = (await page.locator('#side').boundingBox())!
+  near(sidebar.width, 240)
+  const ask = (await page.locator('#ask').boundingBox())!
+  near(ask.width, 760)
 })
 
 test('the page itself never scrolls', async ({ page }) => {
@@ -324,14 +333,14 @@ test('on a phone, closing the sheet once does not hide what comes next', async (
   await home(page)
   await write()
   await close()
-  await page.getByRole('button', { name: 'New skill' }).click()
+  await side(page, '+ New skill', 'button')
   await write()
   await page.waitForTimeout(600) // the sheet's slide: it must still be there afterwards
   await expect(paper(page)).toBeVisible()
   await close()
   // A gallery skill opens the sheet, and opens it again after you close it.
   for (let i = 0; i < 2; i++) {
-    await link(page, 'Gallery').click()
+    await side(page, 'Gallery')
     await page.getByRole('link', { name: /^github-issue-triage/ }).click()
     await expect(paper(page)).toContainText('name: github-issue-triage')
     await close()
@@ -370,7 +379,7 @@ test('a mouse gets the dot and ring; over text it becomes a bar, over a button i
   await home(page)
   const cursor = page.locator('.cursor')
   await expect(page.locator('html')).toHaveClass(/own-cursor/)
-  await page.mouse.move(300, 300)
+  await page.mouse.move(720, 160) // empty chat, above the headline
   await expect(cursor).not.toHaveClass(/typing|wrapping|away/)
   await box(page).hover()
   await expect(cursor).toHaveClass(/typing/)
@@ -410,7 +419,7 @@ test('the paper scrolls by keyboard, with our rail in place of the browser bar',
   test.skip(isMobile, 'a phone has no keyboard here')
   await page.goto('/gallery/github-issue-triage')
   await expect(paper(page)).toContainText('name: github-issue-triage')
-  await expect(page.locator('#right .scroller')).toHaveClass(/scrollable/)
+  await expect(page.locator('#panel .scroller')).toHaveClass(/scrollable/)
   expect(await scroller(page).evaluate((v) => getComputedStyle(v).scrollbarWidth)).toBe('none')
   await scroller(page).focus()
   await page.keyboard.press('PageDown')
@@ -456,7 +465,7 @@ for (const path of ['/', '/skills', '/skills/g1', '/admin', '/standards', '/pape
   test(`no sideways scrolling on ${path}`, async ({ page }) => {
     await page.goto(path)
     await page.waitForTimeout(500)
-    const overflow = await page.evaluate(() => [...document.querySelectorAll('html, dialog .scroll-view, #right .scroll-view')].map((e) => e.scrollWidth - e.clientWidth))
+    const overflow = await page.evaluate(() => [...document.querySelectorAll('html, dialog .scroll-view, #panel .scroll-view')].map((e) => e.scrollWidth - e.clientWidth))
     expect(Math.max(...overflow)).toBeLessThanOrEqual(0)
   })
 }

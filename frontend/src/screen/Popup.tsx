@@ -16,7 +16,7 @@ export function Popup({ title, wide, children }: { title: string; wide?: boolean
     <dialog ref={dialog} className={wide ? 'wide' : undefined} aria-labelledby="dt" onClose={() => navigate('/')}>
       <h2 id="dt">{title}</h2>
       <Scroller>{children}</Scroller>
-      <button type="button" className="row" onClick={() => dialog.current!.close()}>
+      <button type="button" className="btn close" onClick={() => dialog.current!.close()}>
         Close
       </button>
     </dialog>

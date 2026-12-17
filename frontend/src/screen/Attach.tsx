@@ -4,7 +4,7 @@ import { useConversation } from '../lib/conversation'
 export function Attach({ label }: { label: string }) {
   const { attach } = useConversation()
   return (
-    <label className="attach">
+    <label className="attach btn">
       <span>{label}</span>
       <input
         type="file"

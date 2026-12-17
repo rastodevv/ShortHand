@@ -10,7 +10,6 @@ import { useNow } from '../lib/useNow'
 import { GalleryFile } from '../pages/Gallery'
 import { SkillView } from '../pages/Skills'
 import { Attach } from './Attach'
-import example from './example-skill.md?raw'
 import { Scroller } from './Scroller'
 import { Actions, Lines } from './Skill'
 
@@ -26,17 +25,6 @@ const Ring = () => (
     <path d="M7 12.5l3.5 3.5L17 9" pathLength="1" />
   </svg>
 )
-
-function Example() {
-  return (
-    <>
-      <h2 id="rt">An example skill</h2>
-      <p className="demo">This is what you get. Yours appears here as it is written.</p>
-      <Lines text={example} />
-      <Actions text={example} download={() => save({ blob: new Blob([example], { type: 'text/markdown' }), filename: 'SKILL.md' })} filename="SKILL.md" />
-    </>
-  )
-}
 
 /** Blocked, out of quota, or stopped: what happened and the one thing to do about it. */
 function Stopped() {
@@ -212,7 +200,7 @@ export function Panel({ open, onClose }: { open: boolean; onClose: () => void })
   const skill = useMatch('/skills/:id')
   const gallery = useMatch('/gallery/:name')
   const opened = (email && skill) || gallery
-  const view = opened ? opened.pathname : job.phase === 'compose' ? 'example' : job.phase === 'blocked' || job.phase === 'stopped' ? 'stopped' : 'job'
+  const view = opened ? opened.pathname : job.phase === 'blocked' || job.phase === 'stopped' ? 'stopped' : 'job'
 
   // An opened skill takes keyboard focus, so screen readers hear where they are.
   useEffect(() => {
@@ -220,24 +208,24 @@ export function Panel({ open, onClose }: { open: boolean; onClose: () => void })
   }, [view]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <aside id="right" className={open ? 'open' : ''} aria-labelledby="rt">
-      <button type="button" id="close" onClick={onClose}>
-        Close
-      </button>
+    <section id="panel" className={open ? 'open' : undefined} aria-label="Skill panel">
+      <div className="pbar">
+        <button type="button" className="btn x" id="close" aria-label="Close panel" onClick={onClose}>
+          ✕
+        </button>
+      </div>
       {/* A run starts from the top and follows; finishing it keeps your place. */}
       <Scroller resetKey={view === 'job' && (job.phase === 'running' || job.phase === 'done') ? 'writing' : view} follow={view === 'job' && job.phase === 'running'} contentClass="panel-body">
         {skill && email ? (
           <SkillView key={skill.pathname} id={skill.params.id!} />
         ) : gallery ? (
           <GalleryFile key={gallery.pathname} name={gallery.params.name!} />
-        ) : view === 'example' ? (
-          <Example />
         ) : view === 'stopped' ? (
           <Stopped />
         ) : (
           <Job />
         )}
       </Scroller>
-    </aside>
+    </section>
   )
 }

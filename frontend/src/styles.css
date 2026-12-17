@@ -1,22 +1,20 @@
 /* -------- What the pages inside the pop-ups share: tables, links, text -------- */
 dialog {
-  --fg: #000;
-  --bg: var(--paper);
-  --muted: #555;
-  --rule: #0003;
-  --signal: #a8341f;
-  --display: var(--head);
-  --mono: ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace;
-  font-size: 16px;
+  --fg: var(--text);
+  --paper: var(--bg);
+  --muted: var(--mute);
+  --rule: var(--line);
+  --signal: var(--red);
+  --display: Geist, sans-serif;
+  font-size: 14px;
   line-height: 1.5;
 }
 dialog h3 {
   font-size: 22px;
 }
 dialog pre,
-dialog code,
-.attached code {
-  font-family: var(--mono, ui-monospace, monospace);
+dialog code {
+  font-family: var(--mono);
 }
 .page {
   display: grid;
