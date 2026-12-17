@@ -11,6 +11,8 @@ DOCUMENTS = [
     ("docs/research/SKILL_WRITING_METHOD.md", "Skill writing method"),
     ("skills/workflow-creator/references/skillflow-v1.md", "skillflow/v1 spec"),
     ("skills/workflow-creator/references/subskill.md", "Sub-skill guide"),
+    ("skills/workflow-creator/references/standalone-skill.md", "Standalone skill guide"),
+    ("docs/PAPER.md", "Shorthand research paper"),
     ("docs/reference/skills/skill-creator/SKILL.md", "Anthropic skill-creator (Apache-2.0)"),
     ("docs/reference/skills/antigravity-workflows/SKILL.md", "antigravity-workflows (MIT)"),
 ]

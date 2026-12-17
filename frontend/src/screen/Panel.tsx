@@ -6,6 +6,7 @@ import { useSession } from '../lib/session'
 import { GalleryFile } from '../pages/Gallery'
 import { SkillView } from '../pages/Skills'
 import { FileView } from './FileView'
+import { CloseIcon } from './icons'
 import { fileLabel } from './files'
 import { toast } from './notify'
 
@@ -47,7 +48,7 @@ export function Panel({ jobPath, onTab, onClose }: { jobPath: string | null; onT
           {skill && email ? 'Saved skill' : gallery ? 'Gallery' : 'Your skill'}
         </h2>
         <button type="button" className="btn x" id="close" aria-label="Close panel" onClick={onClose}>
-          ✕
+          <CloseIcon />
         </button>
       </div>
       {skill && email ? (

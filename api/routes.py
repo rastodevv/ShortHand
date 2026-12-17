@@ -19,7 +19,15 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from api import storage
-from api.agent.chat import MAX_MESSAGES, MAX_TOTAL, ChatMessage, chat_reply, history_text
+from api.agent.chat import (
+    MAX_MESSAGES,
+    MAX_TOTAL,
+    ChatMessage,
+    chat_reply,
+    history_text,
+    job_facts,
+    reference_notes,
+)
 from api.agent.planner import DraftPlan, draft_plan
 from api.agent.session import Session
 from api.auth import user_id_from_token
@@ -45,6 +53,7 @@ class NewJob(BaseModel):
 
 class ChatTurn(BaseModel):
     messages: list[ChatMessage] = Field(min_length=1, max_length=MAX_MESSAGES)
+    job_id: uuid.UUID | None = None  # the latest job: the chat may answer questions about it
 
 
 class RunChoice(BaseModel):
@@ -99,6 +108,7 @@ class Services:
     moderation: object  # OpenAI client (safety key)
     guard_model: object  # guard agent (safety key)
     search: object  # knowledge search with reranker, or None
+    find: object = None  # the same search without the reranker (cheaper): for the chat
 
 
 @cache
@@ -108,7 +118,7 @@ def get_services() -> Services:
 
     model = build_model()
     moderation, guard_model = build_guard()
-    return Services(model, moderation, guard_model, build_search(reranker=model))
+    return Services(model, moderation, guard_model, build_search(reranker=model), build_search())
 
 
 def sse(event: dict) -> str:
@@ -200,8 +210,23 @@ async def chat(
         with opener() as store:
             store.record_usage(user, "chat", "blocked")  # so the guard can't be probed free
         return {"type": "blocked", "layer": safety.layer, "reasons": safety.reasons}
+    # Facts for the reply: the job is read from our database for this user only, never taken
+    # from the request; the search is an extra and may fail without stopping the chat.
+    facts = []
+    if body.job_id:
+        with opener() as store:
+            job = store.get(str(body.job_id), user)
+        if job:
+            facts.append(job_facts(job))
+    if svc.find:
+        try:
+            found = await asyncio.to_thread(svc.find, messages[-1].content)
+            facts.append(reference_notes(found))
+        except Exception as exc:
+            logger.error("chat search skipped: %s", type(exc).__name__)
     try:
-        answer = (await asyncio.to_thread(chat_reply, svc.model, messages)).model_dump()
+        reply = await asyncio.to_thread(chat_reply, svc.model, messages, "\n".join(facts))
+        answer = reply.model_dump()
     except Exception as exc:  # an outage or an empty answer: a clear message, never the raw error
         logger.error("chat stopped: %s", type(exc).__name__)
         raise HTTPException(503, OUTAGE) from None

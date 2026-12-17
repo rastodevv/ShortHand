@@ -92,10 +92,15 @@ export function Background() {
     }
     addEventListener('pointermove', point)
     let frame = 0
+    // It moves only while something happens: a job running, a wave passing, the swell settling.
+    // Idle, it stays a still frame.
     const tick = () => {
-      t++
-      state.ripple += 0.06
-      paint()
+      const target = (state.working ? 1 : 0) + state.energy * 0.5
+      if (state.working || state.ripple < 8 || Math.abs(target - lift) > 0.01) {
+        t++
+        state.ripple += 0.06
+        paint()
+      }
       frame = requestAnimationFrame(tick)
     }
     tick()

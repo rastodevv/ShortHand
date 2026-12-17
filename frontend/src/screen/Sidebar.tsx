@@ -6,6 +6,7 @@ import { useSession } from '../lib/session'
 import { countdown } from '../lib/time'
 import type { Generation } from '../lib/types'
 import { useNow } from '../lib/useNow'
+import { PlusIcon, SearchIcon } from './icons'
 
 // -------- The sidebar: new skill, the pages, recent skills, the quota and the account --------
 function Quota() {
@@ -57,7 +58,13 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
           document.getElementById('in')?.focus()
         }}
       >
-        + New skill
+        <PlusIcon />
+        New skill
+      </button>
+      <button type="button" className="find" onClick={() => dispatchEvent(new Event('palette'))}>
+        <SearchIcon />
+        Search
+        <kbd>Ctrl K</kbd>
       </button>
       <nav aria-label="Pages">
         {email && link('/skills', 'My skills')}

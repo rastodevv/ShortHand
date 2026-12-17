@@ -88,7 +88,30 @@ a {
   top: 12px;
 }
 kbd {
-  font: 11px var(--mono);
+  display: inline-block;
+  min-width: 20px;
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--side);
+  color: var(--mute);
+  font: 11px/16px var(--mono);
+  text-align: center;
+}
+.icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.send .icon {
+  display: block;
+  margin: auto;
 }
 
 /* -------- The window -------- */
@@ -135,7 +158,7 @@ kbd {
   display: flex;
   gap: 10px;
   align-items: center;
-  min-height: 44px;
+  min-height: 36px;
   text-align: left;
   padding: 6px 8px;
   border-radius: 7px;
@@ -159,6 +182,19 @@ kbd {
   color: var(--text);
   margin-bottom: 8px;
 }
+#side .find {
+  border: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+#side .find kbd {
+  margin-left: auto;
+}
+/* Touch screens: every target 44 px tall. */
+@media (pointer: coarse) {
+  #side :is(button, a) {
+    min-height: 44px;
+  }
+}
 .bottom {
   margin-top: auto;
 }
@@ -177,7 +213,7 @@ kbd {
 .bar i {
   display: block;
   height: 100%;
-  background: var(--blue);
+  background: var(--mute);
 }
 
 /* -------- Chat -------- */
@@ -408,7 +444,7 @@ main {
   color: var(--mute);
   font-size: 12px;
 }
-.under kbd {
+.under .hint {
   margin-left: auto;
 }
 .attach {
@@ -664,7 +700,8 @@ main {
   color: #4d525c;
 }
 .code div.h {
-  color: var(--blue);
+  color: var(--text);
+  font-weight: 500;
 }
 @keyframes line {
   from {
@@ -987,6 +1024,7 @@ main {
   min-height: 0;
   overflow: auto;
   overscroll-behavior: contain;
+  overflow-anchor: none; /* Scroller.tsx decides when the view follows; the browser must not nudge it */
   scrollbar-width: none;
 }
 .scroll-view:focus-visible {
@@ -1141,7 +1179,7 @@ dialog > .close {
     display: inline-flex;
     min-width: 44px;
   }
-  .under kbd {
+  .under .hint {
     visibility: hidden;
   }
   #panel {

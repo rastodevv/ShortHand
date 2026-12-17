@@ -4,6 +4,7 @@ import { useConversation, type Message } from '../lib/conversation'
 import { countdown } from '../lib/time'
 import { useNow } from '../lib/useNow'
 import { Attach } from './Attach'
+import { CloseIcon, MenuIcon, StopIcon, UpIcon } from './icons'
 import { JobView } from './JobView'
 import { pulse } from './progress'
 import { toast } from './notify'
@@ -115,6 +116,25 @@ export function Chat({ onMenu, onOpen }: { onMenu: () => void; onOpen: (path: st
   }
   const lastMine = c.messages.findLastIndex((m) => m.from === 'you')
   const last = c.messages.at(-1)
+  // The job sits where it started in the conversation; anything said after it comes below it.
+  const [anchor, setAnchor] = useState<number | null>(null)
+  const [phase, setPhase] = useState(c.job.phase)
+  if (phase !== c.job.phase) {
+    setPhase(c.job.phase)
+    if (c.job.phase === 'compose') setAnchor(null)
+    else if (phase === 'compose') setAnchor(c.messages.length)
+  }
+  const cut = anchor ?? c.messages.length
+  const line = (m: (typeof c.messages)[number], i: number) => (
+    <Line
+      key={m.id}
+      m={m}
+      now={now}
+      fromRef={from}
+      edit={i === lastMine && !working ? c.editLast : undefined}
+      retry={m === last && m.from === 'shorthand' && !m.tone && !working && c.job.phase === 'compose' ? c.retry : undefined}
+    />
+  )
 
   const send = (text: string) => {
     if (!text.trim() || working) return
@@ -139,7 +159,7 @@ export function Chat({ onMenu, onOpen }: { onMenu: () => void; onOpen: (path: st
     <main id="main" className={working ? 'working' : undefined}>
       <div className="top">
         <button type="button" id="menu" className="btn" aria-label="Menu" aria-controls="side" onClick={onMenu}>
-          ☰
+          <MenuIcon />
         </button>
         <span className="title">{c.request ? c.request.slice(0, 60) : 'New skill'}</span>
         <span className="status">{working ? 'Working' : 'Ready'}</span>
@@ -148,7 +168,7 @@ export function Chat({ onMenu, onOpen }: { onMenu: () => void; onOpen: (path: st
         {c.messages.length === 0 && (
           <div className="empty">
             <h1>What should your skill do?</h1>
-            <p>Describe a task you repeat.</p>
+            <p>Describe a task you repeat</p>
             <div className="starts">
               {STARTS.map((s) => (
                 <button key={s} type="button" onClick={() => send(s)}>
@@ -158,18 +178,11 @@ export function Chat({ onMenu, onOpen }: { onMenu: () => void; onOpen: (path: st
             </div>
           </div>
         )}
-        {c.messages.map((m, i) => (
-          <Line
-            key={m.id}
-            m={m}
-            now={now}
-            fromRef={from}
-            edit={i === lastMine && !working ? c.editLast : undefined}
-            retry={m === last && m.from === 'shorthand' && !m.tone && !working && c.job.phase === 'compose' ? c.retry : undefined}
-          />
-        ))}
-        {(c.talking || c.job.phase === 'planning') && <Thinking />}
+        {c.messages.slice(0, cut).map((m, i) => line(m, i))}
+        {c.job.phase === 'planning' && <Thinking />}
         <JobView onOpen={onOpen} />
+        {c.messages.slice(cut).map((m, i) => line(m, cut + i))}
+        {c.talking && <Thinking />}
       </Scroller>
       {slash.length > 0 && (
         <div id="slash" role="listbox" aria-label="Commands">
@@ -214,7 +227,7 @@ export function Chat({ onMenu, onOpen }: { onMenu: () => void; onOpen: (path: st
               <li key={name}>
                 <code>{name}</code>
                 <button type="button" onClick={() => c.unattach(name)} aria-label={`Remove ${name}`}>
-                  ×
+                  <CloseIcon />
                 </button>
               </li>
             ))}
@@ -227,9 +240,11 @@ export function Chat({ onMenu, onOpen }: { onMenu: () => void; onOpen: (path: st
         )}
         <div className="under">
           <Attach label="Attach SKILL.md" />
-          <kbd>Enter to send</kbd>
+          <span className="hint">
+            <kbd>Enter</kbd> to send
+          </span>
           <button className={`send${sent ? ' go' : ''}${c.stoppable ? ' stop' : ''}`} aria-label={c.stoppable ? 'Stop' : 'Send'}>
-            <span aria-hidden="true">{c.stoppable ? '■' : '↑'}</span>
+            <span>{c.stoppable ? <StopIcon /> : <UpIcon />}</span>
           </button>
         </div>
       </form>

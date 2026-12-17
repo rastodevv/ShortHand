@@ -24,7 +24,11 @@ export function Scroller({ children, follow = false, resetKey, contentClass, id,
   const thumb = useRef<HTMLDivElement>(null)
   const lenis = useRef<Lenis | null>(null)
   const stick = useRef(true) // at the newest line, so new lines keep it there
-  const last = useRef(0) // where it was, to tell your scrolling up from everything else
+  const last = useRef(0) // where it was
+  // When you last scrolled yourself. Only your scrolling stops the follow: the browser also moves
+  // the view when something above it changes size, and that must not count.
+  const intent = useRef(0)
+  const yours = () => performance.now() - intent.current < 800
   const following = useRef(follow)
   const drag = useRef<{ y: number; top: number } | null>(null)
   const [away, setAway] = useState(false) // scrolled up while there is something newer
@@ -33,9 +37,11 @@ export function Scroller({ children, follow = false, resetKey, contentClass, id,
     following.current = follow
   }, [follow])
 
-  // The browser's own scroll, not Lenis's, so anything you do (wheel, keys, a finger) wins.
+  // Through Lenis when it runs: it keeps its own target, and a move made around it would be
+  // pulled back to that target on its next frame.
   const scrollTo = useCallback((top: number, immediate = false) => {
-    view.current?.scrollTo({ top, behavior: immediate || calm() ? 'instant' : 'smooth' })
+    if (lenis.current) lenis.current.scrollTo(top, { immediate: immediate || calm(), force: true })
+    else view.current?.scrollTo({ top, behavior: immediate || calm() ? 'instant' : 'smooth' })
   }, [])
 
   useEffect(() => {
@@ -60,7 +66,7 @@ export function Scroller({ children, follow = false, resetKey, contentClass, id,
       setAway(!stick.current && v.scrollTop < max - 4)
     }
     const scrolled = () => {
-      if (v.scrollTop < last.current - 1) stick.current = false // it only moves up when you move it
+      if (v.scrollTop < last.current - 1 && yours()) stick.current = false
       if (v.scrollTop >= end() - 8) stick.current = true
       last.current = v.scrollTop
       box.classList.add('moving')
@@ -70,7 +76,7 @@ export function Scroller({ children, follow = false, resetKey, contentClass, id,
     }
     const grown = new ResizeObserver(() => {
       lenis.current?.resize()
-      if (v.scrollTop < last.current - 1 && v.scrollTop < end() - 8) stick.current = false // moved up, not yet heard
+      if (v.scrollTop < last.current - 1 && v.scrollTop < end() - 8 && yours()) stick.current = false // moved up, not yet heard
       // Following jumps at once (a smooth scroll still running would drag you back after you
       // scrolled up); the new line itself eases in.
       if (following.current && stick.current && end() > 0) {
@@ -82,7 +88,11 @@ export function Scroller({ children, follow = false, resetKey, contentClass, id,
     grown.observe(c)
     grown.observe(v)
     v.addEventListener('scroll', scrolled, { passive: true })
+    const mark = () => (intent.current = performance.now())
+    const kinds = ['wheel', 'touchmove', 'keydown', 'pointerdown'] as const
+    for (const k of kinds) box.addEventListener(k, mark, { passive: true })
     return () => {
+      for (const k of kinds) box.removeEventListener(k, mark)
       grown.disconnect()
       v.removeEventListener('scroll', scrolled)
       clearTimeout(idle)

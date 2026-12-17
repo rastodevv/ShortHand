@@ -45,8 +45,9 @@ async function file(path: string): Promise<{ blob: Blob; filename: string }> {
 // -------- The API, one function per endpoint --------
 const realApi = {
   me: () => json<Me>('/api/me'),
-  chat: async (messages: ChatLine[], signal?: AbortSignal): Promise<ChatAnswer> =>
-    (await call('/api/chat', { method: 'POST', body: JSON.stringify({ messages }), signal })).json(),
+  // jobId: the latest job, so the chat can answer questions about it (the server reads it itself).
+  chat: async (messages: ChatLine[], signal?: AbortSignal, jobId?: string | null): Promise<ChatAnswer> =>
+    (await call('/api/chat', { method: 'POST', body: JSON.stringify({ messages, job_id: jobId ?? null }), signal })).json(),
   generations: () => json<Generation[]>('/api/generations'),
   allGenerations: () => json<Generation[]>('/api/admin/generations'),
   flagged: () => json<Flagged[]>('/api/admin/flagged'),

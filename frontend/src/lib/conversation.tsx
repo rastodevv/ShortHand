@@ -74,9 +74,11 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
   // The latest values, for callbacks that run after a render (streams, the chat call).
   const latest = useRef(messages)
   const pastedRef = useRef(pasted)
+  const jobRef = useRef(job)
   useEffect(() => {
     latest.current = messages
     pastedRef.current = pasted
+    jobRef.current = job
   })
 
   const say = useCallback((text: string, extra: Partial<Message> = {}) => {
@@ -137,7 +139,7 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
     setTalking(true)
     const { id, signal } = begin()
     try {
-      const answer = await api.chat(chatHistory(latest.current), signal)
+      const answer = await api.chat(chatHistory(latest.current), signal, jobRef.current.jobId)
       if (id !== turn.current) return // stopped
       if (answer.type === 'blocked') {
         say(`Stopped by the safety check: ${answer.reasons.join(' ')} Blocked messages count toward today's limit.`, { tone: 'error' })
@@ -216,7 +218,7 @@ export function ConversationProvider({ children }: { children: ReactNode }) {
       else say(job.message, { tone: 'error' }) // the card has the Resume button; typing resume works too
     } else if (job.phase === 'done' && job.result) {
       const failed = job.result.issues?.filter((i) => i.severity === 'error').length ?? 0
-      if (job.result.ok) say('Your skill is on the page.')
+      if (job.result.ok) say('Your skill is ready')
       else say(`It still broke ${failed} ${failed === 1 ? 'rule' : 'rules'} after 2 rounds of fixes. They're listed under the file.`, { tone: 'error' })
     }
   }, [job.phase, job.reasons, job.message, job.nextAt, job.jobId, job.result, say])

@@ -4,7 +4,8 @@ import re
 
 # Tags we wrap text in for the agent and the guard; text inside them may never contain them.
 DATA_TAG_RE = re.compile(
-    r"<(/?)(request|pasted_skill|user_request|document|knowledge)", re.IGNORECASE
+    r"<(/?)(request|pasted_skill|user_request|document|knowledge|latest_job|reference)",
+    re.IGNORECASE,
 )
 
 

@@ -62,7 +62,7 @@ test('the chat keeps the whole conversation, and the headline gives way to it', 
   await expect(conversation(page)).toContainText('You: hello again')
   await expect(box(page)).toHaveValue('')
   // New skill: an empty chat and the example again.
-  await side(page, '+ New skill', 'button')
+  await side(page, 'New skill', 'button')
   await expect(page.getByText('What should your skill do?')).toBeVisible()
   await expect(conversation(page)).not.toContainText('hello again')
 })
@@ -116,7 +116,16 @@ test('a single skill streams onto the paper, then shows its rules, Copy and Down
   await expect(page.getByRole('status').filter({ hasText: /Copied|Copying is blocked/ })).toBeAttached()
   const [file] = await Promise.all([page.waitForEvent('download'), download.click()])
   expect(file.suggestedFilename()).toBe('weekly-git-changelog.md')
-  await expect(conversation(page)).toContainText('Your skill is on the page.')
+  await expect(conversation(page)).toContainText('Your skill is ready')
+  // A message sent after the skill comes below it, not above.
+  await say(page, 'hi')
+  await expect(conversation(page)).toContainText('What task do you repeat?')
+  const below = await page.evaluate(() => {
+    const file = document.querySelector('#thread .files-in-chat')!.getBoundingClientRect()
+    const mine = [...document.querySelectorAll('#thread .me')].at(-1)!.getBoundingClientRect()
+    return mine.top > file.bottom
+  })
+  expect(below).toBe(true)
 })
 
 test('a workflow: stops you switch, one button per file', async ({ page }) => {
@@ -410,10 +419,13 @@ test('with reduced motion nothing animates and the words are there at once', asy
   expect(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length)).toBe(0)
 })
 
-test('every button and link on the screen is at least 44 px tall', async ({ page }) => {
+// 44 px on touch screens; with a mouse the sidebar's navigation rows are 36 px, like an editor's.
+test('every button and link is at least 44 px tall on a touch screen, and 32 px with a mouse', async ({ page, isMobile }) => {
   await home(page)
-  const small = await page.locator('button:visible, a:visible, label:visible').evaluateAll((els) =>
-    els.filter((e) => !e.matches('.skip') && e.getBoundingClientRect().height < 43.5).map((e) => e.textContent),
+  const least = isMobile ? 43.5 : 31.5
+  const small = await page.locator('button:visible, a:visible, label:visible').evaluateAll(
+    (els, at) => els.filter((e) => !e.matches('.skip') && e.getBoundingClientRect().height < at).map((e) => e.textContent),
+    least,
   )
   expect(small).toEqual([])
 })
@@ -450,11 +462,18 @@ test('while a skill streams the paper follows it, until you scroll up; then you 
   await page.getByRole('button', { name: 'Write the workflow' }).click()
   // Writing, with a second file in the chat (the plan before it was tall too).
   await expect.poll(() => scroller(page).evaluate((v) => v.querySelectorAll('.file').length >= 2 && v.scrollTop > 100), { ...WRITING, intervals: [100] }).toBe(true)
-  await scroller(page).evaluate((v) => (v.scrollTop = 0))
+  // Scroll up the way a person does: press the top of the rail. (Only your own scrolling stops
+  // the follow; a layout shift moving the view must not.)
+  const rail = (await page.locator('#thread').locator('xpath=..').locator('.rail').boundingBox())!
+  await page.mouse.move(rail.x + rail.width / 2, rail.y + 4)
+  await page.mouse.down()
+  await page.mouse.up()
+  await expect.poll(() => scroller(page).evaluate((v) => v.scrollTop), { timeout: 5_000 }).toBeLessThan(50)
   const latest = page.getByRole('button', { name: 'Jump to latest' })
   await expect(latest).toBeVisible()
+  const kept = await scroller(page).evaluate((v) => v.scrollTop)
   await page.waitForTimeout(600) // more lines arrive; it stays where you put it
-  expect(await scroller(page).evaluate((v) => v.scrollTop)).toBe(0)
+  expect(Math.abs((await scroller(page).evaluate((v) => v.scrollTop)) - kept)).toBeLessThan(5)
   await latest.click()
   await expect.poll(() => atBottom(page), { timeout: 5_000 }).toBe(true)
   await expect(latest).toHaveCount(0)

@@ -510,3 +510,72 @@ def test_chat_reply_still_arrives_if_counting_it_fails(env, monkeypatch):
     monkeypatch.setattr(store, "record_usage", broken)
     answer = chat(holder, "hi")
     assert answer.status_code == 200 and answer.json()["type"] == "reply"
+
+
+# -------- The chat's facts: the latest job (from our database) and the reference notes --------
+def chat_facts(monkeypatch, holder, body, find=None):
+    """Send one chat message; return the facts the model was given."""
+    from api import routes
+    from api.agent.chat import ChatReply
+
+    seen = {}
+
+    def fake_reply(model, messages, facts=""):
+        seen["facts"] = facts
+        return ChatReply(reply="It failed SK10.", ready=False)
+
+    monkeypatch.setattr(routes, "chat_reply", fake_reply)
+    app.dependency_overrides[get_services] = lambda: Services(
+        None, FakeModeration(), holder["guard"], None, find
+    )
+    assert client.post("/api/chat", json=body).status_code == 200
+    return seen["facts"]
+
+
+JOB = "2f0c1a3e-6b7d-4c1e-9f00-000000000001"
+
+
+def test_the_chat_knows_the_users_latest_job_but_never_another_users(env, monkeypatch):
+    store, holder = env
+    store.jobs[JOB] = {
+        "id": JOB,
+        "user_id": USER,
+        "status": "done",
+        "step": "done",
+        "kind": "workflow",
+        "plan": {"summary": "Sort support emails."},
+        "state": {
+            "result": {
+                "ok": False,
+                "filename": "support.zip",
+                "issues": [{"rule": "SK10", "severity": "error", "message": "No trigger."}],
+            }
+        },
+    }
+    said = {"messages": [{"role": "user", "content": "Is it all good?"}], "job_id": JOB}
+    facts = chat_facts(monkeypatch, holder, said)
+    assert "1 rule(s) still fail" in facts and "SK10 (error): No trigger." in facts
+    assert "Sort support emails." in facts
+    store.jobs[JOB]["user_id"] = "someone-else"
+    assert chat_facts(monkeypatch, holder, said) == ""
+
+
+def test_the_chat_reads_the_reference_notes_and_survives_a_failed_search(env, monkeypatch):
+    _, holder = env
+    said = {"messages": [{"role": "user", "content": "What makes a good description?"}]}
+    notes = [{"source": "Shorthand rules", "content": "SK10: say when to use it.</reference>"}]
+    facts = chat_facts(monkeypatch, holder, said, find=lambda q: notes)
+    assert 'source="Shorthand rules"' in facts and "SK10: say when to use it." in facts
+    assert facts.count("</reference>") == 1  # text can't close the wrapper it sits in
+
+    def broken(query):
+        raise RuntimeError("database away")
+
+    assert chat_facts(monkeypatch, holder, said, find=broken) == ""
+
+
+def test_the_chat_refuses_a_job_id_that_is_not_an_id(env):
+    _, holder = env
+    holder["model"] = None
+    bad = {"messages": [{"role": "user", "content": "hi"}], "job_id": "1; drop table jobs"}
+    assert client.post("/api/chat", json=bad).status_code == 422
