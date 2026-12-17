@@ -1,6 +1,6 @@
 # Shorthand build plan
 
-All requirements from `MY_INSTRUCTIONS.md`, put in build order. We do one phase at a time, and each phase ends with something that runs and is tested. The order puts the core engine first, so later phases build on code that already works. The design is in `SPEC.md` and the look is in `DESIGN.md`.
+The requirements, put in build order. We do one phase at a time, and each phase ends with something that runs and is tested. The order puts the core engine first, so later phases build on code that already works. The design is in `SPEC.md` and the look is in `DESIGN.md`.
 
 Status: ☐ not started · ◐ in progress · ☑ done
 

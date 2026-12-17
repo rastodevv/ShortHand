@@ -1,4 +1,4 @@
-"""Usage limits per account (MY_INSTRUCTIONS.md): 1 skill a day, 1 workflow every 3 days,
+"""Usage limits per account: 1 skill a day, 1 workflow every 3 days,
 and 40 chat messages a day (each costs one small model call).
 
 Counted: delivered results and requests the safety check blocked (so the guard can't be

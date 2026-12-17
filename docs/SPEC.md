@@ -2,7 +2,7 @@
 
 An AI chatbot that creates `SKILL.md` files and workflows for users.
 
-> Only the line above is the original idea. The rest is the working spec, written 2026-12-09 before the build. It is built and live at [www.shorthand.cfd](https://www.shorthand.cfd). My requirements are in `MY_INSTRUCTIONS.md`; the build order and status are in `PLAN.md`; the look is in `DESIGN.md`.
+> Only the line above is the original idea. The rest is the working spec, written 2026-12-09 before the build. It is built and live at [www.shorthand.cfd](https://www.shorthand.cfd). The build order and status are in `PLAN.md`; the look is in `DESIGN.md`.
 
 ## Project goal
 A portfolio project for my CV and LinkedIn. It should be demoable, well documented and built on researched best practices, not guesses.
