@@ -1,7 +1,9 @@
+import { Analytics } from '@vercel/analytics/react'
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useMatch, useNavigate } from 'react-router-dom'
 import { ConversationProvider, useConversation } from './lib/conversation'
+import { DEMO } from './lib/supabase'
 import { filesOf, progressOf } from './lib/job'
 import { SessionProvider, useSession } from './lib/session'
 import { Admin } from './pages/Admin'
@@ -147,6 +149,8 @@ createRoot(document.getElementById('root')!).render(
           </Routes>
         </ConversationProvider>
       </BrowserRouter>
+      {/* Page views for the live site only: never in development, the demo or the tests. */}
+      {import.meta.env.PROD && !DEMO && <Analytics />}
     </SessionProvider>
   </StrictMode>,
 )
